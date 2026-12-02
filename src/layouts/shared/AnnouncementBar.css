@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   min-height: 40px;
-  padding-inline: 20px 8px;
+  padding-inline: 20px;
   overflow: hidden;
   color: #fdfbf7;
   background: #35472b;
@@ -60,34 +60,6 @@
   white-space: nowrap;
 }
 
-.announcement-track.is-paused {
-  animation-play-state: paused;
-}
-
-.announcement-bar.is-paused::before,
-.announcement-bar.is-paused .announcement-label {
-  animation-play-state: paused;
-}
-
-.announcement-control {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  min-height: 40px;
-  margin-left: 8px;
-  cursor: pointer;
-  color: inherit;
-  background: transparent;
-}
-
-.announcement-control:focus-visible {
-  outline: 2px solid #e7d6af;
-  outline-offset: -5px;
-  border-radius: 4px;
-}
-
 @keyframes announcement-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -106,10 +78,6 @@
 @media (hover: hover) {
   .announcement-window:hover .announcement-track {
     animation-play-state: paused;
-  }
-
-  .announcement-control:hover {
-    background: rgb(253 251 247 / 8%);
   }
 }
 
@@ -160,8 +128,7 @@
     overflow-wrap: anywhere;
   }
 
-  .announcement-message + .announcement-message,
-  .announcement-control {
+  .announcement-message + .announcement-message {
     display: none;
   }
 }

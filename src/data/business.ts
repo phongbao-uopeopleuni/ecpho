@@ -37,7 +37,7 @@ export const business = {
   ],
   announcement: {
     enabled: true,
-    message: "Thanksgiving update: Closed November 26, 2026. Reopening November 27, 2026. Thank you for your support!",
+    message: "Christmas is just around the corner! Merry Christmas 2026 and Happy New Year 2027 from all of us at EC Phở. Wishing you and your loved ones joy, peace, and happiness this holiday season!",
   },
   searchConsoleVerificationNotes: "Do not delete Google verification DNS records during Squarespace migration."
 };

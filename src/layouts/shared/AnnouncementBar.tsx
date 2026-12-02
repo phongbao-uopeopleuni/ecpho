@@ -1,12 +1,9 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
 import { business } from '../../data/business';
 import './AnnouncementBar.css';
 
 export const AnnouncementBar = () => {
-  const [isPaused, setIsPaused] = useState(false);
   const barRef = useRef<HTMLElement>(null);
-  const trackId = useId();
   const { enabled, message } = business.announcement;
   const isVisible = enabled && message.trim().length > 0;
 
@@ -34,24 +31,15 @@ export const AnnouncementBar = () => {
   if (!isVisible) return null;
 
   return (
-    <aside ref={barRef} className={`announcement-bar${isPaused ? ' is-paused' : ''}`} aria-label="Restaurant updates">
+    <aside ref={barRef} className="announcement-bar" aria-label="Restaurant updates">
       <span className="announcement-label" aria-hidden="true">Updates</span>
       <p className="sr-only">{message}</p>
       <div className="announcement-window" aria-hidden="true">
-        <div id={trackId} className={`announcement-track${isPaused ? ' is-paused' : ''}`}>
+        <div className="announcement-track">
           <span className="announcement-message">{message}</span>
           <span className="announcement-message">{message}</span>
         </div>
       </div>
-      <button
-        type="button"
-        className="announcement-control"
-        aria-label={isPaused ? 'Resume announcement scrolling' : 'Pause announcement scrolling'}
-        aria-controls={trackId}
-        onClick={() => setIsPaused((paused) => !paused)}
-      >
-        {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-      </button>
     </aside>
   );
 };
