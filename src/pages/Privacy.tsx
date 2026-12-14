@@ -8,7 +8,7 @@ export const Privacy = () => {
     <>
       <SEOHead 
         title="Privacy Policy"
-        description="Privacy policy for EC Phở Vietnamese Noodle House in Greenville, NC. This website has no forms, no accounts, and sets no cookies of its own."
+        description="Privacy policy for EC Phở Vietnamese Noodle House in Greenville, NC. Learn about the analytics and cookies used on this website."
       />
       <section className="pt-40 pb-32">
         <Container>
@@ -31,21 +31,21 @@ export const Privacy = () => {
                 <section>
                   <h2 className="text-lg font-bold">Information We Collect</h2>
                   <p className="text-brand-dark/60 leading-relaxed">
-                    None through this website. We do not operate contact forms, reservation forms, customer accounts, or a newsletter. If you call us or send us an email, we receive whatever you choose to tell us, and we use it only to answer you.
+                    We do not ask for identifying information through this website. We do not operate contact forms, reservation forms, customer accounts, or a newsletter. If you call us or send us an email, we receive whatever you choose to tell us, and we use it only to answer you.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-lg font-bold">Website Analytics</h2>
                   <p className="text-brand-dark/60 leading-relaxed">
-                    We use Vercel Web Analytics to count page views, so we can tell which pages people find useful. It reports visits in aggregate, does not use cookies, and does not follow you to other websites. We cannot identify individual visitors from it.
+                    We use Vercel Web Analytics and Google Analytics 4 to understand how visitors use the site. Google Analytics measures visits and interactions, such as which pages are viewed and how visitors arrive. We do not send customer names, phone numbers, or email addresses to Google Analytics. We do not use Google Analytics for personalized advertising.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-lg font-bold">Cookies</h2>
                   <p className="text-brand-dark/60 leading-relaxed">
-                    This website sets no cookies of its own. The only cookies you may receive are from the Google Maps panel embedded on our Contact page, which your browser loads directly from Google.
+                    Google Analytics may use cookies to distinguish visits and measure site usage. The Google Maps panel on our Contact page may also use cookies. You can manage or block cookies in your browser settings. Learn more in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google’s explanation of how it uses data from sites that use its services</a>.
                   </p>
                 </section>
 
@@ -66,7 +66,7 @@ export const Privacy = () => {
                 <section>
                   <h2 className="text-lg font-bold">What We Do Not Do</h2>
                   <p className="text-brand-dark/60 leading-relaxed">
-                    We do not sell or rent personal information. We do not run advertising on this website, build visitor profiles, or share information with data brokers.
+                    We do not sell or rent personal information. We do not run personalized advertising on this website or share information with data brokers.
                   </p>
                 </section>
 
@@ -86,7 +86,7 @@ export const Privacy = () => {
 
                 <section className="pt-12 border-t border-brand-dark/10">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-brand-dark/30">
-                    Last updated: November 6, 2026
+                    Last updated: December 14, 2026
                   </p>
                 </section>
               </div>
