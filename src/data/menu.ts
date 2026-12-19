@@ -306,12 +306,12 @@ export const menuItems: MenuItem[] = [
     code: "EC1",
     name: "Pho Oxtail Beef",
     description: "Premium oxtail slow-simmered.",
-    price: "22.50",
+    price: "24.50",
     category: "Noodle Soups (Phở)",
     tags: ["Premium"],
     variations: [
-      { name: "Regular", price: "22.50" },
-      { name: "Large", price: "27.00" }
+      { name: "Regular", price: "24.50" },
+      { name: "Large", price: "29.00" }
     ]
   },
   {
@@ -319,12 +319,12 @@ export const menuItems: MenuItem[] = [
     code: "EC2",
     name: "Pho Ribs Beef",
     description: "Tender beef ribs with pho broth.",
-    price: "22.50",
+    price: "24.50",
     category: "Noodle Soups (Phở)",
     tags: ["Premium"],
     variations: [
-      { name: "Regular", price: "22.50" },
-      { name: "Large", price: "27.00" }
+      { name: "Regular", price: "24.50" },
+      { name: "Large", price: "29.00" }
     ]
   },
 
