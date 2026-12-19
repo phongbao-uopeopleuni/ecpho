@@ -1,4 +1,5 @@
 import express from "express";
+import { createServer as createHttpServer } from "node:http";
 import path from "node:path";
 import { redirects } from "./vercel.json";
 
@@ -13,9 +14,16 @@ for (const { source, destination, statusCode } of redirects) {
 }
 
 async function startServer() {
-  if (process.env.NODE_ENV !== "production") {
+  const production = process.env.NODE_ENV === "production";
+  const host = production ? (process.env.HOST ?? "0.0.0.0") : "127.0.0.1";
+  const server = createHttpServer(app);
+  if (!production) {
     const { createServer } = await import("vite");
-    const vite = await createServer({ server: { middlewareMode: true }, appType: "spa" });
+    // Share the loopback listener so HMR cannot open a separate network port.
+    const vite = await createServer({
+      server: { middlewareMode: true, host, hmr: process.env.DISABLE_HMR === "true" ? false : { server } },
+      appType: "spa",
+    });
     app.use(vite.middlewares);
   } else {
     const dist = typeof __dirname === "string" ? __dirname : path.resolve("dist");
@@ -34,8 +42,8 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT ?? 3000);
-  app.listen(port, process.env.HOST ?? "0.0.0.0", () => {
-    console.log(`Server running on port ${port}`);
+  server.listen(port, host, () => {
+    console.log(`Server running at http://${host}:${port}`);
   });
 }
 
