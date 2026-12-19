@@ -7,6 +7,12 @@ Format: `[Phase X] — YYYY-MM-DD — Short description`
 
 ---
 
+## [Phase 15] — 2026-12-19 — Dọn mã và kiểm tra TypeScript
+
+Xóa `Badge.tsx`, `urlMigration.ts`, các import, trường dữ liệu, kiểu CSS và ghi chú không còn sử dụng. Bỏ Autoprefixer khỏi danh sách công cụ phát triển. Quy tắc chuyển hướng vẫn lấy từ `vercel.json`. Thẻ mạng xã hội vẫn do `SEOHead.tsx` tạo.
+
+Lệnh `npm run lint` chạy trong bước bắt buộc `EC Pho verification` trên GitHub. TypeScript báo lỗi khi phát hiện biến cục bộ, import, tham số hoặc nhãn không dùng và câu lệnh không thể chạy. Các tệp không được import vẫn cần được rà soát riêng.
+
 ## [Phase 14] — 2026-12-19 — Tối ưu tải trang
 
 Tách JavaScript theo trang và tải song song các mô-đun cần cho URL hiện tại. React tạo sẵn HTML đầy đủ cho từng trang. Trình duyệt nhận liên kết phông chữ ngay trong HTML và lưu các tệp có tên chứa mã băm trong `/assets/` tối đa một năm trên Vercel.

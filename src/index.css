@@ -36,14 +36,6 @@
   scrollbar-width: none;
 }
 
-.text-editorial {
-  @apply font-serif italic font-medium;
-}
-
-.card-shadow {
-  box-shadow: 0 4px 25px -4px rgba(60, 50, 40, 0.06);
-}
-
 .border-subtle {
   @apply border border-brand-dark/5;
 }

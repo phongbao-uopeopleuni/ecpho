@@ -1283,10 +1283,6 @@ function addNarrativeMetadata() {
       maybeAdd(suggestedTests, 'Verify CSP, frame, and referrer headers are present in deployed responses.');
       maybeAdd(securityNotes, 'Changes here can silently relax CSP or clickjacking protections.');
     }
-    if (node.path === 'src/data/urlMigration.ts') {
-      maybeAdd(learningNotes, 'This looks like legacy migration planning data. Check whether it should be wired into runtime redirects or removed.');
-      maybeAdd(suggestedTests, 'Decide whether legacy URL mappings need coverage or cleanup as dead code.');
-    }
     if (node.isOrphan) {
       maybeAdd(learningNotes, 'This node is currently detached from the main graph and is a candidate for cleanup or future wiring.');
     }
@@ -1350,7 +1346,6 @@ function detectReviewAreas() {
   const seoNode = graph.nodes.find((node) => node.path === 'src/layouts/shared/SEOHead.tsx');
   const menuNode = graph.nodes.find((node) => node.path === 'src/pages/Menu.tsx');
   const blogDetailNode = graph.nodes.find((node) => node.path === 'src/pages/BlogPostDetail.tsx');
-  const orphanNode = graph.nodes.find((node) => node.path === 'src/data/urlMigration.ts');
 
   if (appNode) {
     reviewAreas.push('Read src/main.tsx -> src/App.tsx first to map the SPA bootstrap and full client route table.');
@@ -1366,9 +1361,6 @@ function detectReviewAreas() {
   }
   if (seoNode) {
     reviewAreas.push('Include SEOHead.tsx, utils/schema.ts, and data/business.ts in any SEO or security review because canonical/meta/schema generation converges there.');
-  }
-  if (orphanNode) {
-    reviewAreas.push('Inspect src/data/urlMigration.ts as likely dead or planned migration data because it is currently disconnected from runtime flow.');
   }
   reviewAreas.push('Review server.ts with vercel.json/public/_headers for runtime entry, SPA rewrite behavior, and browser security headers.');
   return unique(reviewAreas);
@@ -1496,7 +1488,6 @@ function renderOverviewMarkdown() {
     '3. Pick one simple route (`src/pages/Home.tsx`) and one richer route (`src/pages/Menu.tsx` or `src/pages/BlogPostDetail.tsx`) to see the normal page composition pattern.',
     '4. Read `src/layouts/shared/SEOHead.tsx`, `src/utils/schema.ts`, and `src/data/business.ts` before touching SEO, metadata, business info, or social previews.',
     '5. Review `server.ts`, `vercel.json`, and `public/_headers` before changing deployment, rewrites, or browser security policy.',
-    '6. Check `src/data/urlMigration.ts` last as a cleanup candidate because it is currently disconnected from runtime flow.',
     '',
     '## 8. Review Areas',
     '',
