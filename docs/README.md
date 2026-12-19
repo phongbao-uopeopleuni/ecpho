@@ -96,6 +96,7 @@ Mốc thay đổi lớn, mới nhất trước.
 
 | Ngày | Việc | Tài liệu |
 |---|---|---|
+| 2026-12-19 | Dọn mã không dùng và bật kiểm tra TypeScript trong CI | [`CHANGELOG.md`](./CHANGELOG.md) |
 | 2026-12-19 | Giảm JavaScript tải ban đầu và kiểm tra dung lượng trang chủ, Menu | [`CHANGELOG.md`](./CHANGELOG.md) |
 | 2026-12-19 | Vá thư viện, giới hạn máy chủ phát triển và bảo vệ quy trình GitHub | [`SECURITY.md`](../SECURITY.md) |
 | 2026-11-26 | Thêm thanh thông báo nghỉ Thanksgiving, chữ chạy và hiệu ứng chú ý | [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) |
@@ -116,16 +117,16 @@ Mốc thay đổi lớn, mới nhất trước.
 
 ---
 
-## Việc còn tồn (tổng hợp)
+## Theo dõi các việc sau kiểm tra
 
 Gom từ các tài liệu audit để không phải mở từng file.
 
-| # | Việc | Mức | Nguồn |
+| # | Việc | Trạng thái | Nguồn |
 |---|---|---|---|
-| 1 | Trang 404 thiếu `noindex` → soft 404 | Trung bình | [`navigation-audit.md` §6.4](./navigation-audit.md) |
-| 2 | `urlMigration.ts` là dead code, không được import | Thấp | [`navigation-audit.md` §6.1](./navigation-audit.md) |
+| 1 | Đã xác minh phản hồi HTTP 404 và `noindex` cho URL không tồn tại | Đã xử lý | [`scripts/check-seo.mjs`](../scripts/check-seo.mjs) |
+| 2 | Đã xóa `urlMigration.ts`. Cấu hình chuyển hướng nằm trong `vercel.json` | Đã xử lý | [`CHANGELOG.md`](./CHANGELOG.md) |
 
-Các việc trên là tồn đọng được ghi nhận trong audit cũ; lần rà soát tài liệu 25/10 không chạy lại kiểm thử chức năng hoặc đo bundle. Báo cáo 16/10 có phạm vi riêng, không chứng nhận Safari/Firefox, thiết bị thật, Googlebot hoặc thứ hạng SEO.
+Các báo cáo cũ ghi nhận kết quả tại thời điểm kiểm tra. Xem bảng trên để biết trạng thái mới nhất của từng mục.
 
 ---
 
@@ -143,7 +144,7 @@ Các việc trên là tồn đọng được ghi nhận trong audit cũ; lần r
 3. **Thêm một dòng vào đúng nhóm** ở mục *Phân loại tài liệu* phía trên.
 4. **Thêm mốc vào *Dòng thời gian*.**
 5. **Nếu có thay đổi mã nguồn**, ghi thêm một mục trong [`CHANGELOG.md`](./CHANGELOG.md) theo format `[Phase X] — YYYY-MM-DD — Mô tả`, mới nhất đặt trên cùng.
-6. **Nếu tài liệu để lại việc chưa làm**, thêm vào bảng *Việc còn tồn*.
+6. **Nếu tài liệu để lại việc chưa làm**, thêm vào bảng *Theo dõi các việc sau kiểm tra*.
 7. **Trình bày chuyên nghiệp, không thêm emoji hoặc icon trang trí.** Dùng tiêu đề rõ ràng và trạng thái bằng chữ; chỉ giữ ký hiệu cần thiết để diễn đạt nội dung kỹ thuật.
 
 **Ý nghĩa trạng thái:**

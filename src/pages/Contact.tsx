@@ -2,7 +2,7 @@ import { Container } from '../components/ui/Container';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { business } from '../data/business';
 import { Button } from '../components/ui/Button';
-import { Phone, MapPin, Clock, ExternalLink, Mail } from 'lucide-react';
+import { Phone, MapPin, ExternalLink } from 'lucide-react';
 import { m as motion } from 'motion/react';
 
 export const Contact = () => {
@@ -93,7 +93,6 @@ export const Contact = () => {
                   <h2 className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em] mb-8">Hours</h2>
                   <div className="grid grid-cols-1 gap-4">
                     {(() => {
-                      // Group consecutive days with the same open/close hours
                       const groups: { days: string[]; open: string; close: string }[] = [];
                       business.hours.forEach(h => {
                         const last = groups[groups.length - 1];

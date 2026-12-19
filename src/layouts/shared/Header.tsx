@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Phone, ShoppingBag, Facebook, Instagram, Search, Mail } from 'lucide-react';
-import { Button } from '../../components/ui/Button';
+import { Menu, X, Phone, Facebook, Instagram, Search, Mail } from 'lucide-react';
 import { Container } from '../../components/ui/Container';
 import { business } from '../../data/business';
 import { cn } from '../../utils/format';
