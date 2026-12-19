@@ -22,9 +22,29 @@ export async function checkSEO(outDir, { indexable, origin, dishCount }) {
     }
     const titles = new Set();
     const assets = new Set();
+    const scriptSizes = new Map();
     for (const path of [...indexable, '/privacy', '/terms']) {
       const html = await (await request(path)).text();
+      // Inline JavaScript is blocked by CSP. Each static page must be complete.
+      assert.doesNotMatch(html, /<script\b(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>|<!--\$[?!]-->/i, path);
       const head = html.split('</head>')[0];
+      assert.match(head, /<link rel="modulepreload" crossorigin href="\/assets\/[^"]+\.js">/, path);
+      assert.match(head, /<script type="module"[^>]+src="\/assets\/[^"]+\.js"/, path);
+      // Count the entry and every preloaded module, including shared dependencies.
+      const modules = new Set(Array.from(head.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g), m => m[1]));
+      let bytes = 0;
+      for (const url of modules) {
+        if (!scriptSizes.has(url)) {
+          const response = await request(url);
+          assert.match(response.headers.get('content-type'), /javascript/, url);
+          scriptSizes.set(url, (await response.arrayBuffer()).byteLength);
+        }
+        bytes += scriptSizes.get(url);
+      }
+      if (path === '/' || path === '/menu') {
+        console.log(`Initial JS ${path}: ${bytes} bytes`);
+        assert.ok(bytes < 500_000, `${path} loads ${bytes} bytes of JavaScript`);
+      }
       const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
       assert.ok(title && !titles.has(title), `Missing or duplicate title at ${path}`);
       titles.add(title);

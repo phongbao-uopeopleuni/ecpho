@@ -3,7 +3,7 @@ import { Container } from '../components/ui/Container';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { restaurantImages, menuGallery } from '../data/gallery';
 import { optimizedImageSrcSet, optimizedImageUrl } from '../utils/assets';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 
 export const Gallery = () => {
   const [activeTab, setActiveTab] = useState(menuGallery[0].id);

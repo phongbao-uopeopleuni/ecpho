@@ -1,16 +1,10 @@
-import { MotionConfig } from 'motion/react';
-import { Link, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy } from 'react';
+import { LazyMotion, domAnimation, MotionConfig } from 'motion/react';
+import { Link, Navigate, useLocation, useRoutes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 import { BaseLayout } from './layouts/BaseLayout';
-import { Home } from './pages/Home';
-import { Menu } from './pages/Menu';
-import { Gallery } from './pages/Gallery';
-import { Blog } from './pages/Blog';
-import { BlogPostDetail } from './pages/BlogPostDetail';
-import { Contact } from './pages/Contact';
-import { Privacy } from './pages/Privacy';
-import { Terms } from './pages/Terms';
+import './pages/Menu.css';
 import { redirects } from '../vercel.json';
 import { ScrollToTop } from './components/ScrollToTop';
 
@@ -36,25 +30,39 @@ const NotFound = () => (
   </div>
 );
 
+const Home = lazy(() => import('./pages/Home').then(mod => ({ default: mod.Home })));
+const Menu = lazy(() => import('./pages/Menu').then(mod => ({ default: mod.Menu })));
+const Gallery = lazy(() => import('./pages/Gallery').then(mod => ({ default: mod.Gallery })));
+const Blog = lazy(() => import('./pages/Blog').then(mod => ({ default: mod.Blog })));
+const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail').then(mod => ({ default: mod.BlogPostDetail })));
+const Contact = lazy(() => import('./pages/Contact').then(mod => ({ default: mod.Contact })));
+const Privacy = lazy(() => import('./pages/Privacy').then(mod => ({ default: mod.Privacy })));
+const Terms = lazy(() => import('./pages/Terms').then(mod => ({ default: mod.Terms })));
+
+// Use the same route definitions to preload the active page during prerendering.
+export const pages = {
+  Home: { path: '/', element: <Home /> },
+  Menu: { path: '/menu', element: <Menu /> },
+  Gallery: { path: '/gallery', element: <Gallery /> },
+  Blog: { path: '/blog', element: <Blog /> },
+  BlogPostDetail: { path: '/blog/:slug', element: <BlogPostDetail notFound={<NotFound />} /> },
+  Contact: { path: '/contact', element: <Contact /> },
+  Privacy: { path: '/privacy', element: <Privacy /> },
+  Terms: { path: '/terms', element: <Terms /> },
+};
+
+const routes = [...Object.values(pages), { path: '*', element: <Fallback /> }];
+
 function App() {
   const location = useLocation();
+  const content = useRoutes(routes, location);
   return (
     <HelmetProvider>
       <MotionConfig reducedMotion="user">
-        <ScrollToTop />
-        <BaseLayout>
-          <Routes location={location}>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPostDetail notFound={<NotFound />} />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route path="*" element={<Fallback />} />
-          </Routes>
-        </BaseLayout>
+        <LazyMotion features={domAnimation} strict>
+          <ScrollToTop />
+          <BaseLayout>{content}</BaseLayout>
+        </LazyMotion>
         <Analytics />
       </MotionConfig>
     </HelmetProvider>

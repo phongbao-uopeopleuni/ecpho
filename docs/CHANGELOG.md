@@ -7,6 +7,12 @@ Format: `[Phase X] — YYYY-MM-DD — Short description`
 
 ---
 
+## [Phase 14] — 2026-12-19 — Tối ưu tải trang
+
+Tách JavaScript theo trang và tải song song các mô-đun cần cho URL hiện tại. React tạo sẵn HTML đầy đủ cho từng trang. Trình duyệt nhận liên kết phông chữ ngay trong HTML và lưu các tệp có tên chứa mã băm trong `/assets/` tối đa một năm trên Vercel.
+
+So với bản `4a0275d`, tổng JavaScript ứng dụng tải ban đầu trước nén giảm từ 587 kB xuống khoảng 415 kB trên trang chủ và 424 kB trên Menu. Phép đo tính cả mô-đun dùng chung, không bao gồm Analytics. `npm run test:seo` kiểm tra các tệp này, ngưỡng 500 kB cho hai trang và việc tạo HTML không có JavaScript nội tuyến.
+
 ## [Phase 13] — 2026-12-19 — Bảo mật thư viện và GitHub
 
 Cập nhật Vite, React Router và semver. Máy chủ phát triển và HMR dùng chung cổng trên 127.0.0.1. GitHub Actions kiểm tra thư viện, TypeScript và SEO trên PR vào main. Chỉ job triển khai trên main có quyền ghi Pages và cấp token OIDC. Xem [quy tắc bảo vệ main và Dependabot](../SECURITY.md).

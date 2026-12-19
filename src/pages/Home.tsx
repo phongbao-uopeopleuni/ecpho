@@ -1,5 +1,5 @@
 import { Heart, Leaf, Users } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { FeaturedDishes } from '../components/sections/FeaturedDishes';
 import { Hero } from '../components/sections/Hero';
 import { business } from '../data/business';

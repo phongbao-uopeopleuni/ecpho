@@ -7,9 +7,9 @@ import { formatPrice, slugify, legacySlugify } from '../utils/format';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { Info } from 'lucide-react';
 import { business } from '../data/business';
-import { generateBreadcrumbSchema, generateMenuSchema } from '../utils/schema';
+import { generateBreadcrumbSchema } from '../utils/schema';
+import { generateMenuSchema } from '../utils/menuSchema';
 import { optimizedImageSrcSet, optimizedImageUrl } from '../utils/assets';
-import './Menu.css';
 
 const menuSchemas = [
   generateMenuSchema(),

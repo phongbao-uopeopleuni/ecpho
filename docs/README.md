@@ -96,6 +96,7 @@ Mốc thay đổi lớn, mới nhất trước.
 
 | Ngày | Việc | Tài liệu |
 |---|---|---|
+| 2026-12-19 | Giảm JavaScript tải ban đầu và kiểm tra dung lượng trang chủ, Menu | [`CHANGELOG.md`](./CHANGELOG.md) |
 | 2026-12-19 | Vá thư viện, giới hạn máy chủ phát triển và bảo vệ quy trình GitHub | [`SECURITY.md`](../SECURITY.md) |
 | 2026-11-26 | Thêm thanh thông báo nghỉ Thanksgiving, chữ chạy và hiệu ứng chú ý | [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) |
 | 2026-10-25 | Vá thư viện và siết CSP; audit 13 → 0, thử chặn script và onclick | [`security-fix-2026-10-25.md`](./security-fix-2026-10-25.md) |
@@ -123,7 +124,6 @@ Gom từ các tài liệu audit để không phải mở từng file.
 |---|---|---|---|
 | 1 | Trang 404 thiếu `noindex` → soft 404 | Trung bình | [`navigation-audit.md` §6.4](./navigation-audit.md) |
 | 2 | `urlMigration.ts` là dead code, không được import | Thấp | [`navigation-audit.md` §6.1](./navigation-audit.md) |
-| 3 | Cảnh báo bundle vượt 500 kB; 532 kB là số đo audit 03/08, chưa phải số đo hiện tại | Thấp | [`navigation-audit.md` §6.2](./navigation-audit.md) |
 
 Các việc trên là tồn đọng được ghi nhận trong audit cũ; lần rà soát tài liệu 25/10 không chạy lại kiểm thử chức năng hoặc đo bundle. Báo cáo 16/10 có phạm vi riêng, không chứng nhận Safari/Firefox, thiết bị thật, Googlebot hoặc thứ hạng SEO.
 

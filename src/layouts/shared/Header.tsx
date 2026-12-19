@@ -6,7 +6,7 @@ import { Container } from '../../components/ui/Container';
 import { business } from '../../data/business';
 import { cn } from '../../utils/format';
 import { assetUrl } from '../../utils/assets';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 import { AnnouncementBar } from './AnnouncementBar';
 
 export const Header = () => {
