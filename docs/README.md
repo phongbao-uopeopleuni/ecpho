@@ -1,156 +1,36 @@
-# Chỉ mục tài liệu — EC Phở
+# EC Phở · Chỉ mục tài liệu
 
-Điểm vào duy nhất cho toàn bộ tài liệu của dự án. Bắt đầu tra cứu từ đây.
+**Ngày:** 2026-12-19 · **Phạm vi:** hướng dẫn hiện hành và hồ sơ kiểm chứng · **Trạng thái:** Hiệu lực
 
-**Cập nhật lần cuối:** 2026-12-19
+## Bắt đầu theo công việc
 
-Rà soát gần nhất: [báo cáo độ đầy đủ của tài liệu](./documentation-review-2026-10-25.md). Bằng chứng kiểm thử ngày 16/10 đã được lưu trong Git tại [`evidence/2026-10-16/`](./evidence/2026-10-16/README.md); không còn phụ thuộc vào cache local để đọc các kết quả chính.
-
----
-
-## Tra cứu nhanh
-
-| Bạn cần gì | Đọc tài liệu nào |
+| Mục tiêu | Tài liệu |
 |---|---|
-| Chạy dự án lần đầu, biết stack | [`README.md`](../README.md) (thư mục gốc) |
-| Sửa nội dung: món ăn, giờ mở cửa, ảnh | [`README.md`](../README.md) → mục *Updating Information* |
-| Biết file nào gọi file nào | [`code-knowledge-graph/OVERVIEW.md`](./code-knowledge-graph/OVERVIEW.md) + `viewer.html` |
-| Xem đã thay đổi gì, khi nào | [`CHANGELOG.md`](./CHANGELOG.md) |
-| Đổi thông báo đầu trang, nghỉ lễ và hiệu ứng chú ý | [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) |
-| Cập nhật thư viện, CSP và kiểm chứng chặn script | [`security-fix-2026-10-25.md`](./security-fix-2026-10-25.md) |
-| Baseline bảo mật, các khuyến nghị về quyền deploy còn mở | [`security-review-2026-10-25.md`](./security-review-2026-10-25.md) |
-| 5 bài mới về Taro, chè, bún bò sả, cơm sườn trứng, General Tso | [`blog-additions-review-2026-10-25.md`](./blog-additions-review-2026-10-25.md) |
-| Menu hiện tại: bố cục, ảnh chạy, tiêu đề, thanh mục mobile | [`menu-review-2026-10-16.md`](./menu-review-2026-10-16.md) |
-| 10 bài mới: món ăn, keyword, SEO và phạm vi rà plagiarism | [`blog-content-review-2026-10-16.md`](./blog-content-review-2026-10-16.md) |
-| Ảnh và số liệu kiểm chứng Menu / Blog | [`evidence/2026-10-16/README.md`](./evidence/2026-10-16/README.md) |
-| Lỗi cuộn trang / điều hướng / anchor menu | [`navigation-audit.md`](./navigation-audit.md) |
-| Vấn đề SEO, canonical, schema, sitemap | [`SEO_REFACTOR_PLAN.md`](./SEO_REFACTOR_PLAN.md) |
-| URL cũ từ Google Sites, redirect, DNS | [`MIGRATION.md`](./MIGRATION.md) |
-| CSP, XSS, rủi ro bảo mật | [`SECURITY.md`](../SECURITY.md) (thư mục gốc) |
-| Quy ước đặt tên và thư mục ảnh | [`public/images/README.md`](../public/images/README.md) |
+| Tiếp nhận dự án | [AGENTS.md](../AGENTS.md) → [MEMORY.md](MEMORY.md) |
+| Tra nâng cấp theo ngày, chủ đề, PR, SHA hoặc mã món | [CHANGELOG.md](CHANGELOG.md) |
+| Cài đặt, chạy, xem trước | [README gốc](../README.md) |
+| Sửa Menu, Updates, giờ mở cửa, Gallery, Blog | [Bảng nguồn dữ liệu](MEMORY.md) và [quy ước ảnh](../public/images/README.md) |
+| Kiểm thử, SEO, GA4, CSP và phát hành | [OPERATIONS.md](OPERATIONS.md) và [SECURITY.md](../SECURITY.md) |
+| Tìm route, module và phụ thuộc | [Tổng quan](code-knowledge-graph/OVERVIEW.md), [viewer local](code-knowledge-graph/viewer.html), [JSON](code-knowledge-graph/ecpho.code-knowledge-graph.json), [dữ liệu nhúng](code-knowledge-graph/ecpho.code-knowledge-graph.data.js) |
 
----
+Mở `viewer.html` trên máy cùng tệp dữ liệu nhúng. Sơ đồ được sinh từ [công cụ trong repo](../scripts/generate-code-knowledge-graph.mjs).
 
-## Phân loại tài liệu
+## Hồ sơ lịch sử
 
-### Nhóm 1 — Tổng quan & kiến trúc
+Mỗi báo cáo phản ánh thời điểm ghi nhận. Tra [sổ nâng cấp](CHANGELOG.md) để xem thay đổi sau đó. Đặc biệt, hướng dẫn chuyển miền, mô tả redirect, giá cũ và thông báo nghỉ lễ trong hồ sơ có thể đã hết hiệu lực.
 
-Đọc trước khi đụng vào mã nguồn.
-
-| Tài liệu | Ngày | Trạng thái | Nội dung |
-|---|---|---|---|
-| [`README.md`](../README.md) | 2026-05-17 | Hiệu lực | Stack, lệnh dev/build, deploy, trỏ tới các file dữ liệu cần sửa |
-| [`code-knowledge-graph/OVERVIEW.md`](./code-knowledge-graph/OVERVIEW.md) | 2026-10-16 | Snapshot working tree | Bản đồ phụ thuộc; có cả MenuPreview chưa commit, không phải snapshot chỉ của HEAD |
-| [`code-knowledge-graph/viewer.html`](./code-knowledge-graph/viewer.html) | 2026-10-16 | Hiệu lực | Trình xem đồ thị tương tác — mở trực tiếp bằng trình duyệt |
-| [JSON](./code-knowledge-graph/ecpho.code-knowledge-graph.json) / [dữ liệu viewer](./code-knowledge-graph/ecpho.code-knowledge-graph.data.js) | 2026-10-16 | Snapshot working tree | Hai dạng dữ liệu của cùng một lần sinh đồ thị |
-
-> Sinh lại đồ thị: `npm run graph:code`
-
-### Nhóm 2 — Lịch sử thay đổi
-
-Nguồn chân lý về việc *gì đã đổi, ngày nào, vì sao*.
-
-| Tài liệu | Ngày | Trạng thái | Nội dung |
-|---|---|---|---|
-| [`CHANGELOG.md`](./CHANGELOG.md) | 2026-10-25 | Hiệu lực | Nhật ký theo phase, mới nhất ở trên. Format: `[Phase X] — YYYY-MM-DD — Mô tả` |
-
-### Nhóm 3 — Audit & kế hoạch kỹ thuật
-
-Báo cáo điều tra kèm bằng chứng đo đạc và việc còn tồn.
-
-| Tài liệu | Ngày | Trạng thái | Nội dung |
-|---|---|---|---|
-| [`security-fix-2026-10-25.md`](./security-fix-2026-10-25.md) | 2026-10-25 | Đã kiểm chứng production | Audit 13 → 0, chặn script / onclick, header và SEO trên domain thật; sửa metadata lock cho npm 10 |
-| [`security-review-2026-10-25.md`](./security-review-2026-10-25.md) | 2026-10-25 | Baseline trước sửa | Đối chiếu source, advisory, header production và rule GitHub; tham chiếu báo cáo khắc phục cho trạng thái sau sửa |
-| [`menu-review-2026-10-16.md`](./menu-review-2026-10-16.md) | 2026-10-16 | Lưu trữ kiểm chứng | Trạng thái Menu sau các chỉnh sửa mới nhất và liên kết tới số liệu / ảnh |
-| [`blog-content-review-2026-10-16.md`](./blog-content-review-2026-10-16.md) | 2026-10-16 | Lưu trữ kiểm chứng | 10 món, keyword, SEO, phương pháp và giới hạn rà trùng lặp |
-| [`blog-additions-review-2026-10-25.md`](./blog-additions-review-2026-10-25.md) | 2026-10-25 | Kiểm chứng local | Năm bài bổ sung, tổng 20 bài, ảnh, keyword, liên kết món và rà trùng lặp |
-| [`documentation-review-2026-10-25.md`](./documentation-review-2026-10-25.md) | 2026-10-25 | Đã hoàn thành | Kiểm kê tài liệu, phần thiếu đã bổ sung, giới hạn của lần rà soát |
-| [`evidence/2026-10-16/README.md`](./evidence/2026-10-16/README.md) | 2026-10-25 | Lưu trữ | 20 file bằng chứng gốc và manifest SHA256, kiểm chứng thực hiện ngày 16/10 |
-| [`navigation-audit.md`](./navigation-audit.md) | 2026-08-03 | Lưu trữ | Audit cũ: 5 lỗi đã sửa, 3 việc còn mở; mô tả Menu mới nằm ở báo cáo 16/10 |
-| [`SEO_REFACTOR_PLAN.md`](./SEO_REFACTOR_PLAN.md) | 2026-05-29 | Đã hoàn thành | Kế hoạch SEO 5 phase — đã triển khai xong, giữ để tham chiếu |
-| [`SECURITY.md`](../SECURITY.md) | 2026-12-19 | Hiệu lực | CSP, bảo trì thư viện, máy chủ phát triển và quy tắc GitHub |
-| [`ec-pho-seo-audit.docx`](./ec-pho-seo-audit.docx) | 2026-05-29 | Lưu trữ | Báo cáo SEO đầy đủ dạng Word, kèm bảng vấn đề và cơ hội từ khoá |
-| [`ec-pho-refactor-plan.docx`](./ec-pho-refactor-plan.docx) | 2026-05-29 | Lưu trữ | Kế hoạch refactor theo phase kèm snippet và đánh giá rủi ro |
-
-### Nhóm 4 — Vận hành & triển khai
-
-| Tài liệu | Ngày | Trạng thái | Nội dung |
-|---|---|---|---|
-| [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) | 2026-11-26 | Đã kiểm chứng local | Cách đổi/tắt thông báo, hiệu ứng, trợ năng và bằng chứng desktop/mobile |
-| [`MIGRATION.md`](./MIGRATION.md) | 2026-05-17 | Lưu trữ | Hướng dẫn migration ban đầu; URL và quy trình hosting phải đối chiếu cấu hình hiện tại |
-
-> **Ghi chú:** file này trước đây nằm ở gốc với tên `README_MIGRATION.md`. Đã chuyển vào `docs/`; nội dung hướng dẫn được giữ, các icon trang trí đã được bỏ theo quy ước trình bày.
-
-### Nhóm 5 — Tài nguyên
-
-| Tài liệu | Ngày | Trạng thái | Nội dung |
-|---|---|---|---|
-| [`public/images/README.md`](../public/images/README.md) | 2026-05-17 | Tham khảo | Cấu trúc ảnh và quy ước cũ; cần mở ảnh đối chiếu vì số file có thể lệch mã món hiện tại |
-
----
-
-## Dòng thời gian
-
-Mốc thay đổi lớn, mới nhất trước.
-
-| Ngày | Việc | Tài liệu |
-|---|---|---|
-| 2026-12-19 | Dọn mã không dùng và bật kiểm tra TypeScript trong CI | [`CHANGELOG.md`](./CHANGELOG.md) |
-| 2026-12-19 | Giảm JavaScript tải ban đầu và kiểm tra dung lượng trang chủ, Menu | [`CHANGELOG.md`](./CHANGELOG.md) |
-| 2026-12-19 | Vá thư viện, giới hạn máy chủ phát triển và bảo vệ quy trình GitHub | [`SECURITY.md`](../SECURITY.md) |
-| 2026-11-26 | Thêm thanh thông báo nghỉ Thanksgiving, chữ chạy và hiệu ứng chú ý | [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) |
-| 2026-10-25 | Vá thư viện và siết CSP; audit 13 → 0, thử chặn script và onclick | [`security-fix-2026-10-25.md`](./security-fix-2026-10-25.md) |
-| 2026-10-25 | Rà soát bảo mật source, thư viện, header và thiết lập GitHub | [`security-review-2026-10-25.md`](./security-review-2026-10-25.md) |
-| 2026-10-25 | Bổ sung năm bài món ăn, tổng 20 bài Blog | [`blog-additions-review-2026-10-25.md`](./blog-additions-review-2026-10-25.md) |
-| 2026-10-25 | Bổ sung báo cáo Menu, lưu bằng chứng vào docs, đồng bộ chỉ mục và trạng thái tài liệu | [`documentation-review-2026-10-25.md`](./documentation-review-2026-10-25.md) |
-| 2026-10-16 | 10 bài món ăn mới, keyword địa phương và metadata blog | [`blog-content-review-2026-10-16.md`](./blog-content-review-2026-10-16.md) |
-| 2026-10-16 | Menu gọn hơn, khôi phục ảnh chạy, tiêu đề EC Phở Menu và thanh mục mobile | [`menu-review-2026-10-16.md`](./menu-review-2026-10-16.md) |
-| 2026-10-16 | Sinh lại code graph, bổ sung tooling và tài liệu | [`code-knowledge-graph/OVERVIEW.md`](./code-knowledge-graph/OVERVIEW.md) |
-| 2026-08-03 | Audit điều hướng & cuộn trang — sửa 5 lỗi | [`navigation-audit.md`](./navigation-audit.md) |
-| 2026-06-07 | Cập nhật trình xem code knowledge graph | [`code-knowledge-graph/`](./code-knowledge-graph/) |
-| 2026-05-29 | Sinh code knowledge graph | [`code-knowledge-graph/OVERVIEW.md`](./code-knowledge-graph/OVERVIEW.md) |
-| 2026-05-29 | Hotfix CSP `transparenttextures.com` | [`CHANGELOG.md`](./CHANGELOG.md) |
-| 2026-05-29 | SEO Phase 1–5 hoàn thành | [`SEO_REFACTOR_PLAN.md`](./SEO_REFACTOR_PLAN.md) |
-| 2026-05-17 | Migration Google Sites → Vercel | [`MIGRATION.md`](./MIGRATION.md) |
-| 2026-05-16 | Audit bảo mật ban đầu | [`SECURITY.md`](../SECURITY.md) |
-
----
-
-## Theo dõi các việc sau kiểm tra
-
-Gom từ các tài liệu audit để không phải mở từng file.
-
-| # | Việc | Trạng thái | Nguồn |
-|---|---|---|---|
-| 1 | Đã xác minh phản hồi HTTP 404 và `noindex` cho URL không tồn tại | Đã xử lý | [`scripts/check-seo.mjs`](../scripts/check-seo.mjs) |
-| 2 | Đã xóa `urlMigration.ts`. Cấu hình chuyển hướng nằm trong `vercel.json` | Đã xử lý | [`CHANGELOG.md`](./CHANGELOG.md) |
-
-Các báo cáo cũ ghi nhận kết quả tại thời điểm kiểm tra. Xem bảng trên để biết trạng thái mới nhất của từng mục.
-
----
-
-## Quy ước khi thêm tài liệu mới
-
-Để chỉ mục này không bị trôi khỏi thực tế:
-
-1. **Đặt file trong `docs/`**, tên `kebab-case.md`. Không để tài liệu mới ở thư mục gốc — gốc chỉ giữ `README.md` và `SECURITY.md`.
-2. **Mở đầu file bằng khối metadata:**
-   ```markdown
-   **Ngày:** YYYY-MM-DD
-   **Phạm vi:** ...
-   **Trạng thái:** Hiệu lực | Đã hoàn thành | Lưu trữ
-   ```
-3. **Thêm một dòng vào đúng nhóm** ở mục *Phân loại tài liệu* phía trên.
-4. **Thêm mốc vào *Dòng thời gian*.**
-5. **Nếu có thay đổi mã nguồn**, ghi thêm một mục trong [`CHANGELOG.md`](./CHANGELOG.md) theo format `[Phase X] — YYYY-MM-DD — Mô tả`, mới nhất đặt trên cùng.
-6. **Nếu tài liệu để lại việc chưa làm**, thêm vào bảng *Theo dõi các việc sau kiểm tra*.
-7. **Trình bày chuyên nghiệp, không thêm emoji hoặc icon trang trí.** Dùng tiêu đề rõ ràng và trạng thái bằng chữ; chỉ giữ ký hiệu cần thiết để diễn đạt nội dung kỹ thuật.
-
-**Ý nghĩa trạng thái:**
-
-| Trạng thái | Nghĩa là |
+| Chủ đề | Hồ sơ và bằng chứng |
 |---|---|
-| Hiệu lực | Đang mô tả đúng hệ thống hiện tại, cần cập nhật khi mã đổi |
-| Đã hoàn thành | Kế hoạch đã triển khai xong, giữ lại để tham chiếu, không cần cập nhật |
-| Lưu trữ | Ảnh chụp tại một thời điểm, không bao giờ cập nhật |
+| Di chuyển và SEO | [Google Sites và DNS](MIGRATION.md), [kế hoạch SEO](SEO_REFACTOR_PLAN.md), [audit Word](ec-pho-seo-audit.docx), [kế hoạch Word](ec-pho-refactor-plan.docx) |
+| Điều hướng | [Cuộn trang, anchor, URL cũ](navigation-audit.md) |
+| Menu và Blog 16/10/2026 | [Menu](menu-review-2026-10-16.md), [10 bài viết](blog-content-review-2026-10-16.md), [bằng chứng](evidence/2026-10-16/README.md), [kiểm tra Menu](evidence/2026-10-16/menu/audit.md) |
+| Blog 25/10/2026 | [5 bài bổ sung](blog-additions-review-2026-10-25.md), [bằng chứng](evidence/2026-10-25/blog-additions/README.md) |
+| Bảo mật 25/10/2026 | [Đánh giá](security-review-2026-10-25.md), [khắc phục](security-fix-2026-10-25.md), [kiểm tra production](evidence/2026-10-25/security-fix/browser-production.json) |
+| Tài liệu 25/10/2026 | [Rà soát](documentation-review-2026-10-25.md), [kết quả](evidence/2026-10-25/documentation-checks.json) |
+| Updates 26/11/2026 | [Cơ chế thanh thông báo và ví dụ Thanksgiving](announcement-bar-2026-11-26.md) |
+
+## Quy ước duy trì
+
+- Cập nhật hướng dẫn hiện hành tại chỗ. Nếu cần tài liệu mới, đặt trong `docs/`, ưu tiên tên `kebab-case.md`, ghi ngày, phạm vi, trạng thái và thêm vào chỉ mục. Giữ báo cáo đã hoàn thành và bằng chứng lưu trữ theo ngày.
+- Duy trì một dòng thời gian trong `CHANGELOG.md`. Ghi việc còn mở và điều kiện cần xem lại trong `MEMORY.md`. Không lặp toàn bộ lịch sử vào bộ nhớ.
+- Kiểm tra liên kết, câu lệnh và đường dẫn theo mã thực tế. Tránh thêm chú thích lặp nội dung, biểu tượng trang trí, bí mật hay dữ liệu cá nhân.

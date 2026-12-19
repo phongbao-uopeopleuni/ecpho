@@ -1,65 +1,27 @@
 # EC Phở Vietnamese Noodle House
 
-Production-ready static website for EC Phở, Greenville, NC.
+Website [EC Phở tại Greenville, NC](https://www.ecphonoodlehousenc.com/) gồm Menu, Gallery, Blog, thông tin nhà hàng và liên kết đặt món DoorDash. React 19, React Router 7, TypeScript, Tailwind CSS 4 và Vite 6 tạo HTML tĩnh cho từng URL. Express phục vụ bản local.
 
-## Documentation
+[Quy tắc cho agent](AGENTS.md) · [Bộ nhớ dự án](docs/MEMORY.md) · [Sổ nâng cấp](docs/CHANGELOG.md) · [Chỉ mục](docs/README.md) · [Bảo mật](SECURITY.md)
 
-📖 **[docs/README.md](./docs/README.md)** — chỉ mục toàn bộ tài liệu, phân loại kèm ngày tháng. Bắt đầu tra cứu từ đó.
+## Chạy tại máy
 
-Lối tắt hay dùng: [Changelog](./docs/CHANGELOG.md) · [Audit điều hướng](./docs/navigation-audit.md) · [Migration & URL](./docs/MIGRATION.md) · [Bảo mật](./SECURITY.md)
+Dùng Node.js 24 như [GitHub Actions](.github/workflows/deploy.yml). Chạy lệnh ở thư mục gốc. Với bản clone mới, dùng `npm ci` theo `package-lock.json`. Lệnh này thay thế `node_modules/` nếu đã có.
 
-## Tech Stack
-- React + Vite
-- TypeScript
-- Tailwind CSS
-- React Router (client-side routing)
-- React Helmet Async (SEO)
-- Framer Motion (animations)
+| Lệnh | Kết quả |
+|---|---|
+| `npm run dev` | Mở `http://127.0.0.1:3000` theo mặc định. Dừng bằng Ctrl+C. |
+| `npm run lint` | Chạy TypeScript `tsc --noEmit`, kiểm tra cả biến, import, tham số và nhãn thừa cùng mã không thể chạy. |
+| `npm run test:seo` | Build trong `.seo-build-*`, kiểm tra qua HTTP ở cổng tạm rồi dọn thư mục. Giữ `dist/`. |
+| `npm run test:seo -- --preview` | Giữ bản kiểm thử ở URL in ra sau khi đạt. Nhấn Enter để đóng và dọn. |
+| `npm run build` | Xóa và tạo lại `dist/`. Chỉ chạy khi chấp nhận mất bản build cũ. |
+| `npm start` | Phục vụ `dist/server.cjs` đã build, mặc định `0.0.0.0:3000`. Đặt `HOST=127.0.0.1` nếu chỉ xem trên máy. |
+| `npm run graph:code` | Ghi lại bản đồ mã nguồn trong `docs/code-knowledge-graph/`. |
 
-## Development
+`PORT` đổi cổng dev và start. `HOST` chỉ tác động đến start. Sau khi dừng, kiểm tra cổng thực tế trên PowerShell bằng `netstat -ano | Select-String ':3000\s'`.
 
-```bash
-# Install dependencies
-npm install
+## Cập nhật và phát hành
 
-# Run dev server
-npm run dev
-```
-
-## Build
-
-```bash
-# Build and check SEO in a temporary directory, preserving dist/
-npm run test:seo
-
-# Recreate dist/ for production
-npm run build
-```
-
-## Deployment
-Vercel runs the production build and serves the prerendered pages from `dist/`.
-`vercel.json` defines clean URLs and permanent redirects. Unknown URLs use
-`404.html`. Keep those rules when deploying to a different host.
-
-When adding a blog post, update `public/sitemap.xml` alongside the post.
-For other public pages, also update `src/App.tsx` and `src/entry-server.tsx`.
-The build checks that the sitemap matches the public pages. Run
-`npm run test:seo -- --preview` to inspect the temporary build on localhost.
-Press Enter in the terminal to stop the preview and remove its files.
-
-### Updating Information
-- **Business Info**: `/src/data/business.ts` (Address, Hours, DoorDash link)
-- **Menu Items**: `/src/data/menu.ts`
-- **Gallery**: `/src/data/gallery.ts`
-- **Blog Posts**: `/src/data/blog.ts`
-- **SEO Metadata**: `/src/data/seo.ts`
-- **Images**: Place in `/public/images/`
-
-## Pre-launch Checklist
-- [ ] Verify final address in `business.ts`
-- [ ] Check DoorDash link
-- [ ] Add real Google Maps iframe in `Contact.tsx`
-- [ ] Replace Unsplash images with real food photography
-- [ ] Audit SEO titles and meta descriptions
-- [ ] Verify accessibility color contrast
-- [ ] Check `canonicalBaseUrl` in `src/data/business.ts` and the sitemap
+- Tìm đúng tệp trong [bảng nguồn dữ liệu](docs/MEMORY.md) và [hướng dẫn ảnh](public/images/README.md).
+- Khi thêm trang hoặc bài viết, đồng bộ [sitemap](public/sitemap.xml) với [danh sách URL](src/entry-server.tsx). Build sẽ dừng nếu hai bên lệch.
+- Theo [quy trình kiểm thử và xác minh](docs/OPERATIONS.md) trước khi phát hành. [Vercel](vercel.json) phục vụ `dist/` trên tên miền chính. Quy trình GitHub Pages chạy riêng.

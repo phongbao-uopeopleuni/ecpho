@@ -42,8 +42,8 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
+      "dependencyCount": 2,
+      "dependentCount": 0,
       "learningNotes": [
         "Start here to understand runtime bootstrapping and request flow."
       ],
@@ -96,7 +96,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
+      "dependencyCount": 2,
       "dependentCount": 0,
       "learningNotes": [],
       "suggestedTests": [],
@@ -128,7 +128,7 @@ window.__GRAPH_DATA__ = {
       "dependencyCount": 0,
       "dependentCount": 0,
       "learningNotes": [
-        "Read this early during security review because it defines browser-facing headers and SPA rewrite behavior."
+        "Read this early during security review to check browser-facing headers for the target host."
       ],
       "suggestedTests": [
         "Verify CSP, frame, and referrer headers are present in deployed responses.",
@@ -144,6 +144,31 @@ window.__GRAPH_DATA__ = {
       "path": "public/_headers",
       "language": "text",
       "extension": ""
+    },
+    {
+      "parentId": null,
+      "description": "Source file public/analytics.js.",
+      "tags": [],
+      "technicalKinds": [
+        "source"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:public/analytics.js",
+      "label": "analytics.js",
+      "type": "file",
+      "path": "public/analytics.js",
+      "language": "javascript",
+      "extension": ".js"
     },
     {
       "parentId": null,
@@ -222,12 +247,12 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": null,
-      "description": "Express runtime entry for local dev and production static serving.",
+      "description": "Source file scripts/build.mjs.",
       "tags": [],
       "technicalKinds": [
-        "server"
+        "source"
       ],
-      "riskLevel": "medium",
+      "riskLevel": "low",
       "isEntryPoint": true,
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
@@ -237,11 +262,67 @@ window.__GRAPH_DATA__ = {
       "dependentCount": 1,
       "learningNotes": [
         "Start here to understand runtime bootstrapping and request flow.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:scripts/build.mjs",
+      "label": "build.mjs",
+      "type": "file",
+      "path": "scripts/build.mjs",
+      "language": "javascript",
+      "extension": ".mjs"
+    },
+    {
+      "parentId": null,
+      "description": "Source file scripts/check-seo.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "source"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": true,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 2,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [
+        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
+      ],
+      "id": "file:scripts/check-seo.mjs",
+      "label": "check-seo.mjs",
+      "type": "file",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs"
+    },
+    {
+      "parentId": null,
+      "description": "Express runtime entry for local dev and production static serving.",
+      "tags": [],
+      "technicalKinds": [
+        "server"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": true,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 6,
+      "dependentCount": 1,
+      "learningNotes": [
+        "Start here to understand runtime bootstrapping and request flow.",
         "This is the runtime bridge between Vite dev middleware and production static serving.",
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
       "suggestedTests": [
-        "Smoke test dev middleware mode and production catch-all serving of index.html."
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
       ],
       "securityNotes": [
         "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
@@ -266,8 +347,8 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 35,
-      "dependentCount": 1,
+      "dependencyCount": 32,
+      "dependentCount": 3,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
@@ -279,33 +360,6 @@ window.__GRAPH_DATA__ = {
       "label": "App.tsx",
       "type": "file",
       "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx"
-    },
-    {
-      "parentId": null,
-      "description": "Component module src/components/CompatibilityPage.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "component"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": true,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 2,
-      "dependentCount": 1,
-      "learningNotes": [],
-      "suggestedTests": [],
-      "securityNotes": [
-        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
-      ],
-      "id": "file:src/components/CompatibilityPage.tsx",
-      "label": "CompatibilityPage.tsx",
-      "type": "file",
-      "path": "src/components/CompatibilityPage.tsx",
       "language": "typescript",
       "extension": ".tsx"
     },
@@ -347,7 +401,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 5,
+      "dependencyCount": 7,
       "dependentCount": 1,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
@@ -390,56 +444,6 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": null,
-      "description": "Homepage or section component module src/components/sections/ReviewMarquee.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "section"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "file:src/components/sections/ReviewMarquee.tsx",
-      "label": "ReviewMarquee.tsx",
-      "type": "file",
-      "path": "src/components/sections/ReviewMarquee.tsx",
-      "language": "typescript",
-      "extension": ".tsx"
-    },
-    {
-      "parentId": null,
-      "description": "Reusable UI component module src/components/ui/Badge.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "ui"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 2,
-      "dependentCount": 0,
-      "learningNotes": [],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "file:src/components/ui/Badge.tsx",
-      "label": "Badge.tsx",
-      "type": "file",
-      "path": "src/components/ui/Badge.tsx",
-      "language": "typescript",
-      "extension": ".tsx"
-    },
-    {
-      "parentId": null,
       "description": "Reusable UI component module src/components/ui/Button.tsx.",
       "tags": [],
       "technicalKinds": [
@@ -452,7 +456,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 2,
-      "dependentCount": 9,
+      "dependentCount": 6,
       "learningNotes": [
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
@@ -504,7 +508,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 2,
-      "dependentCount": 14,
+      "dependentCount": 12,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -529,7 +533,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 5,
+      "dependentCount": 6,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -554,7 +558,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 24,
+      "dependentCount": 35,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -629,7 +633,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 8,
+      "dependentCount": 9,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -653,7 +657,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
+      "dependencyCount": 0,
       "dependentCount": 2,
       "learningNotes": [],
       "suggestedTests": [],
@@ -667,33 +671,32 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": null,
-      "description": "Static data module src/data/urlMigration.ts.",
+      "description": "Source file src/entry-server.tsx.",
       "tags": [],
       "technicalKinds": [
-        "data"
+        "source"
       ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
+      "riskLevel": "medium",
+      "isEntryPoint": true,
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": true,
-      "dependencyCount": 0,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 6,
       "dependentCount": 0,
       "learningNotes": [
-        "This looks like legacy migration planning data. Check whether it should be wired into runtime redirects or removed.",
-        "This node is currently detached from the main graph and is a candidate for cleanup or future wiring."
+        "Start here to understand runtime bootstrapping and request flow.",
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
-      "suggestedTests": [
-        "Decide whether legacy URL mappings need coverage or cleanup as dead code."
-      ],
+      "suggestedTests": [],
       "securityNotes": [],
-      "id": "file:src/data/urlMigration.ts",
-      "label": "urlMigration.ts",
+      "id": "file:src/entry-server.tsx",
+      "label": "entry-server.tsx",
       "type": "file",
-      "path": "src/data/urlMigration.ts",
+      "path": "src/entry-server.tsx",
       "language": "typescript",
-      "extension": ".ts"
+      "extension": ".tsx"
     },
     {
       "parentId": null,
@@ -744,6 +747,58 @@ window.__GRAPH_DATA__ = {
       "label": "BaseLayout.tsx",
       "type": "file",
       "path": "src/layouts/BaseLayout.tsx",
+      "language": "typescript",
+      "extension": ".tsx"
+    },
+    {
+      "parentId": null,
+      "description": "Style sheet src/layouts/shared/AnnouncementBar.css.",
+      "tags": [],
+      "technicalKinds": [
+        "styles"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "style:src/layouts/shared/AnnouncementBar.css",
+      "label": "AnnouncementBar.css",
+      "type": "style",
+      "path": "src/layouts/shared/AnnouncementBar.css",
+      "language": "css",
+      "extension": ".css"
+    },
+    {
+      "parentId": null,
+      "description": "Layout module src/layouts/shared/AnnouncementBar.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "layout"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 4,
+      "dependentCount": 1,
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "label": "AnnouncementBar.tsx",
+      "type": "file",
+      "path": "src/layouts/shared/AnnouncementBar.tsx",
       "language": "typescript",
       "extension": ".tsx"
     },
@@ -931,7 +986,7 @@ window.__GRAPH_DATA__ = {
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
       "suggestedTests": [
-        "Verify missing slugs redirect safely and content blocks render expected quote/list/heading variants."
+        "Verify missing slugs render the noindex 404 page and content blocks render expected quote/list/heading variants."
       ],
       "securityNotes": [],
       "id": "file:src/pages/BlogPostDetail.tsx",
@@ -1060,7 +1115,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 20,
+      "dependencyCount": 23,
       "dependentCount": 1,
       "learningNotes": [
         "This page contains the richest client-side behavior: hash sync, scrolling, and category state.",
@@ -1080,49 +1135,22 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": null,
-      "description": "Page module src/pages/MenuPreview.tsx.",
+      "description": "Page module src/pages/Privacy.tsx.",
       "tags": [],
       "technicalKinds": [
         "page"
       ],
       "riskLevel": "medium",
       "isEntryPoint": false,
-      "isSecurityRelated": true,
+      "isSecurityRelated": false,
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 10,
+      "dependencyCount": 4,
       "dependentCount": 1,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
-      "suggestedTests": [],
-      "securityNotes": [
-        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
-      ],
-      "id": "file:src/pages/MenuPreview.tsx",
-      "label": "MenuPreview.tsx",
-      "type": "file",
-      "path": "src/pages/MenuPreview.tsx",
-      "language": "typescript",
-      "extension": ".tsx"
-    },
-    {
-      "parentId": null,
-      "description": "Page module src/pages/Privacy.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "page"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 3,
-      "dependentCount": 1,
-      "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
       "id": "file:src/pages/Privacy.tsx",
@@ -1139,15 +1167,17 @@ window.__GRAPH_DATA__ = {
       "technicalKinds": [
         "page"
       ],
-      "riskLevel": "low",
+      "riskLevel": "medium",
       "isEntryPoint": false,
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
-      "hasManyDependencies": false,
+      "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 3,
+      "dependencyCount": 4,
       "dependentCount": 1,
-      "learningNotes": [],
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact."
+      ],
       "suggestedTests": [],
       "securityNotes": [],
       "id": "file:src/pages/Terms.tsx",
@@ -1170,8 +1200,8 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 4,
-      "dependentCount": 8,
+      "dependencyCount": 5,
+      "dependentCount": 7,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
@@ -1198,7 +1228,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": true,
       "isOrphan": false,
       "dependencyCount": 4,
-      "dependentCount": 9,
+      "dependentCount": 7,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
@@ -1208,6 +1238,33 @@ window.__GRAPH_DATA__ = {
       "label": "format.ts",
       "type": "file",
       "path": "src/utils/format.ts",
+      "language": "typescript",
+      "extension": ".ts"
+    },
+    {
+      "parentId": null,
+      "description": "Utility module src/utils/menuSchema.ts.",
+      "tags": [],
+      "technicalKinds": [
+        "utility"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 4,
+      "dependentCount": 1,
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:src/utils/menuSchema.ts",
+      "label": "menuSchema.ts",
+      "type": "file",
+      "path": "src/utils/menuSchema.ts",
       "language": "typescript",
       "extension": ".ts"
     },
@@ -1225,7 +1282,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": true,
       "isOrphan": false,
       "dependencyCount": 5,
-      "dependentCount": 1,
+      "dependentCount": 2,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
       ],
@@ -1250,12 +1307,10 @@ window.__GRAPH_DATA__ = {
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
-      "isOrphan": true,
+      "isOrphan": false,
       "dependencyCount": 0,
       "dependentCount": 0,
-      "learningNotes": [
-        "This node is currently detached from the main graph and is a candidate for cleanup or future wiring."
-      ],
+      "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
       "id": "file:src/vite-env.d.ts",
@@ -1305,10 +1360,10 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 0,
+      "dependencyCount": 0,
+      "dependentCount": 3,
       "learningNotes": [
-        "Read this early during security review because it defines browser-facing headers and SPA rewrite behavior."
+        "Read this early during security review to check browser-facing headers for the target host."
       ],
       "suggestedTests": [
         "Verify CSP, frame, and referrer headers are present in deployed responses.",
@@ -1351,40 +1406,120 @@ window.__GRAPH_DATA__ = {
       "extension": ".ts"
     },
     {
-      "parentId": "file:server.ts",
-      "description": "startServer is a local function in server.ts.",
+      "parentId": "file:scripts/build.mjs",
+      "description": "pagePreloads is a local function in build.mjs.",
       "tags": [],
       "technicalKinds": [
         "local"
       ],
-      "riskLevel": "medium",
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 1,
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/build.mjs#pagePreloads",
+      "label": "pagePreloads",
+      "type": "function",
+      "path": "scripts/build.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "function:scripts/build.mjs#pagePreloads",
+      "description": "visit is a local function in build.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
       "isEntryPoint": false,
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 1,
-      "learningNotes": [
-        "This is the runtime bridge between Vite dev middleware and production static serving."
-      ],
-      "suggestedTests": [
-        "Smoke test dev middleware mode and production catch-all serving of index.html."
-      ],
-      "securityNotes": [
-        "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
-      ],
-      "id": "function:server.ts#startServer",
-      "label": "startServer",
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/build.mjs#visit",
+      "label": "visit",
       "type": "function",
-      "path": "server.ts",
-      "language": "typescript",
-      "extension": ".ts",
+      "path": "scripts/build.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
       "functionRole": "helper"
     },
     {
+      "parentId": "file:scripts/check-seo.mjs",
+      "description": "checkSEO is a local function in check-seo.mjs.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": true,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 1,
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [
+        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
+      ],
+      "id": "function:scripts/check-seo.mjs#checkSEO",
+      "label": "checkSEO",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "validation"
+    },
+    {
+      "parentId": "function:scripts/check-seo.mjs#checkSEO",
+      "description": "request is a function assigned in check-seo.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo.mjs#request",
+      "label": "request",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "db"
+    },
+    {
       "parentId": "file:server.ts",
-      "description": "Server route GET * declared in server.ts.",
+      "description": "Server route GET [source] declared in server.ts.",
       "tags": [],
       "technicalKinds": [
         "server-route"
@@ -1402,24 +1537,24 @@ window.__GRAPH_DATA__ = {
         "This is the runtime bridge between Vite dev middleware and production static serving."
       ],
       "suggestedTests": [
-        "Verify GET * reaches the expected handler.",
-        "Smoke test dev middleware mode and production catch-all serving of index.html."
+        "Verify GET [source] reaches the expected handler.",
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
       ],
       "securityNotes": [
         "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
       ],
-      "id": "api_route:server.ts#GET:*",
-      "label": "GET *",
+      "id": "api_route:server.ts#GET:[source]",
+      "label": "GET [source]",
       "type": "api_route",
       "path": "server.ts",
       "language": "typescript",
       "extension": ".ts",
-      "routePath": "*",
+      "routePath": "[source]",
       "httpMethod": "GET"
     },
     {
-      "parentId": "function:server.ts#startServer",
-      "description": "Inline handler for route GET *.",
+      "parentId": "file:server.ts",
+      "description": "Inline handler for route GET [source].",
       "tags": [
         "inline-handler"
       ],
@@ -1439,13 +1574,115 @@ window.__GRAPH_DATA__ = {
         "This handler sits directly behind a route, so route regressions will surface here first."
       ],
       "suggestedTests": [
-        "Smoke test dev middleware mode and production catch-all serving of index.html."
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
       ],
       "securityNotes": [
         "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
       ],
-      "id": "function:server.ts#GET:*:handler",
-      "label": "GET * handler",
+      "id": "function:server.ts#GET:[source]:handler",
+      "label": "GET [source] handler",
+      "type": "function",
+      "path": "server.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "file:server.ts",
+      "description": "startServer is a local function in server.ts.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 1,
+      "learningNotes": [
+        "This is the runtime bridge between Vite dev middleware and production static serving."
+      ],
+      "suggestedTests": [
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
+      ],
+      "securityNotes": [
+        "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
+      ],
+      "id": "function:server.ts#startServer",
+      "label": "startServer",
+      "type": "function",
+      "path": "server.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "file:server.ts",
+      "description": "Server route GET /blog declared in server.ts.",
+      "tags": [],
+      "technicalKinds": [
+        "server-route"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 1,
+      "learningNotes": [
+        "Use this route as an anchor for tracing URL to component handler.",
+        "This is the runtime bridge between Vite dev middleware and production static serving."
+      ],
+      "suggestedTests": [
+        "Verify GET /blog reaches the expected handler.",
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
+      ],
+      "securityNotes": [
+        "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
+      ],
+      "id": "api_route:server.ts#GET:/blog",
+      "label": "GET /blog",
+      "type": "api_route",
+      "path": "server.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "routePath": "/blog",
+      "httpMethod": "GET"
+    },
+    {
+      "parentId": "function:server.ts#startServer",
+      "description": "Inline handler for route GET /blog.",
+      "tags": [
+        "inline-handler"
+      ],
+      "technicalKinds": [
+        "route-handler"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [
+        "This is the runtime bridge between Vite dev middleware and production static serving.",
+        "This handler sits directly behind a route, so route regressions will surface here first."
+      ],
+      "suggestedTests": [
+        "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
+      ],
+      "securityNotes": [
+        "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
+      ],
+      "id": "function:server.ts#GET:/blog:handler",
+      "label": "GET /blog handler",
       "type": "function",
       "path": "server.ts",
       "language": "typescript",
@@ -1454,7 +1691,37 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": "file:src/App.tsx",
-      "description": "NotFoundPatch component renders part of the UI.",
+      "description": "Fallback component renders part of the UI.",
+      "tags": [],
+      "technicalKinds": [
+        "local",
+        "component"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 2,
+      "dependentCount": 2,
+      "learningNotes": [
+        "This handler sits directly behind a route, so route regressions will surface here first.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "component:src/App.tsx#Fallback",
+      "label": "Fallback",
+      "type": "component",
+      "path": "src/App.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "file:src/App.tsx",
+      "description": "NotFound component renders part of the UI.",
       "tags": [],
       "technicalKinds": [
         "local",
@@ -1467,44 +1734,12 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 3,
-      "learningNotes": [
-        "This handler sits directly behind a route, so route regressions will surface here first."
-      ],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "component:src/App.tsx#NotFoundPatch",
-      "label": "NotFoundPatch",
-      "type": "component",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "rendering"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "App component renders part of the UI.",
-      "tags": [],
-      "technicalKinds": [
-        "local",
-        "component"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": true,
-      "isOrphan": false,
-      "dependencyCount": 14,
       "dependentCount": 2,
-      "learningNotes": [
-        "This node is a hub. Small changes here likely have wide UI or routing impact.",
-        "Trace outgoing helper calls here to understand downstream behavior quickly."
-      ],
+      "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
-      "id": "component:src/App.tsx#App",
-      "label": "App",
+      "id": "component:src/App.tsx#NotFound",
+      "label": "NotFound",
       "type": "component",
       "path": "src/App.tsx",
       "language": "typescript",
@@ -1525,7 +1760,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 2,
+      "dependentCount": 1,
       "learningNotes": [
         "Start here to understand runtime bootstrapping and request flow.",
         "Use this route as an anchor for tracing URL to component handler."
@@ -1541,39 +1776,6 @@ window.__GRAPH_DATA__ = {
       "language": "typescript",
       "extension": ".tsx",
       "routePath": "/",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /home-page redirects to /.",
-      "tags": [
-        "redirect"
-      ],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /home-page reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/home-page",
-      "label": "GET /home-page",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/home-page",
       "httpMethod": "GET"
     },
     {
@@ -1605,37 +1807,6 @@ window.__GRAPH_DATA__ = {
       "language": "typescript",
       "extension": ".tsx",
       "routePath": "/menu",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /menu-preview declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /menu-preview reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/menu-preview",
-      "label": "GET /menu-preview",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/menu-preview",
       "httpMethod": "GET"
     },
     {
@@ -1683,7 +1854,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 2,
+      "dependentCount": 1,
       "learningNotes": [
         "Use this route as an anchor for tracing URL to component handler."
       ],
@@ -1698,39 +1869,6 @@ window.__GRAPH_DATA__ = {
       "language": "typescript",
       "extension": ".tsx",
       "routePath": "/blog",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /blogs redirects to /blog.",
-      "tags": [
-        "redirect"
-      ],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /blogs reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/blogs",
-      "label": "GET /blogs",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/blogs",
       "httpMethod": "GET"
     },
     {
@@ -1859,254 +1997,6 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": "file:src/App.tsx",
-      "description": "Client route /appetizers declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /appetizers reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/appetizers",
-      "label": "GET /appetizers",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/appetizers",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /salads declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /salads reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/salads",
-      "label": "GET /salads",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/salads",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /pho declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /pho reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/pho",
-      "label": "GET /pho",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/pho",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /bun declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /bun reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/bun",
-      "label": "GET /bun",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/bun",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /rice-plates declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /rice-plates reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/rice-plates",
-      "label": "GET /rice-plates",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/rice-plates",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /fried-rice declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /fried-rice reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/fried-rice",
-      "label": "GET /fried-rice",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/fried-rice",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /drinks declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /drinks reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/drinks",
-      "label": "GET /drinks",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/drinks",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
-      "description": "Client route /specials declared in App.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "client-route"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Use this route as an anchor for tracing URL to component handler."
-      ],
-      "suggestedTests": [
-        "Verify GET /specials reaches the expected handler."
-      ],
-      "securityNotes": [],
-      "id": "api_route:src/App.tsx#GET:/specials",
-      "label": "GET /specials",
-      "type": "api_route",
-      "path": "src/App.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "routePath": "/specials",
-      "httpMethod": "GET"
-    },
-    {
-      "parentId": "file:src/App.tsx",
       "description": "Client route * declared in App.tsx.",
       "tags": [
         "not-found"
@@ -2139,34 +2029,28 @@ window.__GRAPH_DATA__ = {
       "httpMethod": "GET"
     },
     {
-      "parentId": "file:src/components/CompatibilityPage.tsx",
-      "description": "CompatibilityPage component renders part of the UI.",
-      "tags": [
-        "exported"
-      ],
+      "parentId": "file:src/App.tsx",
+      "description": "App component renders part of the UI.",
+      "tags": [],
       "technicalKinds": [
-        "exported",
+        "local",
         "component"
       ],
-      "riskLevel": "medium",
+      "riskLevel": "low",
       "isEntryPoint": false,
-      "isSecurityRelated": true,
+      "isSecurityRelated": false,
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 10,
-      "learningNotes": [
-        "This handler sits directly behind a route, so route regressions will surface here first."
-      ],
+      "dependencyCount": 2,
+      "dependentCount": 3,
+      "learningNotes": [],
       "suggestedTests": [],
-      "securityNotes": [
-        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
-      ],
-      "id": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "label": "CompatibilityPage",
+      "securityNotes": [],
+      "id": "component:src/App.tsx#App",
+      "label": "App",
       "type": "component",
-      "path": "src/components/CompatibilityPage.tsx",
+      "path": "src/App.tsx",
       "language": "typescript",
       "extension": ".tsx",
       "functionRole": "rendering"
@@ -2197,7 +2081,7 @@ window.__GRAPH_DATA__ = {
       "path": "src/components/ScrollToTop.tsx",
       "language": "typescript",
       "extension": ".tsx",
-      "functionRole": "rendering"
+      "functionRole": "helper"
     },
     {
       "parentId": "file:src/components/sections/FeaturedDishes.tsx",
@@ -2229,6 +2113,32 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": "file:src/components/sections/FeaturedDishes.tsx",
+      "description": "moveGallery is a local function in FeaturedDishes.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 3,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/components/sections/FeaturedDishes.tsx#moveGallery",
+      "label": "moveGallery",
+      "type": "function",
+      "path": "src/components/sections/FeaturedDishes.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "file:src/components/sections/FeaturedDishes.tsx",
       "description": "FeaturedDishes component renders part of the UI.",
       "tags": [
         "exported"
@@ -2237,15 +2147,16 @@ window.__GRAPH_DATA__ = {
         "exported",
         "section-component"
       ],
-      "riskLevel": "low",
+      "riskLevel": "medium",
       "isEntryPoint": false,
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
-      "hasManyDependencies": false,
+      "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 3,
+      "dependencyCount": 4,
       "dependentCount": 2,
       "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
       "suggestedTests": [],
@@ -2260,6 +2171,34 @@ window.__GRAPH_DATA__ = {
     },
     {
       "parentId": "component:src/components/sections/FeaturedDishes.tsx#FeaturedDishes",
+      "description": "schedule is a function assigned in FeaturedDishes.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 2,
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/components/sections/FeaturedDishes.tsx#schedule",
+      "label": "schedule",
+      "type": "function",
+      "path": "src/components/sections/FeaturedDishes.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "component:src/components/sections/FeaturedDishes.tsx#FeaturedDishes",
       "description": "scrollGallery is a function assigned in FeaturedDishes.tsx.",
       "tags": [],
       "technicalKinds": [
@@ -2271,9 +2210,11 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 0,
+      "dependencyCount": 1,
       "dependentCount": 2,
-      "learningNotes": [],
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
       "suggestedTests": [],
       "securityNotes": [],
       "id": "function:src/components/sections/FeaturedDishes.tsx#scrollGallery",
@@ -2300,7 +2241,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 2,
+      "dependencyCount": 3,
       "dependentCount": 2,
       "learningNotes": [],
       "suggestedTests": [],
@@ -2309,66 +2250,6 @@ window.__GRAPH_DATA__ = {
       "label": "Hero",
       "type": "component",
       "path": "src/components/sections/Hero.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "rendering"
-    },
-    {
-      "parentId": "file:src/components/sections/ReviewMarquee.tsx",
-      "description": "ReviewMarquee component renders part of the UI.",
-      "tags": [
-        "exported"
-      ],
-      "technicalKinds": [
-        "exported",
-        "section-component"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 0,
-      "dependentCount": 2,
-      "learningNotes": [],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "component:src/components/sections/ReviewMarquee.tsx#ReviewMarquee",
-      "label": "ReviewMarquee",
-      "type": "component",
-      "path": "src/components/sections/ReviewMarquee.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "rendering"
-    },
-    {
-      "parentId": "file:src/components/ui/Badge.tsx",
-      "description": "Badge component renders part of the UI.",
-      "tags": [
-        "exported"
-      ],
-      "technicalKinds": [
-        "exported",
-        "ui-component"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 1,
-      "learningNotes": [
-        "Trace outgoing helper calls here to understand downstream behavior quickly."
-      ],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "component:src/components/ui/Badge.tsx#Badge",
-      "label": "Badge",
-      "type": "component",
-      "path": "src/components/ui/Badge.tsx",
       "language": "typescript",
       "extension": ".tsx",
       "functionRole": "rendering"
@@ -2421,7 +2302,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 16,
+      "dependentCount": 14,
       "learningNotes": [
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
@@ -2431,6 +2312,62 @@ window.__GRAPH_DATA__ = {
       "label": "Container",
       "type": "component",
       "path": "src/components/ui/Container.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "file:src/entry-server.tsx",
+      "description": "pageModule is a local function in entry-server.tsx.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/entry-server.tsx#pageModule",
+      "label": "pageModule",
+      "type": "function",
+      "path": "src/entry-server.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "file:src/entry-server.tsx",
+      "description": "render is a local function in entry-server.tsx.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/entry-server.tsx#render",
+      "label": "render",
+      "type": "function",
+      "path": "src/entry-server.tsx",
       "language": "typescript",
       "extension": ".tsx",
       "functionRole": "rendering"
@@ -2465,6 +2402,64 @@ window.__GRAPH_DATA__ = {
       "language": "typescript",
       "extension": ".tsx",
       "functionRole": "rendering"
+    },
+    {
+      "parentId": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "description": "AnnouncementBar component renders part of the UI.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported",
+        "layout-component"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 2,
+      "dependentCount": 2,
+      "learningNotes": [
+        "This layout is cross-cutting and affects most routes through shared chrome or transitions.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "label": "AnnouncementBar",
+      "type": "component",
+      "path": "src/layouts/shared/AnnouncementBar.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "description": "measure is a function assigned in AnnouncementBar.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/layouts/shared/AnnouncementBar.tsx#measure",
+      "label": "measure",
+      "type": "function",
+      "path": "src/layouts/shared/AnnouncementBar.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "helper"
     },
     {
       "parentId": "file:src/layouts/shared/FloatingActions.tsx",
@@ -2544,7 +2539,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 4,
+      "dependencyCount": 6,
       "dependentCount": 2,
       "learningNotes": [
         "This layout is cross-cutting and affects most routes through shared chrome or transitions.",
@@ -2573,12 +2568,10 @@ window.__GRAPH_DATA__ = {
       "isSecurityRelated": false,
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
-      "isOrphan": true,
+      "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 1,
-      "learningNotes": [
-        "This node is currently detached from the main graph and is a candidate for cleanup or future wiring."
-      ],
+      "dependentCount": 2,
+      "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
       "id": "function:src/layouts/shared/Header.tsx#handleScroll",
@@ -2682,7 +2675,7 @@ window.__GRAPH_DATA__ = {
         "This route shows route-param handling and content parsing in one place."
       ],
       "suggestedTests": [
-        "Verify missing slugs redirect safely and content blocks render expected quote/list/heading variants."
+        "Verify missing slugs render the noindex 404 page and content blocks render expected quote/list/heading variants."
       ],
       "securityNotes": [],
       "id": "function:src/pages/BlogPostDetail.tsx#parseContent",
@@ -2720,7 +2713,7 @@ window.__GRAPH_DATA__ = {
       ],
       "suggestedTests": [
         "Render the page and verify SEO tags, content sections, and link targets.",
-        "Verify missing slugs redirect safely and content blocks render expected quote/list/heading variants."
+        "Verify missing slugs render the noindex 404 page and content blocks render expected quote/list/heading variants."
       ],
       "securityNotes": [],
       "id": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
@@ -2941,7 +2934,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 14,
+      "dependencyCount": 18,
       "dependentCount": 3,
       "learningNotes": [
         "Read this page after App.tsx to understand a full user-facing route.",
@@ -3068,7 +3061,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 2,
+      "dependentCount": 3,
       "learningNotes": [
         "This page contains the richest client-side behavior: hash sync, scrolling, and category state."
       ],
@@ -3098,7 +3091,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 2,
+      "dependentCount": 3,
       "learningNotes": [
         "This page contains the richest client-side behavior: hash sync, scrolling, and category state.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
@@ -3129,7 +3122,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 1,
+      "dependentCount": 2,
       "learningNotes": [
         "This page contains the richest client-side behavior: hash sync, scrolling, and category state.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
@@ -3160,7 +3153,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 3,
-      "dependentCount": 1,
+      "dependentCount": 2,
       "learningNotes": [
         "This page contains the richest client-side behavior: hash sync, scrolling, and category state.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
@@ -3239,126 +3232,6 @@ window.__GRAPH_DATA__ = {
       "functionRole": "helper"
     },
     {
-      "parentId": "file:src/pages/MenuPreview.tsx",
-      "description": "normalizeSearchText is a function assigned in MenuPreview.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "local"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 0,
-      "dependentCount": 2,
-      "learningNotes": [],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "function:src/pages/MenuPreview.tsx#normalizeSearchText",
-      "label": "normalizeSearchText",
-      "type": "function",
-      "path": "src/pages/MenuPreview.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "helper"
-    },
-    {
-      "parentId": "file:src/pages/MenuPreview.tsx",
-      "description": "MenuPreview page renders part of the UI.",
-      "tags": [
-        "exported"
-      ],
-      "technicalKinds": [
-        "exported",
-        "page-component"
-      ],
-      "riskLevel": "medium",
-      "isEntryPoint": false,
-      "isSecurityRelated": true,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": true,
-      "isOrphan": false,
-      "dependencyCount": 11,
-      "dependentCount": 3,
-      "learningNotes": [
-        "Read this page after App.tsx to understand a full user-facing route.",
-        "This node is a hub. Small changes here likely have wide UI or routing impact.",
-        "This handler sits directly behind a route, so route regressions will surface here first.",
-        "Trace outgoing helper calls here to understand downstream behavior quickly."
-      ],
-      "suggestedTests": [
-        "Render the page and verify SEO tags, content sections, and link targets."
-      ],
-      "securityNotes": [
-        "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
-      ],
-      "id": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "label": "MenuPreview",
-      "type": "component",
-      "path": "src/pages/MenuPreview.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "rendering"
-    },
-    {
-      "parentId": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "description": "scrollToCategory is a function assigned in MenuPreview.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "local"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": false,
-      "dependencyCount": 1,
-      "dependentCount": 2,
-      "learningNotes": [
-        "Trace outgoing helper calls here to understand downstream behavior quickly."
-      ],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "function:src/pages/MenuPreview.tsx#scrollToCategory",
-      "label": "scrollToCategory",
-      "type": "function",
-      "path": "src/pages/MenuPreview.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "helper"
-    },
-    {
-      "parentId": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "description": "resetFilters is a function assigned in MenuPreview.tsx.",
-      "tags": [],
-      "technicalKinds": [
-        "local"
-      ],
-      "riskLevel": "low",
-      "isEntryPoint": false,
-      "isSecurityRelated": false,
-      "isDatabaseRelated": false,
-      "hasManyDependencies": false,
-      "isOrphan": true,
-      "dependencyCount": 0,
-      "dependentCount": 1,
-      "learningNotes": [
-        "This node is currently detached from the main graph and is a candidate for cleanup or future wiring."
-      ],
-      "suggestedTests": [],
-      "securityNotes": [],
-      "id": "function:src/pages/MenuPreview.tsx#resetFilters",
-      "label": "resetFilters",
-      "type": "function",
-      "path": "src/pages/MenuPreview.tsx",
-      "language": "typescript",
-      "extension": ".tsx",
-      "functionRole": "helper"
-    },
-    {
       "parentId": "file:src/pages/Privacy.tsx",
       "description": "Privacy page renders part of the UI.",
       "tags": [
@@ -3374,7 +3247,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 2,
+      "dependencyCount": 3,
       "dependentCount": 3,
       "learningNotes": [
         "Read this page after App.tsx to understand a full user-facing route.",
@@ -3408,7 +3281,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 2,
+      "dependencyCount": 3,
       "dependentCount": 3,
       "learningNotes": [
         "Read this page after App.tsx to understand a full user-facing route.",
@@ -3470,7 +3343,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 7,
+      "dependentCount": 6,
       "learningNotes": [
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
@@ -3500,7 +3373,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 6,
+      "dependentCount": 5,
       "learningNotes": [
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
@@ -3529,7 +3402,7 @@ window.__GRAPH_DATA__ = {
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 1,
+      "dependencyCount": 2,
       "dependentCount": 2,
       "learningNotes": [
         "Trace outgoing helper calls here to understand downstream behavior quickly."
@@ -3560,7 +3433,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 7,
+      "dependentCount": 5,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -3588,7 +3461,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 3,
+      "dependentCount": 2,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -3616,7 +3489,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 0,
-      "dependentCount": 8,
+      "dependentCount": 6,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -3655,6 +3528,36 @@ window.__GRAPH_DATA__ = {
       "language": "typescript",
       "extension": ".ts",
       "functionRole": "helper"
+    },
+    {
+      "parentId": "file:src/utils/menuSchema.ts",
+      "description": "generateMenuSchema is a local function in menuSchema.ts.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 3,
+      "dependentCount": 2,
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "label": "generateMenuSchema",
+      "type": "function",
+      "path": "src/utils/menuSchema.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "functionRole": "rendering"
     },
     {
       "parentId": "file:src/utils/schema.ts",
@@ -3756,7 +3659,7 @@ window.__GRAPH_DATA__ = {
       "hasManyDependencies": false,
       "isOrphan": false,
       "dependencyCount": 1,
-      "dependentCount": 1,
+      "dependentCount": 2,
       "learningNotes": [],
       "suggestedTests": [],
       "securityNotes": [],
@@ -3770,6 +3673,14 @@ window.__GRAPH_DATA__ = {
     }
   ],
   "edges": [
+    {
+      "confidence": "high",
+      "source": "template:index.html",
+      "target": "file:public/analytics.js",
+      "type": "uses",
+      "label": "uses",
+      "description": "index.html bootstraps analytics.js."
+    },
     {
       "confidence": "high",
       "source": "template:index.html",
@@ -3788,6 +3699,86 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "high",
+      "source": "config:package.json",
+      "target": "file:scripts/build.mjs",
+      "type": "configures",
+      "label": "configures",
+      "description": "package.json script references scripts/build.mjs."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/build.mjs",
+      "target": "function:scripts/build.mjs#pagePreloads",
+      "type": "defines",
+      "label": "defines",
+      "description": "build.mjs defines pagePreloads."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/build.mjs",
+      "target": "function:scripts/build.mjs#visit",
+      "type": "defines",
+      "label": "defines",
+      "description": "build.mjs defines visit."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/build.mjs",
+      "target": "file:scripts/check-seo.mjs",
+      "type": "imports",
+      "label": "import()",
+      "description": "scripts/build.mjs dynamically imports scripts/check-seo.mjs."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#checkSEO",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines checkSEO."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#request",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines request."
+    },
+    {
+      "confidence": "high",
+      "source": "file:server.ts",
+      "target": "config:vercel.json",
+      "type": "imports",
+      "label": "imports",
+      "description": "server.ts imports vercel.json."
+    },
+    {
+      "confidence": "high",
+      "source": "file:server.ts",
+      "target": "api_route:server.ts#GET:[source]",
+      "type": "defines",
+      "label": "defines",
+      "description": "server.ts defines GET [source]."
+    },
+    {
+      "confidence": "high",
+      "source": "file:server.ts",
+      "target": "function:server.ts#GET:[source]:handler",
+      "type": "defines",
+      "label": "defines",
+      "description": "server.ts defines GET [source] handler."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:server.ts#GET:[source]",
+      "target": "function:server.ts#GET:[source]:handler",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET [source] is handled by GET [source] handler."
+    },
+    {
+      "confidence": "high",
       "source": "file:server.ts",
       "target": "function:server.ts#startServer",
       "type": "defines",
@@ -3797,26 +3788,26 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:server.ts",
-      "target": "api_route:server.ts#GET:*",
+      "target": "api_route:server.ts#GET:/blog",
       "type": "defines",
       "label": "defines",
-      "description": "server.ts defines GET *."
+      "description": "server.ts defines GET /blog."
     },
     {
       "confidence": "high",
       "source": "file:server.ts",
-      "target": "function:server.ts#GET:*:handler",
+      "target": "function:server.ts#GET:/blog:handler",
       "type": "defines",
       "label": "defines",
-      "description": "server.ts defines GET * handler."
+      "description": "server.ts defines GET /blog handler."
     },
     {
       "confidence": "high",
-      "source": "api_route:server.ts#GET:*",
-      "target": "function:server.ts#GET:*:handler",
+      "source": "api_route:server.ts#GET:/blog",
+      "target": "function:server.ts#GET:/blog:handler",
       "type": "route_to_handler",
       "label": "route_to_handler",
-      "description": "GET * is handled by GET * handler."
+      "description": "GET /blog is handled by GET /blog handler."
     },
     {
       "confidence": "high",
@@ -3829,82 +3820,18 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "file:src/pages/Home.tsx",
+      "target": "style:src/pages/Menu.css",
       "type": "imports",
       "label": "imports",
-      "description": "App.tsx imports Home.tsx."
+      "description": "App.tsx imports Menu.css."
     },
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "file:src/pages/Menu.tsx",
+      "target": "config:vercel.json",
       "type": "imports",
       "label": "imports",
-      "description": "App.tsx imports Menu.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/MenuPreview.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports MenuPreview.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/Gallery.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports Gallery.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/Blog.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports Blog.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/BlogPostDetail.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports BlogPostDetail.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/Contact.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports Contact.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/Privacy.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports Privacy.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/pages/Terms.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports Terms.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "file:src/components/CompatibilityPage.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports CompatibilityPage.tsx."
+      "description": "App.tsx imports vercel.json."
     },
     {
       "confidence": "high",
@@ -3917,26 +3844,82 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "file:src/utils/format.ts",
+      "target": "component:src/App.tsx#Fallback",
+      "type": "defines",
+      "label": "defines",
+      "description": "App.tsx defines Fallback."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/App.tsx#NotFound",
+      "type": "defines",
+      "label": "defines",
+      "description": "App.tsx defines NotFound."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/Home.tsx",
       "type": "imports",
-      "label": "imports",
-      "description": "App.tsx imports format.ts."
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Home.tsx."
     },
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "component:src/App.tsx#NotFoundPatch",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines NotFoundPatch."
+      "target": "file:src/pages/Menu.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Menu.tsx."
     },
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "component:src/App.tsx#App",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines App."
+      "target": "file:src/pages/Gallery.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Gallery.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/Blog.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Blog.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/BlogPostDetail.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/BlogPostDetail.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/Contact.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Contact.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/Privacy.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Privacy.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/Terms.tsx",
+      "type": "imports",
+      "label": "import()",
+      "description": "src/App.tsx dynamically imports src/pages/Terms.tsx."
     },
     {
       "confidence": "high",
@@ -3949,26 +3932,10 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/home-page",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /home-page."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
       "target": "api_route:src/App.tsx#GET:/menu",
       "type": "defines",
       "label": "defines",
       "description": "App.tsx defines GET /menu."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/menu-preview",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /menu-preview."
     },
     {
       "confidence": "high",
@@ -3985,14 +3952,6 @@ window.__GRAPH_DATA__ = {
       "type": "defines",
       "label": "defines",
       "description": "App.tsx defines GET /blog."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/blogs",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /blogs."
     },
     {
       "confidence": "high",
@@ -4029,70 +3988,6 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/appetizers",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /appetizers."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/salads",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /salads."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/pho",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /pho."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/bun",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /bun."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/rice-plates",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /rice-plates."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/fried-rice",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /fried-rice."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/drinks",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /drinks."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
-      "target": "api_route:src/App.tsx#GET:/specials",
-      "type": "defines",
-      "label": "defines",
-      "description": "App.tsx defines GET /specials."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/App.tsx",
       "target": "api_route:src/App.tsx#GET:*",
       "type": "defines",
       "label": "defines",
@@ -4100,19 +3995,11 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "high",
-      "source": "file:src/components/CompatibilityPage.tsx",
-      "target": "file:src/components/ui/Container.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "CompatibilityPage.tsx imports Container.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/components/CompatibilityPage.tsx",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
+      "source": "file:src/App.tsx",
+      "target": "component:src/App.tsx#App",
       "type": "defines",
       "label": "defines",
-      "description": "CompatibilityPage.tsx defines CompatibilityPage."
+      "description": "App.tsx defines App."
     },
     {
       "confidence": "high",
@@ -4149,10 +4036,26 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/components/sections/FeaturedDishes.tsx",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#moveGallery",
+      "type": "defines",
+      "label": "defines",
+      "description": "FeaturedDishes.tsx defines moveGallery."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/components/sections/FeaturedDishes.tsx",
       "target": "component:src/components/sections/FeaturedDishes.tsx#FeaturedDishes",
       "type": "defines",
       "label": "defines",
       "description": "FeaturedDishes.tsx defines FeaturedDishes."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/components/sections/FeaturedDishes.tsx",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#schedule",
+      "type": "defines",
+      "label": "defines",
+      "description": "FeaturedDishes.tsx defines schedule."
     },
     {
       "confidence": "high",
@@ -4193,30 +4096,6 @@ window.__GRAPH_DATA__ = {
       "type": "defines",
       "label": "defines",
       "description": "Hero.tsx defines Hero."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/components/sections/ReviewMarquee.tsx",
-      "target": "component:src/components/sections/ReviewMarquee.tsx#ReviewMarquee",
-      "type": "defines",
-      "label": "defines",
-      "description": "ReviewMarquee.tsx defines ReviewMarquee."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/components/ui/Badge.tsx",
-      "target": "file:src/utils/format.ts",
-      "type": "imports",
-      "label": "imports",
-      "description": "Badge.tsx imports format.ts."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/components/ui/Badge.tsx",
-      "target": "component:src/components/ui/Badge.tsx#Badge",
-      "type": "defines",
-      "label": "defines",
-      "description": "Badge.tsx defines Badge."
     },
     {
       "confidence": "high",
@@ -4276,11 +4155,51 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "high",
-      "source": "file:src/data/seo.ts",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/App.tsx",
+      "type": "imports",
+      "label": "imports",
+      "description": "entry-server.tsx imports App.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/data/blog.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "entry-server.tsx imports blog.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/entry-server.tsx",
       "target": "file:src/data/business.ts",
       "type": "imports",
       "label": "imports",
-      "description": "seo.ts imports business.ts."
+      "description": "entry-server.tsx imports business.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/data/menu.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "entry-server.tsx imports menu.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/entry-server.tsx",
+      "target": "function:src/entry-server.tsx#pageModule",
+      "type": "defines",
+      "label": "defines",
+      "description": "entry-server.tsx defines pageModule."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/entry-server.tsx",
+      "target": "function:src/entry-server.tsx#render",
+      "type": "defines",
+      "label": "defines",
+      "description": "entry-server.tsx defines render."
     },
     {
       "confidence": "high",
@@ -4313,6 +4232,38 @@ window.__GRAPH_DATA__ = {
       "type": "defines",
       "label": "defines",
       "description": "BaseLayout.tsx defines BaseLayout."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "target": "file:src/data/business.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "AnnouncementBar.tsx imports business.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "target": "style:src/layouts/shared/AnnouncementBar.css",
+      "type": "imports",
+      "label": "imports",
+      "description": "AnnouncementBar.tsx imports AnnouncementBar.css."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "target": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "type": "defines",
+      "label": "defines",
+      "description": "AnnouncementBar.tsx defines AnnouncementBar."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "target": "function:src/layouts/shared/AnnouncementBar.tsx#measure",
+      "type": "defines",
+      "label": "defines",
+      "description": "AnnouncementBar.tsx defines measure."
     },
     {
       "confidence": "high",
@@ -4357,14 +4308,6 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/layouts/shared/Header.tsx",
-      "target": "file:src/components/ui/Button.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "Header.tsx imports Button.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/layouts/shared/Header.tsx",
       "target": "file:src/components/ui/Container.tsx",
       "type": "imports",
       "label": "imports",
@@ -4393,6 +4336,14 @@ window.__GRAPH_DATA__ = {
       "type": "imports",
       "label": "imports",
       "description": "Header.tsx imports assets.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/layouts/shared/Header.tsx",
+      "target": "file:src/layouts/shared/AnnouncementBar.tsx",
+      "type": "imports",
+      "label": "imports",
+      "description": "Header.tsx imports AnnouncementBar.tsx."
     },
     {
       "confidence": "high",
@@ -4693,10 +4644,10 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/pages/Home.tsx",
-      "target": "file:src/components/sections/ReviewMarquee.tsx",
+      "target": "file:src/data/business.ts",
       "type": "imports",
       "label": "imports",
-      "description": "Home.tsx imports ReviewMarquee.tsx."
+      "description": "Home.tsx imports business.ts."
     },
     {
       "confidence": "high",
@@ -4797,18 +4748,26 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/pages/Menu.tsx",
-      "target": "file:src/utils/assets.ts",
+      "target": "file:src/utils/schema.ts",
       "type": "imports",
       "label": "imports",
-      "description": "Menu.tsx imports assets.ts."
+      "description": "Menu.tsx imports schema.ts."
     },
     {
       "confidence": "high",
       "source": "file:src/pages/Menu.tsx",
-      "target": "style:src/pages/Menu.css",
+      "target": "file:src/utils/menuSchema.ts",
       "type": "imports",
       "label": "imports",
-      "description": "Menu.tsx imports Menu.css."
+      "description": "Menu.tsx imports menuSchema.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/pages/Menu.tsx",
+      "target": "file:src/utils/assets.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "Menu.tsx imports assets.ts."
     },
     {
       "confidence": "high",
@@ -4900,86 +4859,6 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/components/ui/Container.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports Container.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/components/ui/Button.tsx",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports Button.tsx."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/data/menu.ts",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports menu.ts."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/data/business.ts",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports business.ts."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/utils/format.ts",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports format.ts."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "file:src/utils/assets.ts",
-      "type": "imports",
-      "label": "imports",
-      "description": "MenuPreview.tsx imports assets.ts."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "function:src/pages/MenuPreview.tsx#normalizeSearchText",
-      "type": "defines",
-      "label": "defines",
-      "description": "MenuPreview.tsx defines normalizeSearchText."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "type": "defines",
-      "label": "defines",
-      "description": "MenuPreview.tsx defines MenuPreview."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "function:src/pages/MenuPreview.tsx#scrollToCategory",
-      "type": "defines",
-      "label": "defines",
-      "description": "MenuPreview.tsx defines scrollToCategory."
-    },
-    {
-      "confidence": "high",
-      "source": "file:src/pages/MenuPreview.tsx",
-      "target": "function:src/pages/MenuPreview.tsx#resetFilters",
-      "type": "defines",
-      "label": "defines",
-      "description": "MenuPreview.tsx defines resetFilters."
-    },
-    {
-      "confidence": "high",
       "source": "file:src/pages/Privacy.tsx",
       "target": "file:src/layouts/shared/SEOHead.tsx",
       "type": "imports",
@@ -4993,6 +4872,14 @@ window.__GRAPH_DATA__ = {
       "type": "imports",
       "label": "imports",
       "description": "Privacy.tsx imports Container.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/pages/Privacy.tsx",
+      "target": "file:src/data/business.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "Privacy.tsx imports business.ts."
     },
     {
       "confidence": "high",
@@ -5021,10 +4908,26 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "high",
       "source": "file:src/pages/Terms.tsx",
+      "target": "file:src/data/business.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "Terms.tsx imports business.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/pages/Terms.tsx",
       "target": "component:src/pages/Terms.tsx#Terms",
       "type": "defines",
       "label": "defines",
       "description": "Terms.tsx defines Terms."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/utils/assets.ts",
+      "target": "file:src/data/business.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "assets.ts imports business.ts."
     },
     {
       "confidence": "high",
@@ -5092,6 +4995,38 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "high",
+      "source": "file:src/utils/menuSchema.ts",
+      "target": "file:src/data/business.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "menuSchema.ts imports business.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/utils/menuSchema.ts",
+      "target": "file:src/data/menu.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "menuSchema.ts imports menu.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/utils/menuSchema.ts",
+      "target": "file:src/utils/format.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "menuSchema.ts imports format.ts."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/utils/menuSchema.ts",
+      "target": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "type": "defines",
+      "label": "defines",
+      "description": "menuSchema.ts defines generateMenuSchema."
+    },
+    {
+      "confidence": "high",
       "source": "file:src/utils/schema.ts",
       "target": "file:src/data/business.ts",
       "type": "imports",
@@ -5131,12 +5066,36 @@ window.__GRAPH_DATA__ = {
       "description": "schema.ts defines generateBreadcrumbSchema."
     },
     {
-      "confidence": "high",
-      "source": "config:vercel.json",
-      "target": "template:index.html",
-      "type": "configures",
-      "label": "configures",
-      "description": "vercel.json rewrites requests to index.html."
+      "confidence": "medium",
+      "source": "function:scripts/build.mjs#pagePreloads",
+      "target": "function:scripts/build.mjs#visit",
+      "type": "calls",
+      "label": "calls",
+      "description": "pagePreloads calls visit."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:scripts/build.mjs",
+      "target": "function:scripts/build.mjs#pagePreloads",
+      "type": "calls",
+      "label": "calls",
+      "description": "build.mjs calls pagePreloads."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkSEO",
+      "target": "function:scripts/check-seo.mjs#request",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkSEO calls request."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:server.ts",
+      "target": "config:vercel.json",
+      "type": "uses",
+      "label": "uses",
+      "description": "server.ts uses vercel.json."
     },
     {
       "confidence": "medium",
@@ -5145,6 +5104,182 @@ window.__GRAPH_DATA__ = {
       "type": "calls",
       "label": "calls",
       "description": "server.ts calls startServer."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/App.tsx#Fallback",
+      "target": "config:vercel.json",
+      "type": "calls",
+      "label": "calls",
+      "description": "Fallback calls vercel.json."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/App.tsx#Fallback",
+      "target": "config:vercel.json",
+      "type": "uses",
+      "label": "uses",
+      "description": "Fallback uses vercel.json."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/App.tsx#Fallback",
+      "target": "component:src/App.tsx#NotFound",
+      "type": "renders",
+      "label": "renders",
+      "description": "Fallback renders NotFound."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/",
+      "target": "component:src/pages/Home.tsx#Home",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET / is handled by Home."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Home.tsx#Home",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Home."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/menu",
+      "target": "component:src/pages/Menu.tsx#Menu",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /menu is handled by Menu."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Menu.tsx#Menu",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Menu."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/gallery",
+      "target": "component:src/pages/Gallery.tsx#Gallery",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /gallery is handled by Gallery."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Gallery.tsx#Gallery",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Gallery."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/blog",
+      "target": "component:src/pages/Blog.tsx#Blog",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /blog is handled by Blog."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Blog.tsx#Blog",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Blog."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/blog/:slug",
+      "target": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /blog/:slug is handled by BlogPostDetail."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders BlogPostDetail."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/App.tsx#NotFound",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders NotFound."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/contact",
+      "target": "component:src/pages/Contact.tsx#Contact",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /contact is handled by Contact."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Contact.tsx#Contact",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Contact."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/privacy",
+      "target": "component:src/pages/Privacy.tsx#Privacy",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /privacy is handled by Privacy."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Privacy.tsx#Privacy",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Privacy."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:/terms",
+      "target": "component:src/pages/Terms.tsx#Terms",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET /terms is handled by Terms."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/pages/Terms.tsx#Terms",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Terms."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:src/App.tsx#GET:*",
+      "target": "component:src/App.tsx#Fallback",
+      "type": "route_to_handler",
+      "label": "route_to_handler",
+      "description": "GET * is handled by Fallback."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "component:src/App.tsx#Fallback",
+      "type": "renders",
+      "label": "renders",
+      "description": "App.tsx renders Fallback."
     },
     {
       "confidence": "high",
@@ -5163,276 +5298,44 @@ window.__GRAPH_DATA__ = {
       "description": "App renders BaseLayout."
     },
     {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/",
-      "target": "component:src/pages/Home.tsx#Home",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET / is handled by Home."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Home.tsx#Home",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Home."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/menu",
-      "target": "component:src/pages/Menu.tsx#Menu",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /menu is handled by Menu."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Menu.tsx#Menu",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Menu."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/menu-preview",
-      "target": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /menu-preview is handled by MenuPreview."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders MenuPreview."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/gallery",
-      "target": "component:src/pages/Gallery.tsx#Gallery",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /gallery is handled by Gallery."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Gallery.tsx#Gallery",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Gallery."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/blog",
-      "target": "component:src/pages/Blog.tsx#Blog",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /blog is handled by Blog."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Blog.tsx#Blog",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Blog."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/blog/:slug",
-      "target": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /blog/:slug is handled by BlogPostDetail."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders BlogPostDetail."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/contact",
-      "target": "component:src/pages/Contact.tsx#Contact",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /contact is handled by Contact."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Contact.tsx#Contact",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Contact."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/privacy",
-      "target": "component:src/pages/Privacy.tsx#Privacy",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /privacy is handled by Privacy."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Privacy.tsx#Privacy",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Privacy."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/terms",
-      "target": "component:src/pages/Terms.tsx#Terms",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /terms is handled by Terms."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/pages/Terms.tsx#Terms",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders Terms."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/appetizers",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /appetizers is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/salads",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /salads is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/pho",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /pho is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/App.tsx#App",
-      "target": "function:src/utils/format.ts#slugify",
-      "type": "calls",
-      "label": "calls",
-      "description": "App calls slugify."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/bun",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /bun is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/rice-plates",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /rice-plates is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/fried-rice",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /fried-rice is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/drinks",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /drinks is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/specials",
-      "target": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET /specials is handled by CompatibilityPage."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:*",
-      "target": "component:src/App.tsx#NotFoundPatch",
-      "type": "route_to_handler",
-      "label": "route_to_handler",
-      "description": "GET * is handled by NotFoundPatch."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/App.tsx#App",
-      "target": "component:src/App.tsx#NotFoundPatch",
-      "type": "renders",
-      "label": "renders",
-      "description": "App renders NotFoundPatch."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/home-page",
-      "target": "api_route:src/App.tsx#GET:/",
-      "type": "uses",
-      "label": "redirects-to",
-      "description": "GET /home-page redirects to GET /."
-    },
-    {
-      "confidence": "high",
-      "source": "api_route:src/App.tsx#GET:/blogs",
-      "target": "api_route:src/App.tsx#GET:/blog",
-      "type": "uses",
-      "label": "redirects-to",
-      "description": "GET /blogs redirects to GET /blog."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-      "target": "component:src/components/ui/Container.tsx#Container",
-      "type": "renders",
-      "label": "renders",
-      "description": "CompatibilityPage renders Container."
-    },
-    {
       "confidence": "medium",
       "source": "function:src/components/sections/FeaturedDishes.tsx#signatureImage",
       "target": "function:src/utils/assets.ts#assetUrl",
       "type": "calls",
       "label": "calls",
       "description": "signatureImage calls assetUrl."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/components/sections/FeaturedDishes.tsx#schedule",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#moveGallery",
+      "type": "calls",
+      "label": "calls",
+      "description": "schedule calls moveGallery."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/components/sections/FeaturedDishes.tsx#FeaturedDishes",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#schedule",
+      "type": "calls",
+      "label": "calls",
+      "description": "FeaturedDishes calls schedule."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/components/sections/FeaturedDishes.tsx#FeaturedDishes",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#schedule",
+      "type": "uses",
+      "label": "uses",
+      "description": "FeaturedDishes uses schedule."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/components/sections/FeaturedDishes.tsx#scrollGallery",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#moveGallery",
+      "type": "calls",
+      "label": "calls",
+      "description": "scrollGallery calls moveGallery."
     },
     {
       "confidence": "high",
@@ -5467,20 +5370,20 @@ window.__GRAPH_DATA__ = {
       "description": "Hero renders Container."
     },
     {
+      "confidence": "medium",
+      "source": "component:src/components/sections/Hero.tsx#Hero",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "Hero uses business.ts."
+    },
+    {
       "confidence": "high",
       "source": "component:src/components/sections/Hero.tsx#Hero",
       "target": "file:src/components/ui/Button.tsx",
       "type": "uses",
       "label": "uses",
       "description": "Hero uses Button.tsx."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/components/ui/Badge.tsx#Badge",
-      "target": "function:src/utils/format.ts#cn",
-      "type": "calls",
-      "label": "calls",
-      "description": "Badge calls cn."
     },
     {
       "confidence": "medium",
@@ -5524,11 +5427,51 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "medium",
-      "source": "file:src/data/seo.ts",
+      "source": "file:src/entry-server.tsx",
       "target": "file:src/data/business.ts",
       "type": "uses",
       "label": "uses",
-      "description": "seo.ts uses business.ts."
+      "description": "entry-server.tsx uses business.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/data/menu.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "entry-server.tsx uses menu.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/data/blog.ts",
+      "type": "calls",
+      "label": "calls",
+      "description": "entry-server.tsx calls blog.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:src/entry-server.tsx",
+      "target": "file:src/data/blog.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "entry-server.tsx uses blog.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/entry-server.tsx#pageModule",
+      "target": "file:src/App.tsx",
+      "type": "uses",
+      "label": "uses",
+      "description": "pageModule uses App.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "function:src/entry-server.tsx#render",
+      "target": "component:src/App.tsx#App",
+      "type": "renders",
+      "label": "renders",
+      "description": "render renders App."
     },
     {
       "confidence": "high",
@@ -5556,6 +5499,22 @@ window.__GRAPH_DATA__ = {
     },
     {
       "confidence": "medium",
+      "source": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "AnnouncementBar uses business.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "target": "function:src/layouts/shared/AnnouncementBar.tsx#measure",
+      "type": "calls",
+      "label": "calls",
+      "description": "AnnouncementBar calls measure."
+    },
+    {
+      "confidence": "medium",
       "source": "component:src/layouts/shared/FloatingActions.tsx#FloatingActions",
       "target": "file:src/data/business.ts",
       "type": "uses",
@@ -5579,12 +5538,28 @@ window.__GRAPH_DATA__ = {
       "description": "Footer uses business.ts."
     },
     {
+      "confidence": "high",
+      "source": "component:src/layouts/shared/Header.tsx#Header",
+      "target": "function:src/layouts/shared/Header.tsx#handleScroll",
+      "type": "uses",
+      "label": "uses",
+      "description": "Header uses handleScroll."
+    },
+    {
       "confidence": "medium",
       "source": "component:src/layouts/shared/Header.tsx#Header",
       "target": "function:src/utils/format.ts#cn",
       "type": "calls",
       "label": "calls",
       "description": "Header calls cn."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/layouts/shared/Header.tsx#Header",
+      "target": "component:src/layouts/shared/AnnouncementBar.tsx#AnnouncementBar",
+      "type": "renders",
+      "label": "renders",
+      "description": "Header renders AnnouncementBar."
     },
     {
       "confidence": "high",
@@ -5763,20 +5738,20 @@ window.__GRAPH_DATA__ = {
       "description": "BlogPostDetail renders SEOHead."
     },
     {
-      "confidence": "high",
-      "source": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
-      "target": "component:src/components/ui/Container.tsx#Container",
-      "type": "renders",
-      "label": "renders",
-      "description": "BlogPostDetail renders Container."
-    },
-    {
       "confidence": "medium",
       "source": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
       "target": "function:src/utils/assets.ts#optimizedImageUrl",
       "type": "calls",
       "label": "calls",
       "description": "BlogPostDetail calls optimizedImageUrl."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/pages/BlogPostDetail.tsx#BlogPostDetail",
+      "target": "component:src/components/ui/Container.tsx#Container",
+      "type": "renders",
+      "label": "renders",
+      "description": "BlogPostDetail renders Container."
     },
     {
       "confidence": "medium",
@@ -5893,14 +5868,6 @@ window.__GRAPH_DATA__ = {
     {
       "confidence": "medium",
       "source": "component:src/pages/Home.tsx#Home",
-      "target": "function:src/utils/schema.ts#generateRestaurantSchema",
-      "type": "calls",
-      "label": "calls",
-      "description": "Home calls generateRestaurantSchema."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/Home.tsx#Home",
       "target": "function:src/utils/schema.ts#generateFAQSchema",
       "type": "calls",
       "label": "calls",
@@ -5913,6 +5880,14 @@ window.__GRAPH_DATA__ = {
       "type": "renders",
       "label": "renders",
       "description": "Home renders SEOHead."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/pages/Home.tsx#Home",
+      "target": "function:src/utils/schema.ts#generateRestaurantSchema",
+      "type": "calls",
+      "label": "calls",
+      "description": "Home calls generateRestaurantSchema."
     },
     {
       "confidence": "high",
@@ -5939,12 +5914,12 @@ window.__GRAPH_DATA__ = {
       "description": "Home renders Container."
     },
     {
-      "confidence": "high",
+      "confidence": "medium",
       "source": "component:src/pages/Home.tsx#Home",
-      "target": "component:src/components/sections/ReviewMarquee.tsx#ReviewMarquee",
-      "type": "renders",
-      "label": "renders",
-      "description": "Home renders ReviewMarquee."
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "Home uses business.ts."
     },
     {
       "confidence": "high",
@@ -5953,6 +5928,22 @@ window.__GRAPH_DATA__ = {
       "type": "renders",
       "label": "renders",
       "description": "Home renders ValuePropositions."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:src/pages/Menu.tsx",
+      "target": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "type": "calls",
+      "label": "calls",
+      "description": "Menu.tsx calls generateMenuSchema."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:src/pages/Menu.tsx",
+      "target": "function:src/utils/schema.ts#generateBreadcrumbSchema",
+      "type": "calls",
+      "label": "calls",
+      "description": "Menu.tsx calls generateBreadcrumbSchema."
     },
     {
       "confidence": "medium",
@@ -6075,6 +6066,46 @@ window.__GRAPH_DATA__ = {
       "description": "Menu calls measure."
     },
     {
+      "confidence": "high",
+      "source": "component:src/pages/Menu.tsx#Menu",
+      "target": "function:src/pages/Menu.tsx#onScroll",
+      "type": "uses",
+      "label": "uses",
+      "description": "Menu uses onScroll."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/pages/Menu.tsx#Menu",
+      "target": "function:src/pages/Menu.tsx#measure",
+      "type": "uses",
+      "label": "uses",
+      "description": "Menu uses measure."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/pages/Menu.tsx#Menu",
+      "target": "function:src/pages/Menu.tsx#interruptScroll",
+      "type": "uses",
+      "label": "uses",
+      "description": "Menu uses interruptScroll."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/pages/Menu.tsx#Menu",
+      "target": "function:src/pages/Menu.tsx#onKeyDown",
+      "type": "uses",
+      "label": "uses",
+      "description": "Menu uses onKeyDown."
+    },
+    {
+      "confidence": "high",
+      "source": "component:src/pages/Menu.tsx#Menu",
+      "target": "function:src/pages/Menu.tsx#followHash",
+      "type": "uses",
+      "label": "uses",
+      "description": "Menu uses followHash."
+    },
+    {
       "confidence": "medium",
       "source": "component:src/pages/Menu.tsx#Menu",
       "target": "function:src/pages/Menu.tsx#revealActiveCategory",
@@ -6171,110 +6202,6 @@ window.__GRAPH_DATA__ = {
       "description": "Menu uses Button.tsx."
     },
     {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "file:src/data/menu.ts",
-      "type": "uses",
-      "label": "uses",
-      "description": "MenuPreview uses menu.ts."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/pages/MenuPreview.tsx#normalizeSearchText",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls normalizeSearchText."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "file:src/data/menu.ts",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls menu.ts."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/utils/format.ts#slugify",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls slugify."
-    },
-    {
-      "confidence": "medium",
-      "source": "function:src/pages/MenuPreview.tsx#scrollToCategory",
-      "target": "function:src/utils/format.ts#slugify",
-      "type": "calls",
-      "label": "calls",
-      "description": "scrollToCategory calls slugify."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "component:src/components/ui/Container.tsx#Container",
-      "type": "renders",
-      "label": "renders",
-      "description": "MenuPreview renders Container."
-    },
-    {
-      "confidence": "high",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "file:src/components/ui/Button.tsx",
-      "type": "uses",
-      "label": "uses",
-      "description": "MenuPreview uses Button.tsx."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "file:src/data/business.ts",
-      "type": "uses",
-      "label": "uses",
-      "description": "MenuPreview uses business.ts."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/utils/format.ts#cn",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls cn."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/utils/assets.ts#optimizedImageUrl",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls optimizedImageUrl."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/utils/assets.ts#optimizedImageSrcSet",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls optimizedImageSrcSet."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/pages/MenuPreview.tsx#scrollToCategory",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls scrollToCategory."
-    },
-    {
-      "confidence": "medium",
-      "source": "component:src/pages/MenuPreview.tsx#MenuPreview",
-      "target": "function:src/utils/format.ts#formatPrice",
-      "type": "calls",
-      "label": "calls",
-      "description": "MenuPreview calls formatPrice."
-    },
-    {
       "confidence": "high",
       "source": "component:src/pages/Privacy.tsx#Privacy",
       "target": "component:src/layouts/shared/SEOHead.tsx#SEOHead",
@@ -6291,6 +6218,14 @@ window.__GRAPH_DATA__ = {
       "description": "Privacy renders Container."
     },
     {
+      "confidence": "medium",
+      "source": "component:src/pages/Privacy.tsx#Privacy",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "Privacy uses business.ts."
+    },
+    {
       "confidence": "high",
       "source": "component:src/pages/Terms.tsx#Terms",
       "target": "component:src/layouts/shared/SEOHead.tsx#SEOHead",
@@ -6305,6 +6240,14 @@ window.__GRAPH_DATA__ = {
       "type": "renders",
       "label": "renders",
       "description": "Terms renders Container."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/pages/Terms.tsx#Terms",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "Terms uses business.ts."
     },
     {
       "confidence": "medium",
@@ -6329,6 +6272,46 @@ window.__GRAPH_DATA__ = {
       "type": "calls",
       "label": "calls",
       "description": "absoluteAssetUrl calls assetUrl."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/utils/assets.ts#absoluteAssetUrl",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "absoluteAssetUrl uses business.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "target": "file:src/data/business.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "generateMenuSchema uses business.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "target": "file:src/data/menu.ts",
+      "type": "calls",
+      "label": "calls",
+      "description": "generateMenuSchema calls menu.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "target": "file:src/data/menu.ts",
+      "type": "uses",
+      "label": "uses",
+      "description": "generateMenuSchema uses menu.ts."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:src/utils/menuSchema.ts#generateMenuSchema",
+      "target": "function:src/utils/format.ts#slugify",
+      "type": "calls",
+      "label": "calls",
+      "description": "generateMenuSchema calls slugify."
     },
     {
       "confidence": "medium",
@@ -6364,39 +6347,31 @@ window.__GRAPH_DATA__ = {
     }
   ],
   "meta": {
-    "generatedAt": "2026-10-16T04:53:43.558Z",
+    "generatedAt": "2026-12-19T14:16:42.616Z",
     "scannedRoot": ".",
-    "graphVersion": "1.0.0",
-    "totalFiles": 50,
-    "totalFunctions": 57,
-    "totalRoutes": 21,
-    "totalNodes": 128,
-    "totalEdges": 324,
-    "scannedFileCount": 50,
+    "graphVersion": "1.1.0",
+    "totalFiles": 52,
+    "totalFunctions": 63,
+    "totalRoutes": 11,
+    "totalNodes": 126,
+    "totalEdges": 334,
+    "scannedFileCount": 52,
     "highRiskNodeCount": 2,
-    "orphanNodeCount": 4,
+    "orphanNodeCount": 0,
     "topFileDependencies": [
       {
         "id": "file:src/App.tsx",
         "label": "App.tsx",
         "path": "src/App.tsx",
-        "dependencyCount": 35,
-        "dependentCount": 1,
+        "dependencyCount": 32,
+        "dependentCount": 3,
         "riskLevel": "medium"
       },
       {
         "id": "file:src/pages/Menu.tsx",
         "label": "Menu.tsx",
         "path": "src/pages/Menu.tsx",
-        "dependencyCount": 20,
-        "dependentCount": 1,
-        "riskLevel": "medium"
-      },
-      {
-        "id": "file:src/pages/MenuPreview.tsx",
-        "label": "MenuPreview.tsx",
-        "path": "src/pages/MenuPreview.tsx",
-        "dependencyCount": 10,
+        "dependencyCount": 23,
         "dependentCount": 1,
         "riskLevel": "medium"
       },
@@ -6415,6 +6390,14 @@ window.__GRAPH_DATA__ = {
         "dependencyCount": 8,
         "dependentCount": 1,
         "riskLevel": "medium"
+      },
+      {
+        "id": "file:src/components/sections/FeaturedDishes.tsx",
+        "label": "FeaturedDishes.tsx",
+        "path": "src/components/sections/FeaturedDishes.tsx",
+        "dependencyCount": 7,
+        "dependentCount": 1,
+        "riskLevel": "medium"
       }
     ],
     "topNodeCalledMost": [
@@ -6422,13 +6405,7 @@ window.__GRAPH_DATA__ = {
         "id": "component:src/components/ui/Container.tsx#Container",
         "label": "Container",
         "path": "src/components/ui/Container.tsx",
-        "callCount": 15
-      },
-      {
-        "id": "component:src/components/CompatibilityPage.tsx#CompatibilityPage",
-        "label": "CompatibilityPage",
-        "path": "src/components/CompatibilityPage.tsx",
-        "callCount": 9
+        "callCount": 13
       },
       {
         "id": "component:src/layouts/shared/SEOHead.tsx#SEOHead",
@@ -6437,26 +6414,31 @@ window.__GRAPH_DATA__ = {
         "callCount": 8
       },
       {
-        "id": "function:src/utils/format.ts#slugify",
-        "label": "slugify",
-        "path": "src/utils/format.ts",
-        "callCount": 7
+        "id": "file:src/data/menu.ts",
+        "label": "menu.ts",
+        "path": "src/data/menu.ts",
+        "callCount": 5
       },
       {
         "id": "function:src/utils/assets.ts#optimizedImageUrl",
         "label": "optimizedImageUrl",
         "path": "src/utils/assets.ts",
-        "callCount": 6
+        "callCount": 5
+      },
+      {
+        "id": "function:src/utils/format.ts#slugify",
+        "label": "slugify",
+        "path": "src/utils/format.ts",
+        "callCount": 5
       }
     ],
     "reviewAreas": [
-      "Read src/main.tsx -> src/App.tsx first to map the SPA bootstrap and full client route table.",
+      "Read src/main.tsx -> src/App.tsx first to trace hydration and full client route table.",
       "Read BaseLayout next because shared header, footer, floating actions, and route transitions are centralized there.",
-      "Review Menu.tsx early for non-trivial client behavior: hash routing, intersection observers, and sticky navigation.",
+      "Review Menu.tsx early for non-trivial client behavior: hash navigation, scrolling, and sticky categories.",
       "Review BlogPostDetail.tsx to understand route params, content parsing, and related-story rendering.",
       "Include SEOHead.tsx, utils/schema.ts, and data/business.ts in any SEO or security review because canonical/meta/schema generation converges there.",
-      "Inspect src/data/urlMigration.ts as likely dead or planned migration data because it is currently disconnected from runtime flow.",
-      "Review server.ts with vercel.json/public/_headers for runtime entry, SPA rewrite behavior, and browser security headers."
+      "Review server.ts with vercel.json/public/_headers for runtime entry, redirects and 404 handling, and browser security headers."
     ],
     "noDatabaseAccessDetected": true
   }

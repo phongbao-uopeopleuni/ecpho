@@ -179,7 +179,7 @@ Khuyến nghị: mọi kết luận về hành vi cuộn mượt nên được x
 
 ### 6.1 `urlMigration.ts` là dead code
 
-[`src/data/urlMigration.ts`](../src/data/urlMigration.ts) không được import ở đâu cả. Nó mô tả bản đồ redirect nhưng không có hiệu lực runtime — các redirect thật nằm rải rác trong `App.tsx`. Sau đợt sửa này nội dung của nó đã **khớp** với hành vi thật, nhưng vẫn là tài liệu dễ trôi khỏi thực tế.
+[`src/data/urlMigration.ts` tại thời điểm audit](https://github.com/phongbao-uopeopleuni/ecpho/blob/5ef7df80a275b7bc6c4bf3df33bd8b77b0fbd060/src/data/urlMigration.ts) không được import ở đâu cả. Nó mô tả bản đồ redirect nhưng không có hiệu lực runtime — các redirect thật nằm rải rác trong `App.tsx`. Sau đợt sửa này nội dung của nó đã **khớp** với hành vi thật, nhưng vẫn là tài liệu dễ trôi khỏi thực tế.
 
 Đề xuất: hoặc biến nó thành nguồn sinh route thật, hoặc chuyển thành tài liệu markdown, hoặc xoá.
 

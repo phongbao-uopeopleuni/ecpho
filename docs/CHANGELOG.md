@@ -1,9 +1,81 @@
-# Changelog — EC Phở Website
+# EC Phở · Sổ nâng cấp
 
-All notable changes to this project are documented here.  
-Format: `[Phase X] — YYYY-MM-DD — Short description`
+**Ngày:** 2026-12-19 · **Phạm vi:** lịch sử tích hợp và thay đổi local · **Trạng thái:** Hiệu lực
 
-> Chỉ mục toàn bộ tài liệu: [`docs/README.md`](./README.md)
+Dùng Ctrl+F theo ngày ISO, số PR, SHA, tên món, mã ảnh hoặc chủ đề. [Bộ nhớ](MEMORY.md) giải thích quyết định hiện hành. [Vận hành](OPERATIONS.md) hướng dẫn kiểm thử và xác minh triển khai.
+
+`git grep -n -F "EC1" -- docs/CHANGELOG.md` tìm giá theo mã món. `git diff --stat 5dde3d0^1 5dde3d0` liệt kê thay đổi thực của PR #14 so với main trước đó. Dùng `git show --stat e9c6b06` cho commit đầu tiên.
+
+## Chưa tích hợp tại thời điểm ghi
+
+| Ngày | Chủ đề | Tham chiếu local | Thay đổi và kiểm chứng |
+|---|---|---|---|
+| 2026-12-19 | Docs · Agent · Graph | `git log -1 --diff-filter=A -- docs/MEMORY.md` | Thêm bộ nhớ, sổ nâng cấp, quy trình vận hành. Làm mới sơ đồ route và import động. [Kết quả local](OPERATIONS.md#kiem-thu-local). |
+| 2026-12-19 | CSP · GA4 | `4584fec` | Đồng bộ riêng dòng CSP của `public/_headers` với `vercel.json` sau #14. Các header khác giữ nguyên. |
+
+## Lịch sử main
+
+Mỗi dòng ứng với một commit theo `git log --first-parent --format="%h %cs %s" main`, mới nhất ở trên. Ngày lấy từ trường committer date của Git, có thể khác thứ tự thời gian theo múi giờ. Dấu — nghĩa là không ghi nhận PR. Việc tích hợp và việc triển khai được xác minh riêng.
+
+| Ngày Git | Chủ đề | PR | SHA trên main | Thay đổi |
+|---|---|---|---|---|
+| 2026-12-19 | Cleanup · TypeScript | [#17](https://github.com/phongbao-uopeopleuni/ecpho/pull/17) | [`d554ab3`](https://github.com/phongbao-uopeopleuni/ecpho/commit/d554ab3c51105f3f89b358dba2b9d8880f29d037) | Bỏ Badge, urlMigration, Autoprefixer và mã thừa. Bật kiểm tra biến, tham số, nhãn và mã không thể chạy trong tsconfig.json. |
+| 2026-12-19 | Hiệu năng · SEO | [#16](https://github.com/phongbao-uopeopleuni/ecpho/pull/16) | [`1006d53`](https://github.com/phongbao-uopeopleuni/ecpho/commit/1006d53b57b89dd9dd2b4f025d03ac09b5233511) | Chia JS theo route, preload mô-đun và phông chữ, cache assets. Kiểm tra JS ban đầu dưới 500.000 byte cho Home và Menu. |
+| 2026-12-19 | Bảo mật · CI | [#15](https://github.com/phongbao-uopeopleuni/ecpho/pull/15) | [`4a0275d`](https://github.com/phongbao-uopeopleuni/ecpho/commit/4a0275d8864d221ae3745a256a64b06d8369137e) | Cập nhật Vite, React Router, semver. Giới hạn dev và HMR ở loopback. Thêm bước EC Pho verification cho PR. |
+| 2026-12-19 | GA4 · CSP | [#14](https://github.com/phongbao-uopeopleuni/ecpho/pull/14) | [`5dde3d0`](https://github.com/phongbao-uopeopleuni/ecpho/commit/5dde3d0062e4e80de7db914d39a1a5ecf700c3a7) | Sửa vercel.json cho yêu cầu đo lường GA4, tắt Google Signals và cá nhân hóa quảng cáo trong analytics.js. |
+| 2026-12-19 | SEO · Ảnh | [#13](https://github.com/phongbao-uopeopleuni/ecpho/pull/13) | [`e09747d`](https://github.com/phongbao-uopeopleuni/ecpho/commit/e09747de45ab33bf385fe29363ce2dacac3dc6ac) | Tạo HTML theo URL, chuẩn hóa redirect, sitemap, schema và 404 noindex. Thêm food_29_A2 Tom Yum Soup và food_30_A2 Garlic Butter Mussels. |
+| 2026-12-19 | Menu · Giá | [#12](https://github.com/phongbao-uopeopleuni/ecpho/pull/12) | [`95f7675`](https://github.com/phongbao-uopeopleuni/ecpho/commit/95f7675d0425a682b7dfa82a191480cffeceb5da) | EC1 Pho Oxtail Beef và EC2 Pho Ribs Beef cùng tăng $2.00. Giá mặc định và Regular $24.50, Large $29.00. |
+| 2026-12-19 | Updates · Lễ | [#11](https://github.com/phongbao-uopeopleuni/ecpho/pull/11) | [`d3e088b`](https://github.com/phongbao-uopeopleuni/ecpho/commit/d3e088b983a3cafe1778fc1855a35bee6d9bdde2) | Đặt lịch nghỉ 25/12/2026 và 01/01/2027 trước lời chúc Giáng sinh trong business.ts. |
+| 2026-12-14 | GA4 · Quyền riêng tư | [#10](https://github.com/phongbao-uopeopleuni/ecpho/pull/10) | [`c6e02f0`](https://github.com/phongbao-uopeopleuni/ecpho/commit/c6e02f03a78c3005e86ffdb9240068058fa7fcdc) | Thêm analytics.js cho tên miền chính, cập nhật CSP và trang Privacy. |
+| 2026-12-02 | Updates · Lễ | [#9](https://github.com/phongbao-uopeopleuni/ecpho/pull/9) | [`eb39a4e`](https://github.com/phongbao-uopeopleuni/ecpho/commit/eb39a4ee5b0ab0840b8e38cbf70cf6b948c2e3da) | Thay thông báo Thanksgiving bằng lời chúc Giáng sinh và năm mới. |
+| 2026-11-26 | Updates · Giao diện | [#8](https://github.com/phongbao-uopeopleuni/ecpho/pull/8) | [`4adeb93`](https://github.com/phongbao-uopeopleuni/ecpho/commit/4adeb930f17fdd54f165d844cd3bc8ce694d1fcf) | Thêm thanh thông báo Thanksgiving, Pause/Resume và hỗ trợ giảm chuyển động. |
+| 2026-11-06 | Nội dung | — | [`81ed8f8`](https://github.com/phongbao-uopeopleuni/ecpho/commit/81ed8f8d68acf4ae4fa32ebd6f48838343132b1a) | Cập nhật Privacy và Terms theo dịch vụ thực tế. |
+| 2026-10-25 | Docs | [#7](https://github.com/phongbao-uopeopleuni/ecpho/pull/7) | [`7535827`](https://github.com/phongbao-uopeopleuni/ecpho/commit/75358277330ef6cbfa0032c5c029200bd2afad5f) | Chuẩn hóa cách trình bày tài liệu. |
+| 2026-10-25 | CI · Thư viện | [#6](https://github.com/phongbao-uopeopleuni/ecpho/pull/6) | [`1d21cf8`](https://github.com/phongbao-uopeopleuni/ecpho/commit/1d21cf8292d5bdf2646db1819ae32418bc58f7bb) | Sửa lockfile để npm ci chạy được và ghi nhận kiểm thử production. |
+| 2026-10-25 | Bảo mật · CSP | [#5](https://github.com/phongbao-uopeopleuni/ecpho/pull/5) | [`d7c6ea6`](https://github.com/phongbao-uopeopleuni/ecpho/commit/d7c6ea655f11529888b2d3ae75608e793b7a68a7) | Vá thư viện và chặn JavaScript nội tuyến. |
+| 2026-10-25 | Blog | [#4](https://github.com/phongbao-uopeopleuni/ecpho/pull/4) | [`00e8f0f`](https://github.com/phongbao-uopeopleuni/ecpho/commit/00e8f0fc340061840c26b5f4d18dd60964448f2d) | Xuất bản thêm 5 bài về món ăn và đồ uống. |
+| 2026-10-25 | Nội dung | [#3](https://github.com/phongbao-uopeopleuni/ecpho/pull/3) | [`6fd4d80`](https://github.com/phongbao-uopeopleuni/ecpho/commit/6fd4d809cdb1f63bee3807846845e28d5c906156) | Sửa năm trong Footer thành 2012. |
+| 2026-10-25 | Docs | [#2](https://github.com/phongbao-uopeopleuni/ecpho/pull/2) | [`d35f3ae`](https://github.com/phongbao-uopeopleuni/ecpho/commit/d35f3aeb78da5bfd0468e3dde12146fdd7c888a9) | Lưu bằng chứng kiểm thử Menu và Blog. |
+| 2026-10-16 | Docs · Graph | — | [`441c535`](https://github.com/phongbao-uopeopleuni/ecpho/commit/441c535caa6b5ab85f68c61e4355784ad603e972) | Tạo lại sơ đồ phụ thuộc sau khi sửa đường dẫn. |
+| 2026-10-16 | Docs · Graph | — | [`30502d2`](https://github.com/phongbao-uopeopleuni/ecpho/commit/30502d23abd0e0534a92d76953a374fb6a993f95) | Dùng đường dẫn tương đối cho thư mục quét, sửa .gitignore. |
+| 2026-10-16 | Docs · Agent | — | [`0a24bd4`](https://github.com/phongbao-uopeopleuni/ecpho/commit/0a24bd46b09dc54eaa03ba9226d0a956dcf135e0) | Thêm ranh giới dự án và báo cáo Blog, bỏ hướng dẫn cũ. |
+| 2026-10-16 | Docs · Graph | — | [`c560ed9`](https://github.com/phongbao-uopeopleuni/ecpho/commit/c560ed9391ffec5a3eb683904d70f5786da10349) | Thêm công cụ tạo Code Knowledge Graph và dữ liệu đầu ra. |
+| 2026-10-16 | Blog · SEO | — | [`65e179e`](https://github.com/phongbao-uopeopleuni/ecpho/commit/65e179e882e485766e677ffd5bf7fbcf23f6e6de) | Thêm 10 bài về món ăn cùng metadata. |
+| 2026-10-16 | Menu | — | [`d049fc4`](https://github.com/phongbao-uopeopleuni/ecpho/commit/d049fc48042d1bb998c8f845c15e0a34789ec466) | Thiết kế lại trang Menu, thanh danh mục cố định và mô tả món. |
+| 2026-10-15 | Menu | — | [`8bc7054`](https://github.com/phongbao-uopeopleuni/ecpho/commit/8bc7054df6bc998563d8119b2caeae85c6fdcd9c) | Thêm thanh điều hướng bên cho danh mục. |
+| 2026-08-16 | Ảnh · Trang chủ | [#1](https://github.com/phongbao-uopeopleuni/ecpho/pull/1) | [`bef7a3e`](https://github.com/phongbao-uopeopleuni/ecpho/commit/bef7a3e5140c0e20ba54a88fa3d0cdd0f33a3f84) | Cập nhật bộ Signature Masterpieces. |
+| 2026-08-03 | Docs · Điều hướng | — | [`5ef7df8`](https://github.com/phongbao-uopeopleuni/ecpho/commit/5ef7df80a275b7bc6c4bf3df33bd8b77b0fbd060) | Lưu kết quả kiểm tra điều hướng và chỉ mục tài liệu. |
+| 2026-08-03 | Menu · Hiệu năng | — | [`c24afc7`](https://github.com/phongbao-uopeopleuni/ecpho/commit/c24afc7db28f1f2928a0a83569646d997931ac53) | Rút chu kỳ chạy ảnh từ 85 giây xuống 50 giây. |
+| 2026-08-03 | Điều hướng | — | [`1bdbcf7`](https://github.com/phongbao-uopeopleuni/ecpho/commit/1bdbcf7586b110aee43560609c14382b02dde866) | Sửa cuộn trang khi đổi route và neo Menu. |
+| 2026-07-22 | Trang chủ | — | [`0b8ce3c`](https://github.com/phongbao-uopeopleuni/ecpho/commit/0b8ce3c398c93abae02ceb38b2586862731e9bcc) | Khôi phục tự động chạy dải đánh giá. |
+| 2026-06-28 | SEO · Trợ năng | — | [`2074862`](https://github.com/phongbao-uopeopleuni/ecpho/commit/207486229f3e212eb1da226c394dd32eb839faa7) | Sửa schema và khả năng truy cập phần đánh giá. |
+| 2026-06-07 | Nội dung | — | [`9dde8c7`](https://github.com/phongbao-uopeopleuni/ecpho/commit/9dde8c7ad379979b8ad2b0f1cea74835ffe7eb81) | Thêm ghi nhận người thiết kế ở Footer. |
+| 2026-06-07 | Ảnh · Hiệu năng | — | [`0506684`](https://github.com/phongbao-uopeopleuni/ecpho/commit/0506684eb40026fc44731b4421b5b36e4e7b688e) | Tối ưu ảnh Menu trên di động. |
+| 2026-06-04 | Menu | — | [`f6547d6`](https://github.com/phongbao-uopeopleuni/ecpho/commit/f6547d6999e97721c6fbc24365b8d753acba303b) | Chỉnh khu vực mở đầu trang Menu. |
+| 2026-05-29 | SEO · Menu | — | [`81d64c0`](https://github.com/phongbao-uopeopleuni/ecpho/commit/81d64c08ed5f6756c32648d93a2751dd582d5c2d) | Giai đoạn 1–5 về redirect, schema, sitemap, FAQ, canonical, OG và giao diện Menu. |
+| 2026-05-17 | Blog · Giao diện | — | [`e31b8a1`](https://github.com/phongbao-uopeopleuni/ecpho/commit/e31b8a1de230ca7104d223747b88035101d62874) | Cập nhật bài viết và giao diện. |
+| 2026-05-17 | Vercel | — | [`524abf5`](https://github.com/phongbao-uopeopleuni/ecpho/commit/524abf5e9f6ad269265f29ffa1bbb99a2888883f) | Điều chỉnh đường dẫn gốc cho Vercel. |
+| 2026-05-17 | Menu | — | [`bde690b`](https://github.com/phongbao-uopeopleuni/ecpho/commit/bde690bbfe8ba0e1a11d69a9d22a4669c6c25e77) | Chỉnh cuộn danh mục. |
+| 2026-05-17 | Pages · Ảnh | — | [`8677dac`](https://github.com/phongbao-uopeopleuni/ecpho/commit/8677dac3ede38ead0bc56374825540d4641b6dd9) | Sửa đường dẫn ảnh cho GitHub Pages. |
+| 2026-05-17 | Pages | — | [`6918a1f`](https://github.com/phongbao-uopeopleuni/ecpho/commit/6918a1f34c2a9940019a1dbb345b6913db718bd4) | Tách đường dẫn gốc khi build và khi phát triển. |
+| 2026-05-17 | Build | — | [`9fb3275`](https://github.com/phongbao-uopeopleuni/ecpho/commit/9fb3275d1de287dafcd8acf5e5704e875ee9b887) | Khôi phục nội dung App và cấu hình Vite bị cắt. |
+| 2026-05-16 | Pages | — | [`84cb605`](https://github.com/phongbao-uopeopleuni/ecpho/commit/84cb6054da5c7e5a46a034de116b9286342c4142) | Sửa trang trắng bằng base và basename cho GitHub Pages. |
+| 2026-05-17 | Pages · CI | — | [`1002451`](https://github.com/phongbao-uopeopleuni/ecpho/commit/100245107d1c1ad222980a60bedd6b1e56323456) | Thêm workflow triển khai Pages, chọn Node.js 24 cho Actions. |
+| 2026-05-17 | DNS | — | [`c268982`](https://github.com/phongbao-uopeopleuni/ecpho/commit/c268982f6bcc510ee06da53d9f33efae4093636e) | Xóa CNAME. |
+| 2026-05-17 | DNS | — | [`65b4cdc`](https://github.com/phongbao-uopeopleuni/ecpho/commit/65b4cdc63b55ec70482cb325a1116cd4d0690096) | Tạo CNAME. |
+| 2026-05-17 | Khởi tạo | — | [`e9c6b06`](https://github.com/phongbao-uopeopleuni/ecpho/commit/e9c6b06c0333347bb2aa0d9bcfc260be44d448ad) | Tạo website, Menu, Blog, Gallery và liên kết đặt món. |
+
+## Bằng chứng phát hành
+
+Ngày 2026-12-19, PR #17 có [kiểm tra PR](https://github.com/phongbao-uopeopleuni/ecpho/actions/runs/50494823636), [workflow main](https://github.com/phongbao-uopeopleuni/ecpho/actions/runs/50494906875) và [bản Vercel](https://vercel.com/phongbao-uopeopleunis-projects/ecpho/9JbLsv2Y8tUhA1b6azMG5VpWprHB) tại `d554ab3`. Các liên kết này không xác nhận thay đổi local bên trên.
+
+## Cách ghi tiếp
+
+Ghi thay đổi chưa merge ở bảng local với SHA đã có hoặc lệnh tìm commit. Sau khi merge, chuyển sang bảng main, dùng SHA tích hợp và liên kết PR. Với bản phát hành, thêm bằng chứng kiểm thử, URL triển khai và kết quả kiểm tra tên miền nếu đã thực hiện. Ghi đính chính có ngày khi cần sửa kết luận cũ. Không ghi đè số liệu kiểm thử lịch sử.
+
+## Ghi chép chi tiết theo giai đoạn
+
+Các mục Phase bên dưới mô tả trạng thái tại thời điểm thực hiện. Số Phase độc lập với số PR.
 
 ---
 
@@ -419,15 +491,13 @@ Two critical bugs identified in SEO audit: (1) the OG image referenced in every 
 | Phase 5 | Add FAQ schema · Blog post meta descriptions · Homepage schema array | Done — 2026-05-29 |
 | Phase 6 | Sửa lỗi điều hướng & cuộn trang | Done — 2026-08-03 |
 
-### Việc còn tồn
+### Kết quả theo dõi audit điều hướng ngày 2026-08-03
 
-| Việc | Mức | Nguồn |
-|---|---|---|
-| Trang 404 thiếu `noindex` → soft 404 | Trung bình | [`navigation-audit.md` §6.4](./navigation-audit.md) |
-| `urlMigration.ts` là dead code | Thấp | [`navigation-audit.md` §6.1](./navigation-audit.md) |
-| Bundle JS 532 kB vượt ngưỡng 500 kB | Thấp | [`navigation-audit.md` §6.2](./navigation-audit.md) |
-
----
+| Phát hiện lịch sử | Đã xử lý ngày 2026-12-19 |
+|---|---|
+| 404 thiếu noindex | #13 trả HTTP 404 và noindex cho URL không tồn tại. |
+| urlMigration.ts không được dùng | #17 xóa tệp. Redirect lấy từ vercel.json. |
+| JS vượt 500 kB | #16 tách theo route, kiểm tra tổng JS ban đầu của Home và Menu mỗi khi chạy test:seo. |
 
 ## Reference Documents
 

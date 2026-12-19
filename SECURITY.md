@@ -10,7 +10,7 @@ The website presents restaurant information, a menu and food articles. Online or
 
 ## Browser protections
 
-`vercel.json` defines the deployed response headers. `public/_headers` carries the same CSP for hosts that support that file; its presence alone does not mean a host enforces it.
+`vercel.json` defines the deployed response headers. `public/_headers` carries the same CSP for hosts that support that file; verify the response on each host. Express does not load these policies automatically. Use the [CSP comparison and GA4 verification steps](docs/OPERATIONS.md) after changes.
 
 - Scripts can load from this origin and Google Tag Manager. Inline script and `eval` are blocked.
 - `script-src-attr 'none'` blocks inline event attributes such as `onclick`.
@@ -29,7 +29,7 @@ Use the committed lockfile with `npm ci`. Review compatible security updates and
 
 The December 2026 lockfile uses Vite 6.4.6, React Router 7.18.8 and semver 6.3.2. Repeat the audit as advisories change. Development traffic and hot reloading share the same listener on 127.0.0.1. The HOST variable only applies to the production server.
 
-Local `npm run build` replaces `dist/`; preserve it or choose a separate verified output directory when needed. Stop temporary servers after testing and record changes to ignored build/cache files.
+Use `npm run test:seo` for a temporary production build with HTTP checks. Local `npm run build` replaces `dist/`. Stop temporary servers after testing and record changes to ignored build/cache files.
 
 ## Accounts and repository controls
 
@@ -43,4 +43,5 @@ The owner reports two-factor authentication enabled on GitHub and Vercel. This w
 
 - [Baseline security review](docs/security-review-2026-10-25.md)
 - [Dependency and CSP remediation](docs/security-fix-2026-10-25.md)
+- [Release ledger and verification links](docs/CHANGELOG.md)
 - [Documentation index](docs/README.md)

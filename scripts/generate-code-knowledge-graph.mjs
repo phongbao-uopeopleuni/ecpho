@@ -7,7 +7,7 @@ const outputDir = path.join(root, 'docs', 'code-knowledge-graph');
 const graphPath = path.join(outputDir, 'ecpho.code-knowledge-graph.json');
 const graphDataPath = path.join(outputDir, 'ecpho.code-knowledge-graph.data.js');
 const overviewPath = path.join(outputDir, 'OVERVIEW.md');
-const graphVersion = '1.0.0';
+const graphVersion = '1.1.0';
 
 const ignoredDirs = new Set([
   '.claude',
@@ -277,7 +277,7 @@ function createFileNode(absPath) {
     description,
     tags,
     technicalKinds,
-    isEntryPoint: base === 'server.ts' || base === 'index.html' || relative === 'src/main.tsx',
+    isEntryPoint: base === 'server.ts' || base === 'index.html' || relative === 'src/main.tsx' || relative === 'src/entry-server.tsx' || relative === 'scripts/build.mjs',
   });
 }
 
@@ -285,7 +285,7 @@ function collectFiles(dirPath) {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   const results = [];
   for (const entry of entries) {
-    if (ignoredDirs.has(entry.name)) {
+    if (ignoredDirs.has(entry.name) || entry.name.startsWith('.seo-build-')) {
       continue;
     }
     const absPath = path.join(dirPath, entry.name);
@@ -677,6 +677,25 @@ function parseScriptFile(fileInfo, text) {
   }
 
   function visit(node, scope) {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+      const targetAbsPath = resolveLocalImport(node.arguments[0].text, fileInfo.absPath);
+      const target = fileInfos.get(targetAbsPath);
+      if (target) {
+        addEdge({
+          source: fileInfo.fileNodeId, target: target.fileNodeId,
+          type: 'imports', label: 'import()',
+          description: `${fileInfo.relativePath} dynamically imports ${target.relativePath}.`,
+        });
+        const declaration = ts.findAncestor(node, ts.isVariableDeclaration);
+        if (declaration && ts.isIdentifier(declaration.name) &&
+            declaration.initializer?.expression?.getText() === 'lazy') {
+          const localName = declaration.name.text;
+          fileInfo.importBindings.set(localName, { localName, targetAbsPath, importedName: localName, isDefault: false });
+        }
+      }
+    }
+
     if (ts.isFunctionDeclaration(node) && node.name) {
       const name = node.name.text;
       const exported = hasExportModifier(node);
@@ -771,8 +790,17 @@ function parseScriptFile(fileInfo, text) {
       return;
     }
 
-    if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && getJsxTagName(node) === 'Route') {
-      const attributes = getJsxAttributes(node);
+    let attributes;
+    if (getJsxTagName(node) === 'Route') {
+      attributes = getJsxAttributes(node);
+    } else if (ts.isObjectLiteralExpression(node)) {
+      const props = new Map(node.properties.filter(ts.isPropertyAssignment).map(p => [p.name.getText(), p.initializer]));
+      const routePath = props.get('path');
+      if (routePath && ts.isStringLiteral(routePath) && getElementInfoFromJsxExpression(props.get('element'))) {
+        attributes = props.set('path', routePath.text);
+      }
+    }
+    if (attributes) {
       const routePathValue = typeof attributes.get('path') === 'string' ? attributes.get('path') : '*';
       const elementInfo = getElementInfoFromJsxExpression(attributes.get('element'));
       const routeNode = createRouteNode(
@@ -814,7 +842,7 @@ function parseScriptFile(fileInfo, text) {
       if ((receiver === 'app' || receiver === 'router') && ['get', 'post', 'put', 'patch', 'delete'].includes(method)) {
         const routePathArg = node.arguments[0];
         const handlerArg = node.arguments[node.arguments.length - 1];
-        const routePathValue = routePathArg && ts.isStringLiteralLike(routePathArg) ? routePathArg.text : '*';
+        const routePathValue = routePathArg && ts.isStringLiteralLike(routePathArg) ? routePathArg.text : `[${routePathArg?.getText()}]`;
         const routeNode = createRouteNode(
           fileInfo,
           routePathValue,
@@ -892,6 +920,14 @@ function parseScriptFile(fileInfo, text) {
       }
     }
 
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) &&
+        node.expression.name.text === 'addEventListener' && node.arguments[1] && ts.isIdentifier(node.arguments[1])) {
+      trackReference(fileInfo, {
+        kind: 'callback', fromId: scope.ownerId, name: node.arguments[1].text,
+        position: node.getStart(sourceFile), confidence: 'high',
+      });
+    }
+
     if (shouldRecordImportedIdentifier(node, fileInfo)) {
       trackReference(fileInfo, {
         kind: 'uses',
@@ -932,7 +968,8 @@ function parseScriptFile(fileInfo, text) {
 function parseHtmlFile(fileInfo, text) {
   const scriptMatches = [...text.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/gi)];
   for (const match of scriptMatches) {
-    const resolved = resolveLocalImport(match[1], fileInfo.absPath);
+    const resolved = resolveLocalImport(match[1], fileInfo.absPath)
+      || (match[1].startsWith('/') && resolveLocalImport('/public' + match[1], fileInfo.absPath));
     if (!resolved) {
       continue;
     }
@@ -1059,7 +1096,7 @@ function finalizeReferences() {
       if (!targetNode) {
         continue;
       }
-      let edgeType = reference.kind;
+      let edgeType = reference.kind === 'callback' ? 'uses' : reference.kind;
       let description = `${reference.fromId} ${edgeType} ${targetNode.label}.`;
       if (reference.kind === 'uses' && (targetNode.type === 'component' || targetNode.type === 'function')) {
         continue;
@@ -1189,7 +1226,7 @@ function computeCountsAndRisk() {
         ].includes(node.path)
       );
 
-    node.isOrphan = !node.isEntryPoint && !externallyConsumedConfig && relevantIncoming === 0 && relevantOutgoing === 0;
+    node.isOrphan = !node.isEntryPoint && !node.path.endsWith('.d.ts') && !externallyConsumedConfig && relevantIncoming === 0 && relevantOutgoing === 0;
 
     let risk = 'low';
     const labelText = `${node.label} ${node.path}`.toLowerCase();
@@ -1271,20 +1308,20 @@ function addNarrativeMetadata() {
     }
     if (node.path === 'src/pages/BlogPostDetail.tsx') {
       maybeAdd(learningNotes, 'This route shows route-param handling and content parsing in one place.');
-      maybeAdd(suggestedTests, 'Verify missing slugs redirect safely and content blocks render expected quote/list/heading variants.');
+      maybeAdd(suggestedTests, 'Verify missing slugs render the noindex 404 page and content blocks render expected quote/list/heading variants.');
     }
     if (node.path === 'server.ts') {
       maybeAdd(learningNotes, 'This is the runtime bridge between Vite dev middleware and production static serving.');
-      maybeAdd(suggestedTests, 'Smoke test dev middleware mode and production catch-all serving of index.html.');
+      maybeAdd(suggestedTests, 'Smoke test dev middleware mode and production clean URLs, redirects and 404.html.');
       maybeAdd(securityNotes, 'Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware.');
     }
     if (node.path === 'vercel.json' || node.path === 'public/_headers') {
-      maybeAdd(learningNotes, 'Read this early during security review because it defines browser-facing headers and SPA rewrite behavior.');
+      maybeAdd(learningNotes, 'Read this early during security review to check browser-facing headers for the target host.');
       maybeAdd(suggestedTests, 'Verify CSP, frame, and referrer headers are present in deployed responses.');
       maybeAdd(securityNotes, 'Changes here can silently relax CSP or clickjacking protections.');
     }
     if (node.isOrphan) {
-      maybeAdd(learningNotes, 'This node is currently detached from the main graph and is a candidate for cleanup or future wiring.');
+      maybeAdd(learningNotes, 'Check runtime and build references outside this static graph before changing this node.');
     }
     if (node.hasManyDependencies) {
       maybeAdd(learningNotes, 'This node is a hub. Small changes here likely have wide UI or routing impact.');
@@ -1348,13 +1385,13 @@ function detectReviewAreas() {
   const blogDetailNode = graph.nodes.find((node) => node.path === 'src/pages/BlogPostDetail.tsx');
 
   if (appNode) {
-    reviewAreas.push('Read src/main.tsx -> src/App.tsx first to map the SPA bootstrap and full client route table.');
+    reviewAreas.push('Read src/main.tsx -> src/App.tsx first to trace hydration and full client route table.');
   }
   if (layoutNode) {
     reviewAreas.push('Read BaseLayout next because shared header, footer, floating actions, and route transitions are centralized there.');
   }
   if (menuNode) {
-    reviewAreas.push('Review Menu.tsx early for non-trivial client behavior: hash routing, intersection observers, and sticky navigation.');
+    reviewAreas.push('Review Menu.tsx early for non-trivial client behavior: hash navigation, scrolling, and sticky categories.');
   }
   if (blogDetailNode) {
     reviewAreas.push('Review BlogPostDetail.tsx to understand route params, content parsing, and related-story rendering.');
@@ -1362,7 +1399,7 @@ function detectReviewAreas() {
   if (seoNode) {
     reviewAreas.push('Include SEOHead.tsx, utils/schema.ts, and data/business.ts in any SEO or security review because canonical/meta/schema generation converges there.');
   }
-  reviewAreas.push('Review server.ts with vercel.json/public/_headers for runtime entry, SPA rewrite behavior, and browser security headers.');
+  reviewAreas.push('Review server.ts with vercel.json/public/_headers for runtime entry, redirects and 404 handling, and browser security headers.');
   return unique(reviewAreas);
 }
 
@@ -1399,7 +1436,7 @@ function routeSummaryLines() {
     .map((route) => {
       const handlerEdge = graph.edges.find((edge) => edge.source === route.id && edge.type === 'route_to_handler');
       const handlerNode = handlerEdge ? nodeMap.get(handlerEdge.target) : null;
-      return `- \`${route.httpMethod || 'GET'} ${route.routePath || route.label}\` -> ${handlerNode ? `\`${handlerNode.label}\`` : 'redirect or inline behavior'}`;
+      return `- ${route.path}: \`${route.httpMethod || 'GET'} ${route.routePath || route.label}\` -> ${handlerNode ? `\`${handlerNode.label}\`` : 'redirect or inline behavior'}`;
     });
 }
 
@@ -1438,7 +1475,7 @@ function renderOverviewMarkdown() {
     '',
     '- Stack: React 19, React Router 7, Vite 6, TypeScript, Tailwind CSS 4, Express 5 static/dev host.',
     `- Entry points: ${entryDescriptions.join(', ')}.`,
-    '- Architecture shape: client-side SPA with static content/data modules; no active database access detected in the scanned codebase.',
+    '- Architecture shape: static HTML prerendered by React, hydrated in the browser with lazy routes and local content modules.',
     '',
     '## 2. Graph Schema',
     '',
@@ -1452,7 +1489,7 @@ function renderOverviewMarkdown() {
     '- Scan HTML, CSS, and common config files (`package.json`, `vite.config.ts`, `tsconfig.json`, `vercel.json`, `_headers`, `robots.txt`, `sitemap.xml`, `.env.example`).',
     '- Ignore build/vendor/cache directories including `dist`, `node_modules`, `.git`, and `.venv`.',
     '- Infer `route -> handler -> helper/component/data` traces from `route_to_handler`, `calls`, `renders`, and `uses` edges.',
-    '- Mark likely dead code as orphan only when disconnected from non-`defines` edges and not marked as an entry point.',
+    '- An orphan is a review hint. Verify dynamic imports, build inputs and public asset references before removing code.',
     '- Risk heuristic: high for security-header config and server-authoritative nodes; medium for routes, security-related nodes, or dependency hubs; low for simple UI/style nodes.',
     '',
     '## 4. Architecture Snapshot',
@@ -1461,9 +1498,11 @@ function renderOverviewMarkdown() {
     '- Shared chrome: `src/layouts/BaseLayout.tsx` wraps nearly every page and renders header/footer/floating actions.',
     '- SEO hub: `src/layouts/shared/SEOHead.tsx` plus `src/utils/schema.ts` and `src/data/business.ts` drive canonical/meta/schema output.',
     '- Richest client logic: `src/pages/Menu.tsx` and `src/pages/BlogPostDetail.tsx` contain the most meaningful interactive or parsing behavior.',
-    '- Runtime/deploy entry: `server.ts`, `index.html`, and `vercel.json` define how the SPA boots and is served.',
+    '- Runtime/deploy entry: `server.ts`, `index.html`, and `vercel.json` cover local serving, the HTML template and Vercel deployment. See `scripts/build.mjs` and `src/entry-server.tsx` for prerendering.',
     '',
     '## 5. Route Map',
+    '',
+    'Express registers `[source]` for each redirect in `vercel.json`. Static files and 404 responses use middleware.',
     '',
     ...routeSummaryLines(),
     '',
@@ -1478,7 +1517,7 @@ function renderOverviewMarkdown() {
       ? `- High-risk nodes to read first: ${highRiskNodes.map((node) => `\`${node.path}${node.label !== path.basename(node.path) ? `#${node.label}` : ''}\``).join(', ')}`
       : '- No high-risk application logic nodes were detected beyond deployment/runtime config.',
     orphanNodes.length
-      ? `- Likely orphan/dead-code candidates: ${orphanDescriptions.join(', ')}`
+      ? `- Disconnected nodes to verify: ${orphanDescriptions.join(', ')}`
       : '- No obvious orphan nodes detected.',
     '',
     '## 7. How To Read This Project Fast',
@@ -1487,7 +1526,7 @@ function renderOverviewMarkdown() {
     '2. Read `src/layouts/BaseLayout.tsx` and shared layout components to learn the site-wide frame every route inherits.',
     '3. Pick one simple route (`src/pages/Home.tsx`) and one richer route (`src/pages/Menu.tsx` or `src/pages/BlogPostDetail.tsx`) to see the normal page composition pattern.',
     '4. Read `src/layouts/shared/SEOHead.tsx`, `src/utils/schema.ts`, and `src/data/business.ts` before touching SEO, metadata, business info, or social previews.',
-    '5. Review `server.ts`, `vercel.json`, and `public/_headers` before changing deployment, rewrites, or browser security policy.',
+    '5. Review `server.ts`, `vercel.json`, and `public/_headers` before changing deployment, redirects, or browser security policy.',
     '',
     '## 8. Review Areas',
     '',

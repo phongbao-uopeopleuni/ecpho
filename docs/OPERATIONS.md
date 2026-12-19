@@ -1,0 +1,62 @@
+# EC Phở · Kiểm thử và phát hành
+
+**Ngày:** 2026-12-19 · **Phạm vi:** build, SEO, GA4, CSP và triển khai · **Trạng thái:** Hiệu lực
+
+[Chạy tại máy](../README.md) · [Tệp theo chức năng](MEMORY.md) · [Bảo mật](../SECURITY.md) · [Sổ nâng cấp](CHANGELOG.md)
+
+## Khi thay đổi nội dung
+
+- **Thông tin nhà hàng.** Khi có thay đổi, đối chiếu địa chỉ, giờ mở cửa và liên kết DoorDash với thông tin chủ quán xác nhận. Kiểm tra đích bản đồ và số điện thoại trên di động.
+- **Menu.** Đối chiếu giá mặc định và từng biến thể trong `menu.ts` với nội dung hiển thị và Menu JSON-LD. Thử danh mục, cuộn, tải lại URL có neo trên desktop và mobile. Kiểm thử tự động đếm món và phần tử giá, cần kiểm tra riêng giá trị từng món thay đổi.
+- **Updates.** Kiểm tra thứ tự câu, Pause/Resume, chế độ giảm chuyển động và khoảng bù của header khi mở `/menu#noodle-soups-pho`. Cấu hình nằm ở `business.announcement`.
+- **Blog và trang mới.** Giữ slug duy nhất. Cập nhật [sitemap](../public/sitemap.xml) cùng bài. Với trang mới, đối chiếu `pages` trong [App.tsx](../src/App.tsx), `indexable` và `pageModule` trong [entry-server.tsx](../src/entry-server.tsx). Tên khóa trang phải khớp tên module trong `src/pages/` để preload.
+- **Ảnh.** Kiểm tra [đường dẫn và hai kích thước](../public/images/README.md). Ảnh chính trong [Hero](../src/components/sections/Hero.tsx) vẫn tải từ Unsplash. Kiểm tra riêng ảnh ngoài và độ tương phản chữ trên ảnh khi thay giao diện. Không tự đưa ảnh nháp vào `public/`.
+
+## HTML, URL và SEO
+
+[Build](../scripts/build.mjs) dùng [index.html](../index.html) làm mẫu, tạo HTML cho từng URL và liên kết tải trước mô-đun. Danh sách sitemap gồm `/`, `/menu`, `/contact`, `/gallery`, `/blog` và các bài. Privacy và Terms có HTML, canonical riêng và nằm ngoài sitemap. Trang lỗi dùng `404.html` với `noindex`.
+
+[vercel.json](../vercel.json) quy định URL sạch và redirect 301. [Express](../server.ts) và router dùng lại danh sách này. Khi đổi đích, thử `/pho?utm_source=test` và xác nhận tới `/menu?utm_source=test#noodle-soups-pho`. URL sai phải trả HTTP 404 khi yêu cầu trực tiếp. Tránh chuyển mọi URL về trang chủ.
+
+<a id="kiem-thu-local"></a>
+## Kiểm thử local
+
+1. Chạy `npm run lint` rồi `npm run test:seo`. [Bộ kiểm thử](../scripts/check-seo.mjs) kiểm tra HTTP, HTML, H1, title, canonical, Open Graph URL, JSON-LD, ảnh, neo, redirect, 404 và giới hạn JS. Thư mục `.seo-build-*` được dọn ở cuối. Vite có thể thay đổi cache trong `node_modules/`.
+2. Khi cần kiểm tra tương tác, chạy `npm run test:seo -- --preview`. Mở URL được in ra, thử màn hình 1440×900 và 390×844. Xem lỗi console, điều hướng và ảnh. Nhấn Enter để kết thúc. Xác minh cổng bằng `netstat -ano` với đúng số cổng.
+3. Khi thay đổi cấu trúc mã, chạy `npm run graph:code` sau khi đóng preview. So [bảng route](code-knowledge-graph/OVERVIEW.md) với App. Kiểm tra cả JSON và dữ liệu nhúng cho viewer. Tín hiệu tĩnh cần đối chiếu với luồng chạy thực tế.
+
+### Mốc kiểm tra 2026-12-19
+
+Trên nền `d554ab3` với CSP local `4584fec`, Node.js 26.14.0, `tsc --noEmit` và `node scripts/build.mjs --check` đều đạt. Đây là hai lệnh tương ứng với lint và test:seo. CI dùng Node.js 24.
+
+| Phép đo local | Kết quả |
+|---|---|
+| HTML tạo sẵn | 28 tệp, gồm 25 URL sitemap (20 bài), Privacy, Terms và 404 |
+| Kiểm tra HTTP | 27 trang có tiêu đề riêng, 10 redirect 301 và 3 URL lỗi 404 có noindex |
+| Nội dung | 80 món, 135 URL ảnh, 31 poster đủ hai cỡ |
+| JS ứng dụng ban đầu chưa nén | Home 415.226 byte, Menu 423.916 byte. Ngưỡng dưới 500.000 byte mỗi trang, không tính Analytics. |
+
+## GA4 và CSP
+
+[index.html](../index.html) tải [analytics.js](../public/analytics.js). GA4 `G-X58Q03Q4G6` chỉ khởi tạo trên `www.ecphonoodlehousenc.com` và `ecphonoodlehousenc.com`. Local và tên miền preview sẽ không gửi GA4 qua script này. Vercel Analytics được gắn riêng trong App.
+
+GA4 đặt `ad_storage`, `ad_user_data` và `ad_personalization` thành `denied`, tắt Google Signals và cá nhân hóa quảng cáo. Khi điều hướng phía trình duyệt, mã dựa vào Enhanced Measurement. Kiểm tra cài đặt GA4 nếu thiếu hoặc trùng `page_view`. Mã nguồn không xác nhận được cấu hình tài khoản.
+
+Vercel áp dụng CSP từ [vercel.json](../vercel.json). Host hỗ trợ [_headers](../public/_headers) có thể đọc bản sao. Express local không tự áp dụng hai cấu hình đó. So riêng giá trị CSP bằng PowerShell sau mỗi lần sửa.
+
+```powershell
+$config = Get-Content -Raw vercel.json | ConvertFrom-Json
+$expected = ($config.headers.headers | Where-Object key -eq 'Content-Security-Policy').value
+$lines = @(Get-Content public/_headers | Where-Object { $_ -match '^\s*Content-Security-Policy:' })
+if (!$expected -or $lines.Count -ne 1 -or $lines[0].Split(':', 2)[1].Trim() -cne $expected) {
+  throw 'CSP mismatch'
+}
+```
+
+## Khi được phép phát hành
+
+1. Kiểm tra phạm vi diff, tách commit, đồng bộ với main và chạy lại kiểm thử. [Workflow](../.github/workflows/deploy.yml) kiểm tra `npm ci`, `npm audit --audit-level=high`, lint và SEO. Chờ `EC Pho verification` đạt trên PR cập nhật với main.
+2. Sau khi merge, ghi SHA của main, kiểm tra workflow và bản Vercel đúng SHA. Job Pages chỉ phát hành từ main ngoài sự kiện pull request.
+3. Trên [tên miền chính](https://www.ecphonoodlehousenc.com/), kiểm tra Home, Menu, một bài Blog, sitemap, URL cũ và URL sai. So HTTP, canonical, schema, CSP và nội dung mới. Thử desktop và mobile khi có thay đổi giao diện.
+4. Nếu liên quan GA4, dùng Network kiểm tra `gtag/js` và `g/collect` đúng mã đo lường khi tải và chuyển trang. Kiểm tra Console xem CSP có chặn yêu cầu hay không. Ghi rõ nếu chưa xác minh dữ liệu trong GA4.
+5. Ghi PR, SHA, kết quả và giới hạn xác minh vào [sổ nâng cấp](CHANGELOG.md).

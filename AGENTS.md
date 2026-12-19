@@ -30,6 +30,17 @@ Không được "làm trước rồi báo sau". Không được tự chuyển th
 mới xin lỗi. Việc hoàn tác không xoá được chi phí: người dùng phải đi kiểm tra
 lại toàn bộ dấu vết bạn để lại.
 
+## Bắt đầu sau khi đã được phép
+
+1. Đọc [bộ nhớ dự án](docs/MEMORY.md) để biết quyết định về Menu, Updates, SEO và nơi lưu dữ liệu. Tra [sổ nâng cấp](docs/CHANGELOG.md) theo từ khóa, PR hoặc SHA khi cần lịch sử.
+2. Chạy `git status -sb` và `git log -1 --oneline`. Phân biệt thay đổi có sẵn với việc được giao. Chỉ stage đúng đường dẫn. Giữ nguyên các tệp ngoài phạm vi, kể cả ảnh chưa được Git theo dõi.
+3. Xem [hướng dẫn kiểm thử](docs/OPERATIONS.md). Ưu tiên `npm run lint` và `npm run test:seo` để giữ bản build hiện có. Không thêm ghi chú lặp lại mã.
+4. Khi có nâng cấp, ghi một dòng vào sổ. Cập nhật bộ nhớ nếu quyết định thay đổi. Tách rõ kết quả local, trạng thái main và bằng chứng website. Chỉ push, merge hoặc triển khai khi được phép.
+
+## Bằng chứng khi bàn giao
+
+Chạy lại `git status -sb`, `git diff HEAD --stat`, `git reflog -5` và kiểm tra cổng vừa dùng trước khi báo cáo. Đính kèm kết quả liên quan. Nêu cả tệp bị ghi đè, mtime, cache, tệp tạm và tiến trình ngoài Git.
+
 ## Nếu đã lỡ đụng vào — phải báo cáo đầy đủ
 
 Báo cáo **mọi** tác dụng phụ, kể cả thứ bị Git bỏ qua. Nói rõ đã **ghi đè**
