@@ -9,6 +9,12 @@
     window.dataLayer.push(arguments);
   };
 
+  // Keep GA4 measurement separate from advertising storage and audience requests.
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
   window.gtag('js', new Date());
   // Enhanced Measurement handles React Router history changes. Don't send a second page_view.
   window.gtag('config', measurementId, {
