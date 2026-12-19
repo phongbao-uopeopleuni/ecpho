@@ -2,7 +2,7 @@ import React from 'react';
 import { Header } from './shared/Header';
 import { Footer } from './shared/Footer';
 import { FloatingActions } from './shared/FloatingActions';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 import { useLocation } from 'react-router-dom';
 
 interface BaseLayoutProps {

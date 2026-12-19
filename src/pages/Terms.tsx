@@ -1,6 +1,6 @@
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { Container } from '../components/ui/Container';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { business } from '../data/business';
 
 export const Terms = () => {

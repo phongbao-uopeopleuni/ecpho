@@ -9,7 +9,22 @@ const scratch = await mkdtemp(resolve('.seo-build-'));
 const outDir = checking ? join(scratch, 'site') : resolve('dist');
 
 try {
-  await build({ build: { outDir } });
+  const { output } = await build({ build: { outDir } });
+  const chunks = new Map(output.filter(file => file.type === 'chunk').map(c => [c.fileName, c]));
+  function pagePreloads(moduleId) {
+    if (!moduleId) return '';
+    const page = output.find(c => c.type === 'chunk' && c.facadeModuleId?.endsWith('/' + moduleId));
+    if (!page) throw new Error(`No page chunk for ${moduleId}`);
+    // Start the route and its shared dependencies in parallel with the entry script.
+    const files = new Set();
+    function visit(chunk) {
+      if (chunk.isEntry || files.has(chunk.fileName)) return;
+      files.add(chunk.fileName);
+      for (const name of chunk.imports) visit(chunks.get(name));
+    }
+    visit(page);
+    return Array.from(files, file => `<link rel="modulepreload" crossorigin href="/${file}">`).join('\n');
+  }
   const nodeOptions = { bundle: true, platform: 'node', packages: 'external' };
   await bundle({
     ...nodeOptions,
@@ -45,7 +60,9 @@ try {
   for (const path of paths) {
     if (!/^\/(?:blog\/)?[a-z0-9-]*$/.test(path)) throw new Error(`Invalid route: ${path}`);
     const file = path === '/' ? 'index.html' : path.slice(1) + '.html';
-    await writeFile(join(outDir, file), site.render(path, template));
+    const preloads = pagePreloads(site.pageModule(path));
+    const html = await site.render(path, template);
+    await writeFile(join(outDir, file), html.replace('</head>', preloads + '</head>'));
   }
   console.log(`Prerendered ${paths.length} pages (${urls.length} sitemap URLs).`);
   if (checking) {

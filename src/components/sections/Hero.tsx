@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';

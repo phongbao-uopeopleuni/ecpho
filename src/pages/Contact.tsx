@@ -3,7 +3,7 @@ import { SEOHead } from '../layouts/shared/SEOHead';
 import { business } from '../data/business';
 import { Button } from '../components/ui/Button';
 import { Phone, MapPin, Clock, ExternalLink, Mail } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m as motion } from 'motion/react';
 
 export const Contact = () => {
   return (

@@ -1,5 +1,5 @@
 import { Phone, MapPin, ShoppingBag } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m as motion, AnimatePresence } from 'motion/react';
 import { business } from '../../data/business';
 import { useLocation } from 'react-router-dom';
 
