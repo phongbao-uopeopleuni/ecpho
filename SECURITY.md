@@ -1,6 +1,6 @@
 # EC Phở — Security notes
 
-**Updated:** 2026-10-25
+**Updated:** 2026-12-19
 
 **Scope:** React/Vite static website deployed on Vercel
 
@@ -12,10 +12,10 @@ The website presents restaurant information, a menu and food articles. Online or
 
 `vercel.json` defines the deployed response headers. `public/_headers` carries the same CSP for hosts that support that file; its presence alone does not mean a host enforces it.
 
-- `script-src 'self'` permits same-origin JavaScript files; inline script and `eval` are not permitted.
+- Scripts can load from this origin and Google Tag Manager. Inline script and `eval` are blocked.
 - `script-src-attr 'none'` blocks inline event attributes such as `onclick`.
 - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` and `frame-ancestors 'none'` constrain plugins, base URLs, form destinations and framing.
-- Google Fonts, the existing image origins and Google Maps frames have explicit allowances. Same-origin connections support Vercel Analytics.
+- Google Fonts, restaurant images, Google Maps frames and Google Analytics endpoints have explicit allowances. Same-origin connections support Vercel Analytics.
 - Inline **styles** remain allowed for the existing animation/rendering code. This does not allow inline JavaScript.
 - X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy remain configured. Vercel also supplies HSTS; inspect the live response when verifying deployment.
 
@@ -27,13 +27,17 @@ JSON-LD uses non-executable `application/ld+json` script elements. Verify that R
 
 Use the committed lockfile with `npm ci`. Review compatible security updates and run TypeScript checks, a production build, the package audit and browser checks before publishing. Test CSP using production headers: Vite development refresh code has different inline-script requirements.
 
-The 2026-10-25 update reduced the audit from 13 affected packages to zero known findings at that time. An audit result is limited to the advisories known to the registry and is not a penetration test or a guarantee of future safety.
+The December 2026 lockfile uses Vite 6.4.6, React Router 7.18.8 and semver 6.3.2. Repeat the audit as advisories change. Development traffic and hot reloading share the same listener on 127.0.0.1. The HOST variable only applies to the production server.
 
 Local `npm run build` replaces `dist/`; preserve it or choose a separate verified output directory when needed. Stop temporary servers after testing and record changes to ignored build/cache files.
 
 ## Accounts and repository controls
 
-The owner reports two-factor authentication enabled on GitHub and Vercel. This was not independently verified. The dependency/CSP update does not change account access, repository rules, workflow permissions or Dependabot settings. Open recommendations from the dated audit remain tracked in the reports.
+Keep Dependabot alerts and security updates enabled. Require an up-to-date pull request and the GitHub Actions check `EC Pho verification` on main, including for administrators. Coordinate check name changes with branch protection settings.
+
+The verification job uses read access for a clean install, a high-severity audit gate, TypeScript and the SEO tests. Only the deployment job on main gets Pages and OIDC write permissions. Pin each action to a full commit SHA and review the release before changing the pin.
+
+The owner reports two-factor authentication enabled on GitHub and Vercel. This was not independently verified.
 
 ## Dated evidence
 

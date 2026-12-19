@@ -2,7 +2,7 @@
 
 Điểm vào duy nhất cho toàn bộ tài liệu của dự án. Bắt đầu tra cứu từ đây.
 
-**Cập nhật lần cuối:** 2026-11-26
+**Cập nhật lần cuối:** 2026-12-19
 
 Rà soát gần nhất: [báo cáo độ đầy đủ của tài liệu](./documentation-review-2026-10-25.md). Bằng chứng kiểm thử ngày 16/10 đã được lưu trong Git tại [`evidence/2026-10-16/`](./evidence/2026-10-16/README.md); không còn phụ thuộc vào cache local để đọc các kết quả chính.
 
@@ -69,7 +69,7 @@ Báo cáo điều tra kèm bằng chứng đo đạc và việc còn tồn.
 | [`evidence/2026-10-16/README.md`](./evidence/2026-10-16/README.md) | 2026-10-25 | Lưu trữ | 20 file bằng chứng gốc và manifest SHA256, kiểm chứng thực hiện ngày 16/10 |
 | [`navigation-audit.md`](./navigation-audit.md) | 2026-08-03 | Lưu trữ | Audit cũ: 5 lỗi đã sửa, 3 việc còn mở; mô tả Menu mới nằm ở báo cáo 16/10 |
 | [`SEO_REFACTOR_PLAN.md`](./SEO_REFACTOR_PLAN.md) | 2026-05-29 | Đã hoàn thành | Kế hoạch SEO 5 phase — đã triển khai xong, giữ để tham chiếu |
-| [`SECURITY.md`](../SECURITY.md) | 2026-10-25 | Hiệu lực | Kiến trúc SPA, CSP, bảo trì thư viện, giới hạn và các bằng chứng theo ngày |
+| [`SECURITY.md`](../SECURITY.md) | 2026-12-19 | Hiệu lực | CSP, bảo trì thư viện, máy chủ phát triển và quy tắc GitHub |
 | [`ec-pho-seo-audit.docx`](./ec-pho-seo-audit.docx) | 2026-05-29 | Lưu trữ | Báo cáo SEO đầy đủ dạng Word, kèm bảng vấn đề và cơ hội từ khoá |
 | [`ec-pho-refactor-plan.docx`](./ec-pho-refactor-plan.docx) | 2026-05-29 | Lưu trữ | Kế hoạch refactor theo phase kèm snippet và đánh giá rủi ro |
 
@@ -96,6 +96,7 @@ Mốc thay đổi lớn, mới nhất trước.
 
 | Ngày | Việc | Tài liệu |
 |---|---|---|
+| 2026-12-19 | Vá thư viện, giới hạn máy chủ phát triển và bảo vệ quy trình GitHub | [`SECURITY.md`](../SECURITY.md) |
 | 2026-11-26 | Thêm thanh thông báo nghỉ Thanksgiving, chữ chạy và hiệu ứng chú ý | [`announcement-bar-2026-11-26.md`](./announcement-bar-2026-11-26.md) |
 | 2026-10-25 | Vá thư viện và siết CSP; audit 13 → 0, thử chặn script và onclick | [`security-fix-2026-10-25.md`](./security-fix-2026-10-25.md) |
 | 2026-10-25 | Rà soát bảo mật source, thư viện, header và thiết lập GitHub | [`security-review-2026-10-25.md`](./security-review-2026-10-25.md) |
@@ -123,7 +124,6 @@ Gom từ các tài liệu audit để không phải mở từng file.
 | 1 | Trang 404 thiếu `noindex` → soft 404 | Trung bình | [`navigation-audit.md` §6.4](./navigation-audit.md) |
 | 2 | `urlMigration.ts` là dead code, không được import | Thấp | [`navigation-audit.md` §6.1](./navigation-audit.md) |
 | 3 | Cảnh báo bundle vượt 500 kB; 532 kB là số đo audit 03/08, chưa phải số đo hiện tại | Thấp | [`navigation-audit.md` §6.2](./navigation-audit.md) |
-| 4 | Bảo vệ main, cập nhật bảo mật Dependabot, tối thiểu quyền CI và ghim action SHA | Hardening | [`security-review-2026-10-25.md`](./security-review-2026-10-25.md) |
 
 Các việc trên là tồn đọng được ghi nhận trong audit cũ; lần rà soát tài liệu 25/10 không chạy lại kiểm thử chức năng hoặc đo bundle. Báo cáo 16/10 có phạm vi riêng, không chứng nhận Safari/Firefox, thiết bị thật, Googlebot hoặc thứ hạng SEO.
 

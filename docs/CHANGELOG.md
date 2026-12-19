@@ -7,6 +7,12 @@ Format: `[Phase X] — YYYY-MM-DD — Short description`
 
 ---
 
+## [Phase 13] — 2026-12-19 — Bảo mật thư viện và GitHub
+
+Cập nhật Vite, React Router và semver. Máy chủ phát triển và HMR dùng chung cổng trên 127.0.0.1. GitHub Actions kiểm tra thư viện, TypeScript và SEO trên PR vào main. Chỉ job triển khai trên main có quyền ghi Pages và cấp token OIDC. Xem [quy tắc bảo vệ main và Dependabot](../SECURITY.md).
+
+---
+
 ## [Phase 12] — 2026-11-26 — Thông báo đầu trang và hiệu ứng chú ý
 
 Thêm thanh thông báo trên logo/điều hướng dùng chung, chữ chạy phải sang trái, vệt sáng trên nền và nhãn Updates phát sáng nhẹ. Nội dung ban đầu: nghỉ Thanksgiving 26/11/2026, mở lại 27/11/2026. Cấu hình bật/tắt và nội dung nằm trong business.ts.
