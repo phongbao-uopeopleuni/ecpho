@@ -11,7 +11,6 @@ interface SEOHeadProps {
   keywords?: string[];
   image?: string;
   article?: boolean;
-  /** Single schema object or array of schema objects (e.g. [restaurantSchema, faqSchema]) */
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -21,13 +20,8 @@ export const SEOHead = ({ title, appendBrand = true, description, keywords, imag
   const seoDescription = description || defaultSEO.description;
   const seoImage = image ? absoluteAssetUrl(image) : `${business.canonicalBaseUrl}/images/og-image.jpg`;
 
-  // Canonical URL convention:
-  //   - Homepage (/) → https://www.ecphonoodlehousenc.com/   (trailing slash on root only)
-  //   - All other pages → no trailing slash (matches Vercel served URL)
-  // /home-page is a redirect (Phase 2) so it never renders SEOHead in practice;
-  // kept here as a safety fallback so canonical still points to root if it ever does.
-  const path = (location.pathname === '/' || location.pathname === '/home-page' || location.pathname === '/home-page/') ? '' : location.pathname;
-  const canonicalUrl = `${business.canonicalBaseUrl}${path || '/'}`;
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const canonicalUrl = business.canonicalBaseUrl + path;
 
   return (
     <Helmet>
@@ -35,6 +29,8 @@ export const SEOHead = ({ title, appendBrand = true, description, keywords, imag
       <meta name="description" content={seoDescription} />
       <meta name="keywords" content={(keywords ?? defaultSEO.keywords).join(', ')} />
 
+      <meta property="og:site_name" content={business.name} />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={seoImage} />
@@ -48,10 +44,9 @@ export const SEOHead = ({ title, appendBrand = true, description, keywords, imag
 
       <link rel="canonical" href={canonicalUrl} />
 
-      {/* Render one <script> per schema — supports both single object and array */}
       {schema && (Array.isArray(schema) ? schema : [schema]).map((s, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(s)}
+          {JSON.stringify(s).replace(/</g, '\\u003c')}
         </script>
       ))}
     </Helmet>

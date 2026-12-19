@@ -25,7 +25,6 @@ export const Blog = () => {
         }}
       />
       
-      {/* Page Header */}
       <section className="pt-48 pb-24 bg-brand-cream border-b border-brand-dark/5">
         <Container className="text-center">
           <span className="text-brand-gold font-bold uppercase tracking-[0.4em] text-[10px] mb-6 block">Our Stories</span>

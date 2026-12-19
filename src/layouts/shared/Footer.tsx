@@ -8,7 +8,6 @@ export const Footer = () => {
     <footer className="bg-brand-dark text-stone-400 pt-24 pb-12">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
-          {/* Brand */}
           <div className="space-y-8 lg:col-span-1">
             <Link to="/" className="inline-block">
               <span className="text-4xl font-serif tracking-tighter text-white">
@@ -31,7 +30,6 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-10">Quick Links</h3>
             <ul className="space-y-4 text-xs font-bold uppercase tracking-widest">
@@ -43,7 +41,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Legal */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-10">Legal</h3>
             <ul className="space-y-4 text-xs font-bold uppercase tracking-widest">
@@ -52,7 +49,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Details */}
           <div className="lg:col-span-1">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-10">Visit Us</h3>
             <ul className="space-y-6 text-sm">
@@ -88,7 +84,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Opening Hours */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-10">Hours</h3>
             <ul className="space-y-4 text-xs uppercase tracking-widest">

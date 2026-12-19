@@ -16,7 +16,7 @@ export const BaseLayout = ({ children }: BaseLayoutProps) => {
     <div className="flex flex-col min-h-screen bg-brand-cream selection:bg-brand-red selection:text-white">
       <Header />
       <main className="site-main flex-grow">
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 10 }}

@@ -1,9 +1,34 @@
 import { business } from '../data/business';
+import { menuCategories, menuItems } from '../data/menu';
+import { slugify } from './format';
 
-/**
- * Converts a 12-hour time string (e.g. "11:00 AM", "9:30 PM")
- * to ISO 8601 24-hour format required by Schema.org ("11:00", "21:30").
- */
+export function generateMenuSchema() {
+  const url = `${business.canonicalBaseUrl}/menu`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Menu',
+    '@id': url,
+    url,
+    name: `${business.brandName} Menu`,
+    hasMenuSection: menuCategories.map(category => ({
+      '@type': 'MenuSection',
+      name: category,
+      url: `${url}#${slugify(category)}`,
+      hasMenuItem: menuItems.filter(item => item.category === category).map(item => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        alternateName: item.vietnameseName,
+        offers: (item.variations ?? [item]).map(option => ({
+          '@type': 'Offer',
+          name: option.name,
+          price: option.price,
+          priceCurrency: 'USD',
+        })),
+      })),
+    })),
+  };
+}
+
 function to24h(timeStr: string): string {
   const [time, period] = timeStr.split(' ');
   let [hours, minutes] = time.split(':').map(Number);
@@ -53,10 +78,9 @@ export const generateRestaurantSchema = () => {
       })),
     "hasMenu": `${business.canonicalBaseUrl}/menu`,
     "acceptsReservations": false,
-    "hasMap": business.location.googleMapsLink,
+    "hasMap": business.social.google,
     "sameAs": [
       business.social.facebook,
-      business.social.instagram,
       business.social.google
     ],
     "potentialAction": {
@@ -81,11 +105,6 @@ export const generateRestaurantSchema = () => {
   };
 };
 
-/**
- * FAQ schema for the homepage.
- * Enables "People Also Ask" rich results in Google search.
- * All answers use live data from business.ts — update business.ts to keep in sync.
- */
 export const generateFAQSchema = () => {
   const openDays   = business.hours.filter(h => h.open !== 'Closed');
   const closedDays = business.hours.filter(h => h.open === 'Closed').map(h => h.day).join(', ');
@@ -102,7 +121,7 @@ export const generateFAQSchema = () => {
         "name": `Is ${business.brandName} open on Mondays?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `No, ${business.brandName} is closed on ${closedDays}. We are open ${firstOpen} through ${lastOpen}, ${hoursStr}.`,
+          "text": `No. We are closed on ${closedDays}. Visit us ${firstOpen} through ${lastOpen}, ${hoursStr}.`,
         },
       },
       {
@@ -118,7 +137,7 @@ export const generateFAQSchema = () => {
         "name": `Does ${business.brandName} offer delivery?`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Yes! You can order delivery from ${business.brandName} through DoorDash. Visit our DoorDash page to place an order.`,
+          "text": `Yes. Order delivery from ${business.brandName} through DoorDash.`,
         },
       },
       {

@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/images/optimized/(.*)",
@@ -44,10 +46,18 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home-page", "destination": "/", "statusCode": 301 },
+    { "source": "/blogs", "destination": "/blog", "statusCode": 301 },
+    { "source": "/appetizers", "destination": "/menu#appetizers", "statusCode": 301 },
+    { "source": "/salads", "destination": "/menu#salads", "statusCode": 301 },
+    { "source": "/pho", "destination": "/menu#noodle-soups-pho", "statusCode": 301 },
+    { "source": "/bun", "destination": "/menu#vermicelli-bun", "statusCode": 301 },
+    { "source": "/rice-plates", "destination": "/menu#rice-plates", "statusCode": 301 },
+    { "source": "/fried-rice", "destination": "/menu#fried-rice", "statusCode": 301 },
+    { "source": "/drinks", "destination": "/menu#drinks", "statusCode": 301 },
+    { "source": "/specials", "destination": "/menu#house-specials", "statusCode": 301 }
   ]
 }

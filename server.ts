@@ -1,28 +1,41 @@
 import express from "express";
-import path from "path";
-import { createServer as createViteServer } from "vite";
+import path from "node:path";
+import { redirects } from "./vercel.json";
+
+export const app = express();
+
+for (const { source, destination, statusCode } of redirects) {
+  app.get(source, (req, res) => {
+    const [target, anchor] = destination.split("#");
+    const query = req.originalUrl.slice(req.path.length);
+    res.redirect(statusCode, target + query + (anchor ? "#" + anchor : ""));
+  });
+}
 
 async function startServer() {
-  const app = express();
-  const PORT = 3000;
-
-  // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
-    });
+    const { createServer } = await import("vite");
+    const vite = await createServer({ server: { middlewareMode: true }, appType: "spa" });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
-    app.get("*", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+    const dist = typeof __dirname === "string" ? __dirname : path.resolve("dist");
+    app.use((req, res, next) => {
+      const clean = req.path.replace(/\/+$/, "").replace(/\.html$/, "").replace(/^\/index$/, "");
+      if (req.path !== (clean || "/") && /^(\/[a-z0-9-]+)*$/.test(clean)) {
+        return res.redirect(308, (clean || "/") + req.originalUrl.slice(req.path.length));
+      }
+      next();
     });
+    // /blog is both a page and a directory of posts.
+    app.get("/blog", (_req, res) => res.sendFile("blog.html", { root: dist }));
+    app.use(express.static(dist, { extensions: ["html"], redirect: false }));
+    app.use((_req, res) => res.status(404).sendFile("404.html", { root: dist }));
+    if (typeof require !== "undefined" && require.main !== module) return;
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  const port = Number(process.env.PORT ?? 3000);
+  app.listen(port, process.env.HOST ?? "0.0.0.0", () => {
+    console.log(`Server running on port ${port}`);
   });
 }
 

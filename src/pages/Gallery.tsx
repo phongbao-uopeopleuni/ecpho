@@ -27,11 +27,10 @@ export const Gallery = () => {
   return (
     <>
       <SEOHead
-        title="Gallery"
+        title="Vietnamese Food & Restaurant Photos in Greenville, NC"
         description="A visual journey through EC Phở's authentic dishes and warm atmosphere in Greenville, NC."
       />
 
-      {/* ── Page Header ── */}
       <section className="pt-40 pb-20 bg-brand-muted text-brand-dark border-b border-brand-dark/5">
         <Container className="text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-green mb-4">
@@ -46,10 +45,8 @@ export const Gallery = () => {
         </Container>
       </section>
 
-      {/* ── The Restaurant ── */}
       <section className="py-24 bg-brand-dark">
         <Container>
-          {/* Section label */}
           <div className="flex items-center gap-4 mb-12">
             <span className="h-px flex-1 bg-white/10" />
             <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-white/40">
@@ -58,7 +55,6 @@ export const Gallery = () => {
             <span className="h-px flex-1 bg-white/10" />
           </div>
 
-          {/* 2×2 grid — exterior + interior */}
           <div className="grid grid-cols-2 gap-4">
             {[...restaurantImages.exterior, ...restaurantImages.interior].map((img, i) => (
               <motion.div
@@ -90,10 +86,8 @@ export const Gallery = () => {
         </Container>
       </section>
 
-      {/* ── Menu Gallery ── */}
       <section className="py-24 bg-brand-cream">
         <Container>
-          {/* Section label */}
           <div className="flex items-center gap-4 mb-10">
             <span className="h-px flex-1 bg-brand-dark/10" />
             <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-brand-dark/40">
@@ -102,7 +96,6 @@ export const Gallery = () => {
             <span className="h-px flex-1 bg-brand-dark/10" />
           </div>
 
-          {/* Tab bar */}
           <div
             ref={tabsRef}
             className="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-10"
@@ -125,8 +118,7 @@ export const Gallery = () => {
             ))}
           </div>
 
-          {/* Photo grid */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 12 }}
