@@ -2,7 +2,7 @@ import { Heart, Leaf, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FeaturedDishes } from '../components/sections/FeaturedDishes';
 import { Hero } from '../components/sections/Hero';
-import { ReviewMarquee } from '../components/sections/ReviewMarquee';
+import { business } from '../data/business';
 import { Container } from '../components/ui/Container';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { generateFAQSchema, generateRestaurantSchema } from '../utils/schema';
@@ -69,11 +69,11 @@ const ValuePropositions = () => (
 );
 
 export const Home = () => {
-  const schemas = [generateRestaurantSchema(), generateFAQSchema()];
+  const faq = generateFAQSchema();
 
   return (
     <>
-      <SEOHead schema={schemas} />
+      <SEOHead schema={[generateRestaurantSchema(), faq]} />
       <Hero />
       <FeaturedDishes />
 
@@ -82,34 +82,35 @@ export const Home = () => {
         <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-brand-green/5 blur-[120px]" />
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-gold/5 blur-[120px]" />
 
-        {/* CTA Section */}
         <section className="relative z-10 border-t border-brand-dark/5 bg-transparent pb-12 pt-20 text-brand-dark sm:pb-16 sm:pt-32">
           <Container className="text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto max-w-4xl"
-          >
-            <span className="mb-6 block text-[10px] font-bold uppercase tracking-[0.4em] text-brand-green sm:mb-8">Experience the Tradition</span>
-            <h2 className="mb-8 font-serif text-4xl uppercase leading-[0.9] tracking-tighter sm:mb-12 sm:text-5xl md:text-7xl">
-              Taste the <span className="mt-2 block italic text-brand-green sm:mt-4">Legacy.</span>
-            </h2>
-            <p className="mx-auto mb-4 max-w-2xl px-4 text-lg font-light text-brand-dark/50 sm:text-xl">
-              Whether you're looking for a quick lunch or a celebratory dinner with family, we're here to serve you the finest heritage phở in Greenville.
-            </p>
-
-            <ReviewMarquee />
-
-            <a
-              href="https://www.google.com/search?q=ec+pho+vietnamese+noodle+house+reviews"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-12 inline-block border-b border-brand-green/30 pb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-green transition-all hover:border-brand-green"
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-4xl"
             >
-              Read More Google Reviews
-            </a>
-          </motion.div>
+              <h2 className="mb-10 font-serif text-4xl tracking-tight sm:text-5xl">
+                Visiting EC Phở
+              </h2>
+              <div className="mx-auto max-w-2xl divide-y divide-brand-dark/15 text-left">
+                {faq.mainEntity.map(question => (
+                  <details key={question.name} className="py-5">
+                    <summary className="cursor-pointer font-serif text-lg sm:text-xl">{question.name}</summary>
+                    <p className="mt-3 leading-relaxed text-brand-dark/75">{question.acceptedAnswer.text}</p>
+                  </details>
+                ))}
+              </div>
+
+              <a
+                href={business.social.google}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-12 inline-block border-b border-brand-green/30 pb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-brand-green transition-all hover:border-brand-green"
+              >
+                Read reviews on Google Maps
+              </a>
+            </motion.div>
           </Container>
         </section>
 

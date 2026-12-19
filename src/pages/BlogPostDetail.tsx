@@ -1,4 +1,5 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { blogPosts } from '../data/blog';
@@ -51,12 +52,12 @@ const parseContent = (content: string): ContentBlock[] =>
       return { type: 'paragraph', content: block };
     });
 
-export const BlogPostDetail = () => {
+export const BlogPostDetail = ({ notFound }: { notFound: ReactNode }) => {
   const { slug } = useParams();
   const post = blogPosts.find(p => p.slug === slug);
 
   if (!post) {
-    return <Navigate to="/404" />;
+    return notFound;
   }
 
   const blocks = parseContent(post.content);
@@ -75,7 +76,7 @@ export const BlogPostDetail = () => {
         title={post.seoTitle ?? post.title}
         description={post.excerpt}
         keywords={post.keywords}
-        image={post.image}
+        image={optimizedImageUrl(post.image)}
         article={true}
         schema={[
           {
@@ -84,7 +85,7 @@ export const BlogPostDetail = () => {
             '@id': `${postUrl}#article`,
             headline: post.title,
             description: post.excerpt,
-            image: new URL(post.image, business.canonicalBaseUrl).href,
+            image: new URL(optimizedImageUrl(post.image), business.canonicalBaseUrl).href,
             datePublished: post.date,
             inLanguage: 'en-US',
             keywords: post.keywords,

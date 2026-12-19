@@ -49,7 +49,6 @@ export const Header = () => {
             />
           </Link>
 
-          {/* Desktop Nav */}
           <ul className="hidden lg:flex items-center gap-12">
             {navLinks.map((link) => (
               <li key={`desktop-${link.path}`}>

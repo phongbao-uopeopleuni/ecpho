@@ -16,6 +16,8 @@ const signaturePieces: SignaturePiece[] = [
   { id: 'food_28_A2', title: 'Oxtail Beef Pho', category: 'Pho' },
   { id: 'food_27_A2', title: 'Rib Beef Pho', category: 'Pho' },
   { id: 'food_16_A2', title: 'Seafood Pho', category: 'Pho' },
+  { id: 'food_29_A2', title: 'Tom Yum Soup', category: 'Soup' },
+  { id: 'food_30_A2', title: 'Garlic Butter Mussels', category: 'Seafood' },
   { id: 'food_11_A2', title: 'Shaking Beef with Steamed Rice', category: 'House Special' },
   { id: 'food_2_A2', title: 'Banh Mi Viet Nam', category: 'Vietnamese Classic' },
   { id: 'food_14_A2', title: 'House Special Fried Rice', category: 'Rice' },
@@ -46,39 +48,45 @@ const signaturePieces: SignaturePiece[] = [
 const signatureImage = (id: string, width: 480 | 960) =>
   assetUrl(`/images/signature-masterpieces/${width}/${id}.webp`);
 
+function moveGallery(gallery: HTMLDivElement, direction: -1 | 1, wrap = false) {
+  const card = gallery.querySelector('article');
+  if (!card) return;
+
+  const gap = parseFloat(getComputedStyle(gallery).columnGap);
+  const stride = card.getBoundingClientRect().width + gap;
+  const visible = Math.max(1, Math.floor((gallery.clientWidth + gap) / stride));
+  const atEnd = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2;
+  gallery.scrollTo({
+    left: wrap && atEnd ? 0 : gallery.scrollLeft + direction * visible * stride,
+    behavior: 'smooth',
+  });
+}
+
 export const FeaturedDishes = () => {
   const galleryRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isAutoPaused, setIsAutoPaused] = useState(false);
 
   useEffect(() => {
-    if (isAutoPaused || prefersReducedMotion) return;
+    const gallery = galleryRef.current;
+    if (!gallery || isAutoPaused || prefersReducedMotion) return;
 
-    const intervalId = window.setInterval(() => {
-      const gallery = galleryRef.current;
-      if (!gallery) return;
+    let timer: number;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => moveGallery(gallery, 1, true), 10_000);
+    };
 
-      const scrollStep = Math.min(gallery.clientWidth * 0.82, 920);
-      const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-      const hasReachedEnd = gallery.scrollLeft >= maxScroll - 12;
-
-      gallery.scrollTo({
-        left: hasReachedEnd ? 0 : Math.min(gallery.scrollLeft + scrollStep, maxScroll),
-        behavior: 'smooth',
-      });
-    }, 10_000);
-
-    return () => window.clearInterval(intervalId);
+    schedule();
+    gallery.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      gallery.removeEventListener('scroll', schedule);
+    };
   }, [isAutoPaused, prefersReducedMotion]);
 
   const scrollGallery = (direction: -1 | 1) => {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-
-    gallery.scrollBy({
-      left: direction * Math.min(gallery.clientWidth * 0.82, 920),
-      behavior: 'smooth',
-    });
+    if (galleryRef.current) moveGallery(galleryRef.current, direction);
   };
 
   return (
@@ -131,7 +139,7 @@ export const FeaturedDishes = () => {
                 <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
               <span className="w-full text-[10px] font-bold uppercase tracking-[0.24em] text-white/35 sm:w-auto">
-                29 favorites
+                {signaturePieces.length} favorites
               </span>
             </div>
           </motion.div>

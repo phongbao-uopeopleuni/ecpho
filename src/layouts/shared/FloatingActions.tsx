@@ -10,8 +10,7 @@ export const FloatingActions = () => {
 
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex flex-col gap-2 sm:bottom-8 sm:right-8 sm:gap-4">
-      <AnimatePresence>
-        {/* Order Online Button - Primary emphasis */}
+      <AnimatePresence initial={false}>
         <motion.div
           key="order-online-fab"
           initial={{ opacity: 0, x: 100 }}
@@ -27,7 +26,6 @@ export const FloatingActions = () => {
             whileTap={{ scale: 0.95 }}
             className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-brand-green p-0 text-white shadow-[0_10px_30px_rgba(101,153,67,0.3)] sm:h-auto sm:w-auto sm:gap-2.5 sm:px-5 sm:py-3.5"
           >
-            {/* Pulsing Effect Background */}
             <motion.div 
               key="pulse-bg"
               animate={{ 
@@ -43,7 +41,6 @@ export const FloatingActions = () => {
           </motion.a>
         </motion.div>
 
-        {/* Call Us Button */}
         <motion.div
           key="call-us-fab"
           initial={{ opacity: 0, x: 100 }}
@@ -58,7 +55,6 @@ export const FloatingActions = () => {
             whileTap={{ scale: 0.95 }}
             className="group relative inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-white/20 bg-brand-dark p-0 text-white shadow-[0_10px_30px_rgba(0,0,0,0.15)] sm:h-auto sm:w-auto sm:gap-2.5 sm:px-5 sm:py-3.5"
           >
-            {/* Subtle Reflection */}
             <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent" />
             
             <Phone size={14} className="relative z-10 sm:w-[16px] sm:h-[16px]" fill="white" />
@@ -66,7 +62,6 @@ export const FloatingActions = () => {
           </motion.a>
         </motion.div>
 
-        {/* Get Directions Button */}
         <motion.div
           key="directions-fab"
           initial={{ opacity: 0, x: 100 }}
@@ -83,7 +78,6 @@ export const FloatingActions = () => {
             whileTap={{ scale: 0.95 }}
             className="group relative inline-flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-white/20 bg-brand-dark p-0 text-white shadow-[0_10px_30px_rgba(0,0,0,0.15)] sm:h-auto sm:w-auto sm:gap-2.5 sm:px-5 sm:py-3.5"
           >
-            {/* Subtle Reflection */}
             <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent" />
 
             <MapPin size={14} className="text-brand-green relative z-10 sm:w-[16px] sm:h-[16px]" />

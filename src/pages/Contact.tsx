@@ -9,11 +9,10 @@ export const Contact = () => {
   return (
     <>
       <SEOHead 
-        title="Contact & Location" 
+        title="Hours & Directions in Greenville, NC"
         description="Visit EC Phở Vietnamese Noodle House in Greenville, NC. Find our address, phone number, hours, and directions." 
       />
       
-      {/* Page Header */}
       <section className="pt-40 pb-20 bg-[#FAF9F6] relative overflow-hidden">
         <motion.div 
           initial={{ opacity: 0, scale: 1.1 }}
@@ -40,7 +39,6 @@ export const Contact = () => {
       <section className="py-24 bg-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-stretch">
-            {/* Contact Info Card */}
             <motion.div 
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -128,7 +126,6 @@ export const Contact = () => {
                 </div>
               </div>
 
-              {/* Delivery CTA */}
               <motion.div 
                 whileHover={{ y: -5 }}
                 className="bg-brand-dark p-10 rounded-[40px] text-white overflow-hidden relative group"
@@ -150,7 +147,6 @@ export const Contact = () => {
               </motion.div>
             </motion.div>
 
-            {/* Map */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}

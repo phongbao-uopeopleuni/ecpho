@@ -7,8 +7,14 @@ import { formatPrice, slugify, legacySlugify } from '../utils/format';
 import { SEOHead } from '../layouts/shared/SEOHead';
 import { Info } from 'lucide-react';
 import { business } from '../data/business';
+import { generateBreadcrumbSchema, generateMenuSchema } from '../utils/schema';
 import { optimizedImageSrcSet, optimizedImageUrl } from '../utils/assets';
 import './Menu.css';
+
+const menuSchemas = [
+  generateMenuSchema(),
+  generateBreadcrumbSchema([{ name: 'Home', item: '/' }, { name: 'Menu', item: '/menu' }]),
+];
 
 const menuHeroGalleryImages = menuGallery
   .flatMap((section) => section.images.slice(0, 2).map((image) => ({
@@ -69,7 +75,7 @@ export const Menu = () => {
 
   const scrollToCategory = useCallback((category: string, updateHash = true, immediate = false) => {
     const id = slugify(category);
-    const element = document.getElementById(id);
+    const element = contentRef.current?.querySelector<HTMLElement>(`#${id}`);
     if (!element) return;
 
     cancelCategoryScroll();
@@ -110,7 +116,7 @@ export const Menu = () => {
     headerRef.current = document.querySelector('header');
     const sections = menuCategories.map((category) => ({
       category,
-      element: document.getElementById(slugify(category)),
+      element: contentRef.current?.querySelector<HTMLElement>(`#${slugify(category)}`),
     }));
 
     // Cache document positions on layout changes; scrolling only reads scrollY.
@@ -206,16 +212,17 @@ export const Menu = () => {
   return (
     <div className="ec-menu" ref={pageRef}>
       <SEOHead
-        title="EC Phở Menu"
+        title="Phở & Vietnamese Menu | EC Phở Greenville, NC"
         appendBrand={false}
-        description="Explore our full menu: authentic Phở, Bánh Mì, Vermicelli, Rice Plates, and House Specials. Fresh Vietnamese comfort food in Greenville, NC."
+        schema={menuSchemas}
+        description="Browse the EC Phở menu and prices in Greenville, NC. Choose from beef phở, bánh mì, vermicelli bowls, rice plates and vegetarian dishes. Order online or call us."
       />
 
       <section className="ec-menu-hero">
         <Container className="text-center">
-          <p className="ec-menu-eyebrow">Traditional Heritage</p>
+          <p className="ec-menu-eyebrow">Vietnamese food in Greenville, NC</p>
           <h1>EC Phở Menu</h1>
-          <p className="ec-menu-intro">Every dish is prepared using natural ingredients and recipes passed down through generations.</p>
+          <p className="ec-menu-intro">Explore our phở, bánh mì, vermicelli bowls and rice plates.</p>
           <div className="ec-menu-actions">
             <a href={business.social.doorDash} target="_blank" rel="noopener noreferrer">Order online</a>
             <a href={`tel:${business.contact.phone}`}>Call us</a>
@@ -225,14 +232,15 @@ export const Menu = () => {
             <div className="menu-gallery-marquee-track">
               {[0, 1].map((copy) => (
                 <div className="ec-menu-photo-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                  {menuHeroGalleryImages.map((image) => (
+                  {menuHeroGalleryImages.map((image, index) => (
                     <figure key={image.src}>
                       <img
                         src={optimizedImageUrl(image.src, 480)}
                         srcSet={optimizedImageSrcSet(image.src)}
                         sizes="(max-width: 640px) 184px, 280px"
                         alt={image.alt}
-                        loading="eager"
+                        loading={copy === 0 && index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={copy === 0 && index === 0 ? 'high' : 'auto'}
                         decoding="async"
                       />
                       <figcaption>{image.label}</figcaption>

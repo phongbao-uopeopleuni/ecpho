@@ -29,12 +29,23 @@ npm run dev
 ## Build
 
 ```bash
-# Create production build
+# Build and check SEO in a temporary directory, preserving dist/
+npm run test:seo
+
+# Recreate dist/ for production
 npm run build
 ```
 
 ## Deployment
-The project is ready for static hosting on **Netlify**, **Vercel**, or **GitHub Pages**.
+Vercel runs the production build and serves the prerendered pages from `dist/`.
+`vercel.json` defines clean URLs and permanent redirects. Unknown URLs use
+`404.html`. Keep those rules when deploying to a different host.
+
+When adding a blog post, update `public/sitemap.xml` alongside the post.
+For other public pages, also update `src/App.tsx` and `src/entry-server.tsx`.
+The build checks that the sitemap matches the public pages. Run
+`npm run test:seo -- --preview` to inspect the temporary build on localhost.
+Press Enter in the terminal to stop the preview and remove its files.
 
 ### Updating Information
 - **Business Info**: `/src/data/business.ts` (Address, Hours, DoorDash link)
@@ -51,4 +62,4 @@ The project is ready for static hosting on **Netlify**, **Vercel**, or **GitHub 
 - [ ] Replace Unsplash images with real food photography
 - [ ] Audit SEO titles and meta descriptions
 - [ ] Verify accessibility color contrast
-- [ ] Update `APP_URL` in `.env` for absolute SEO links
+- [ ] Check `canonicalBaseUrl` in `src/data/business.ts` and the sitemap
