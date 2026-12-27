@@ -1,13 +1,5 @@
 # Code Knowledge Graph Overview
 
-**Generated snapshot:** 2026-10-16T04:53:43.558Z
-
-**Scope:** Working-tree source scan, including uncommitted files
-
-**Status:** Historical snapshot; documentation reviewed 2026-10-25
-
-The graph includes `src/pages/MenuPreview.tsx` and `/menu-preview` from the working tree. Those files/route changes remain uncommitted in the 2026-10-25 review; the graph does not establish that every listed route exists in `main`. The scan was not rerun during this documentation review. [Documentation index](../README.md).
-
 ## Deliverables
 
 - JSON graph: `docs/code-knowledge-graph/ecpho.code-knowledge-graph.json`
@@ -18,8 +10,8 @@ The graph includes `src/pages/MenuPreview.tsx` and `/menu-preview` from the work
 ## 1. Stack And Entry Points
 
 - Stack: React 19, React Router 7, Vite 6, TypeScript, Tailwind CSS 4, Express 5 static/dev host.
-- Entry points: `index.html`, `server.ts`, `src/main.tsx`, `GET /` (declared in `src/App.tsx`).
-- Architecture shape: client-side SPA with static content/data modules; no active database access detected in the scanned codebase.
+- Entry points: `index.html`, `scripts/build.mjs`, `server.ts`, `src/entry-server.tsx`, `src/main.tsx`, `GET /` (declared in `src/App.tsx`).
+- Architecture shape: static HTML prerendered by React, hydrated in the browser with lazy routes and local content modules.
 
 ## 2. Graph Schema
 
@@ -33,7 +25,7 @@ The graph includes `src/pages/MenuPreview.tsx` and `/menu-preview` from the work
 - Scan HTML, CSS, and common config files (`package.json`, `vite.config.ts`, `tsconfig.json`, `vercel.json`, `_headers`, `robots.txt`, `sitemap.xml`, `.env.example`).
 - Ignore build/vendor/cache directories including `dist`, `node_modules`, `.git`, and `.venv`.
 - Infer `route -> handler -> helper/component/data` traces from `route_to_handler`, `calls`, `renders`, and `uses` edges.
-- Mark likely dead code as orphan only when disconnected from non-`defines` edges and not marked as an entry point.
+- An orphan is a review hint. Verify dynamic imports, build inputs and public asset references before removing code.
 - Risk heuristic: high for security-header config and server-authoritative nodes; medium for routes, security-related nodes, or dependency hubs; low for simple UI/style nodes.
 
 ## 4. Architecture Snapshot
@@ -42,41 +34,33 @@ The graph includes `src/pages/MenuPreview.tsx` and `/menu-preview` from the work
 - Shared chrome: `src/layouts/BaseLayout.tsx` wraps nearly every page and renders header/footer/floating actions.
 - SEO hub: `src/layouts/shared/SEOHead.tsx` plus `src/utils/schema.ts` and `src/data/business.ts` drive canonical/meta/schema output.
 - Richest client logic: `src/pages/Menu.tsx` and `src/pages/BlogPostDetail.tsx` contain the most meaningful interactive or parsing behavior.
-- Runtime/deploy entry: `server.ts`, `index.html`, and `vercel.json` define how the SPA boots and is served.
+- Runtime/deploy entry: `server.ts`, `index.html`, and `vercel.json` cover local serving, the HTML template and Vercel deployment. See `scripts/build.mjs` and `src/entry-server.tsx` for prerendering.
 
 ## 5. Route Map
 
-- `GET *` -> `GET * handler`
-- `GET *` -> `NotFoundPatch`
-- `GET /` -> `Home`
-- `GET /appetizers` -> `CompatibilityPage`
-- `GET /blog` -> `Blog`
-- `GET /blog/:slug` -> `BlogPostDetail`
-- `GET /blogs` -> redirect or inline behavior
-- `GET /bun` -> `CompatibilityPage`
-- `GET /contact` -> `Contact`
-- `GET /drinks` -> `CompatibilityPage`
-- `GET /fried-rice` -> `CompatibilityPage`
-- `GET /gallery` -> `Gallery`
-- `GET /home-page` -> redirect or inline behavior
-- `GET /menu` -> `Menu`
-- `GET /menu-preview` -> `MenuPreview`
-- `GET /pho` -> `CompatibilityPage`
-- `GET /privacy` -> `Privacy`
-- `GET /rice-plates` -> `CompatibilityPage`
-- `GET /salads` -> `CompatibilityPage`
-- `GET /specials` -> `CompatibilityPage`
-- `GET /terms` -> `Terms`
+Express registers `[source]` for each redirect in `vercel.json`. Static files and 404 responses use middleware.
+
+- server.ts: `GET [source]` -> `GET [source] handler`
+- src/App.tsx: `GET *` -> `Fallback`
+- src/App.tsx: `GET /` -> `Home`
+- server.ts: `GET /blog` -> `GET /blog handler`
+- src/App.tsx: `GET /blog` -> `Blog`
+- src/App.tsx: `GET /blog/:slug` -> `BlogPostDetail`
+- src/App.tsx: `GET /contact` -> `Contact`
+- src/App.tsx: `GET /gallery` -> `Gallery`
+- src/App.tsx: `GET /menu` -> `Menu`
+- src/App.tsx: `GET /privacy` -> `Privacy`
+- src/App.tsx: `GET /terms` -> `Terms`
 
 ## 6. Risk And Dead-Code Signals
 
 - High-risk node count: 2
-- Orphan node count: 4
-- Top dependency hubs: `src/App.tsx` (35), `src/pages/Menu.tsx` (20), `src/pages/MenuPreview.tsx` (10), `src/pages/BlogPostDetail.tsx` (9), `src/pages/Home.tsx` (8)
-- Top called/rendered nodes: `Container` (15), `CompatibilityPage` (9), `SEOHead` (8), `slugify` (7), `optimizedImageUrl` (6)
+- Orphan node count: 0
+- Top dependency hubs: `src/App.tsx` (32), `src/pages/Menu.tsx` (23), `src/pages/BlogPostDetail.tsx` (9), `src/pages/Home.tsx` (8), `src/components/sections/FeaturedDishes.tsx` (7)
+- Top called/rendered nodes: `Container` (13), `SEOHead` (8), `menu.ts` (5), `optimizedImageUrl` (5), `slugify` (5)
 
 - High-risk nodes to read first: `public/_headers`, `vercel.json`
-- Likely orphan/dead-code candidates: `src/data/urlMigration.ts`, `src/vite-env.d.ts`, `handleScroll` (function in `src/layouts/shared/Header.tsx`), `resetFilters` (function in `src/pages/MenuPreview.tsx`)
+- No obvious orphan nodes detected.
 
 ## 7. How To Read This Project Fast
 
@@ -84,15 +68,13 @@ The graph includes `src/pages/MenuPreview.tsx` and `/menu-preview` from the work
 2. Read `src/layouts/BaseLayout.tsx` and shared layout components to learn the site-wide frame every route inherits.
 3. Pick one simple route (`src/pages/Home.tsx`) and one richer route (`src/pages/Menu.tsx` or `src/pages/BlogPostDetail.tsx`) to see the normal page composition pattern.
 4. Read `src/layouts/shared/SEOHead.tsx`, `src/utils/schema.ts`, and `src/data/business.ts` before touching SEO, metadata, business info, or social previews.
-5. Review `server.ts`, `vercel.json`, and `public/_headers` before changing deployment, rewrites, or browser security policy.
-6. Check `src/data/urlMigration.ts` last as a cleanup candidate because it is currently disconnected from runtime flow.
+5. Review `server.ts`, `vercel.json`, and `public/_headers` before changing deployment, redirects, or browser security policy.
 
 ## 8. Review Areas
 
-- Read src/main.tsx -> src/App.tsx first to map the SPA bootstrap and full client route table.
+- Read src/main.tsx -> src/App.tsx first to trace hydration and full client route table.
 - Read BaseLayout next because shared header, footer, floating actions, and route transitions are centralized there.
-- Review Menu.tsx early for non-trivial client behavior: hash routing, intersection observers, and sticky navigation.
+- Review Menu.tsx early for non-trivial client behavior: hash navigation, scrolling, and sticky categories.
 - Review BlogPostDetail.tsx to understand route params, content parsing, and related-story rendering.
 - Include SEOHead.tsx, utils/schema.ts, and data/business.ts in any SEO or security review because canonical/meta/schema generation converges there.
-- Inspect src/data/urlMigration.ts as likely dead or planned migration data because it is currently disconnected from runtime flow.
-- Review server.ts with vercel.json/public/_headers for runtime entry, SPA rewrite behavior, and browser security headers.
+- Review server.ts with vercel.json/public/_headers for runtime entry, redirects and 404 handling, and browser security headers.

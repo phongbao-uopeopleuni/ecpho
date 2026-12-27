@@ -1,5 +1,4 @@
-import { Heart, Leaf, Users } from 'lucide-react';
-import { m as motion } from 'motion/react';
+import { ChevronDown, Heart, Leaf, Users } from 'lucide-react';
 import { FeaturedDishes } from '../components/sections/FeaturedDishes';
 import { Hero } from '../components/sections/Hero';
 import { business } from '../data/business';
@@ -11,11 +10,8 @@ const ValuePropositions = () => (
   <section className="relative z-10 border-b border-brand-dark/5 bg-transparent pb-20 pt-2 sm:pb-32 sm:pt-4">
     <Container>
       <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
+        <div
+          className="reveal group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
         >
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-green/[0.05] text-brand-green transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-green/10 sm:h-20 sm:w-20">
             <Leaf size={28} strokeWidth={1.5} className="sm:h-[32px] sm:w-[32px]" />
@@ -26,14 +22,10 @@ const ValuePropositions = () => (
               We use premium meats and fresh herbs daily to ensure every bowl of Phở is rich, aromatic, and authentic.
             </p>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          viewport={{ once: true }}
-          className="group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
+        <div
+          className="reveal group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
         >
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-green/[0.05] text-brand-green transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-green/10 sm:h-20 sm:w-20">
             <Heart size={28} strokeWidth={1.5} className="sm:h-[32px] sm:w-[32px]" />
@@ -44,14 +36,10 @@ const ValuePropositions = () => (
               At EC Phở, you are family. We pride ourselves on friendly service that makes you feel right at home.
             </p>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-          className="group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
+        <div
+          className="reveal group space-y-8 rounded-[40px] border border-brand-dark/[0.03] bg-white p-8 transition-all duration-500 hover:border-brand-green/20 hover:shadow-xl hover:shadow-brand-green/[0.05] sm:p-12"
         >
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-green/[0.05] text-brand-green transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-green/10 sm:h-20 sm:w-20">
             <Users size={28} strokeWidth={1.5} className="sm:h-[32px] sm:w-[32px]" />
@@ -62,7 +50,7 @@ const ValuePropositions = () => (
               A warm, Vietnamese-inspired setting perfect for family dinners, dates, or catching up with friends.
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </Container>
   </section>
@@ -77,26 +65,24 @@ export const Home = () => {
       <Hero />
       <FeaturedDishes />
 
-      <div className="relative overflow-hidden bg-brand-paper">
+      <div className="relative overflow-clip bg-brand-paper">
         <div className="pointer-events-none absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] opacity-10" />
         <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-brand-green/5 blur-[120px]" />
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-gold/5 blur-[120px]" />
 
         <section className="relative z-10 border-t border-brand-dark/5 bg-transparent pb-12 pt-20 text-brand-dark sm:pb-16 sm:pt-32">
           <Container className="text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mx-auto max-w-4xl"
-            >
+            <div className="reveal mx-auto max-w-4xl">
               <h2 className="mb-10 font-serif text-4xl tracking-tight sm:text-5xl">
                 Visiting EC Phở
               </h2>
               <div className="mx-auto max-w-2xl divide-y divide-brand-dark/15 text-left">
                 {faq.mainEntity.map(question => (
-                  <details key={question.name} className="py-5">
-                    <summary className="cursor-pointer font-serif text-lg sm:text-xl">{question.name}</summary>
+                  <details key={question.name} className="faq-item group py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-lg transition-colors hover:text-[#526b35] sm:text-xl [&::-webkit-details-marker]:hidden">
+                      {question.name}
+                      <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-brand-green transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none" />
+                    </summary>
                     <p className="mt-3 leading-relaxed text-brand-dark/75">{question.acceptedAnswer.text}</p>
                   </details>
                 ))}
@@ -110,7 +96,7 @@ export const Home = () => {
               >
                 Read reviews on Google Maps
               </a>
-            </motion.div>
+            </div>
           </Container>
         </section>
 

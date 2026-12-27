@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { m as motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -62,6 +62,40 @@ function moveGallery(gallery: HTMLDivElement, direction: -1 | 1, wrap = false) {
   });
 }
 
+function dragGallery(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  const gallery = event.currentTarget;
+  const card = gallery.querySelector('article');
+  if (!card) return;
+
+  const startX = event.clientX;
+  const startLeft = gallery.scrollLeft;
+  gallery.style.scrollSnapType = 'none';
+  gallery.style.scrollBehavior = 'auto';
+
+  const move = (e: globalThis.PointerEvent) => {
+    gallery.scrollLeft = startLeft + startX - e.clientX;
+  };
+  const end = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', end);
+    const stride = card.getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).columnGap);
+    const moved = gallery.scrollLeft - startLeft;
+    const position = gallery.scrollLeft / stride;
+    const target = moved > 40 ? Math.ceil(position) : moved < -40 ? Math.floor(position) : Math.round(position);
+    gallery.scrollTo({ left: target * stride, behavior: 'smooth' });
+    // Restoring snap at once would cut the smooth scroll short.
+    window.setTimeout(() => {
+      gallery.style.scrollSnapType = '';
+      gallery.style.scrollBehavior = '';
+    }, 600);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+}
+
 export const FeaturedDishes = () => {
   const galleryRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -74,7 +108,10 @@ export const FeaturedDishes = () => {
     let timer: number;
     const schedule = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => moveGallery(gallery, 1, true), 10_000);
+      timer = window.setTimeout(() => {
+        if (gallery.matches(':hover')) schedule();
+        else moveGallery(gallery, 1, true);
+      }, 10_000);
     };
 
     schedule();
@@ -85,6 +122,16 @@ export const FeaturedDishes = () => {
     };
   }, [isAutoPaused, prefersReducedMotion]);
 
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) target.toggleAttribute('data-live', isIntersecting);
+    }, { threshold: 0.55 });
+    gallery.querySelectorAll('article').forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   const scrollGallery = (direction: -1 | 1) => {
     if (galleryRef.current) moveGallery(galleryRef.current, direction);
   };
@@ -92,20 +139,14 @@ export const FeaturedDishes = () => {
   return (
     <section
       id="signature-masterpieces"
-      className="relative overflow-hidden bg-[#211915] py-20 text-white sm:py-28 lg:py-32"
+      className="relative overflow-clip bg-[#211915] py-20 text-white sm:py-28 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(123,161,80,0.18),transparent_32%),radial-gradient(circle_at_88%_72%,rgba(197,160,89,0.12),transparent_30%)]" />
       <div className="pointer-events-none absolute -left-28 top-28 h-64 w-64 rounded-full border border-white/[0.04] sm:h-96 sm:w-96" />
 
       <Container className="relative z-10">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
-          >
+          <div className="reveal max-w-3xl">
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-10 bg-brand-gold" />
               <span className="text-[10px] font-bold uppercase tracking-[0.38em] text-brand-gold">
@@ -118,22 +159,16 @@ export const FeaturedDishes = () => {
                 Masterpieces
               </span>
             </h2>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ delay: 0.12, duration: 0.7 }}
-            className="max-w-lg lg:justify-self-end"
-          >
+          <div className="reveal max-w-lg lg:justify-self-end">
             <p className="text-sm font-light leading-7 text-white/58 sm:text-base">
-              From slow-simmered pho to sizzling house favorites, discover the dishes that define the EC Pho table.
+              From slow-simmered Phở to sizzling house favorites, discover the dishes that define the EC Pho table.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Link
                 to="/menu"
-                className="group inline-flex items-center gap-3 rounded-full bg-brand-green px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#8cad62]"
+                className="sheen group inline-flex items-center gap-3 rounded-full bg-brand-green px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#8cad62]"
               >
                 View Full Menu
                 <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -142,16 +177,17 @@ export const FeaturedDishes = () => {
                 {signaturePieces.length} favorites
               </span>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-end border-t border-white/10 pt-5 sm:mt-20 sm:pt-6">
-          <div className="flex items-center gap-2">
+        <div className="mt-10 border-t border-white/10 sm:mt-16">
+          {/* Shown only when reached by keyboard. */}
+          <div className="sr-only focus-within:not-sr-only focus-within:flex focus-within:justify-end focus-within:gap-2 focus-within:pt-5">
             <button
               type="button"
               onClick={() => scrollGallery(-1)}
               aria-label="Previous signature dishes"
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:flex"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
             >
               <ArrowLeft size={17} />
             </button>
@@ -161,7 +197,7 @@ export const FeaturedDishes = () => {
               aria-label={isAutoPaused ? 'Resume automatic gallery scrolling' : 'Pause automatic gallery scrolling'}
               aria-pressed={isAutoPaused}
               title={isAutoPaused ? 'Resume auto-scroll' : 'Pause auto-scroll'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:h-11 sm:w-11"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
             >
               {isAutoPaused ? <Play size={15} /> : <Pause size={15} />}
             </button>
@@ -169,7 +205,7 @@ export const FeaturedDishes = () => {
               type="button"
               onClick={() => scrollGallery(1)}
               aria-label="Next signature dishes"
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green sm:flex"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-brand-green hover:bg-brand-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
             >
               <ArrowRight size={17} />
             </button>
@@ -178,7 +214,8 @@ export const FeaturedDishes = () => {
 
         <div
           ref={galleryRef}
-          className="no-scrollbar -mr-4 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 pr-4 pt-7 sm:-mr-6 sm:gap-6 sm:pb-14 sm:pr-6 sm:pt-9 lg:-mr-8 lg:pr-8"
+          onPointerDown={dragGallery}
+          className="no-scrollbar -mr-4 cursor-grab select-none active:cursor-grabbing flex snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 pr-4 pt-7 sm:-mr-6 sm:gap-6 sm:pb-14 sm:pr-6 sm:pt-9 lg:-mr-8 lg:pr-8"
           aria-label="Signature dishes gallery"
         >
           {signaturePieces.map((piece, index) => (
@@ -190,12 +227,13 @@ export const FeaturedDishes = () => {
               transition={{ duration: 0.65, delay: Math.min(index, 5) * 0.06 }}
               className={`group w-[78vw] max-w-[310px] flex-none snap-start ${index % 2 === 1 ? 'sm:mt-12' : ''} sm:w-[310px] lg:w-[330px] lg:max-w-[330px]`}
             >
-              <div className="relative aspect-[210/297] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_28px_70px_rgba(0,0,0,0.28)] sm:rounded-[34px]">
+              <div className="poster-frame sheen relative aspect-[210/297] overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_28px_70px_rgba(0,0,0,0.28)] sm:rounded-[34px]">
                 <img
                   src={signatureImage(piece.id, 480)}
                   srcSet={`${signatureImage(piece.id, 480)} 480w, ${signatureImage(piece.id, 960)} 960w`}
                   sizes="(max-width: 640px) 78vw, (max-width: 1024px) 310px, 330px"
                   alt={piece.title}
+                  draggable={false}
                   loading="lazy"
                   decoding="async"
                   width="960"

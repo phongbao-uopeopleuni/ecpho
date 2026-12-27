@@ -215,14 +215,14 @@ export const Menu = () => {
         title="Phở & Vietnamese Menu | EC Phở Greenville, NC"
         appendBrand={false}
         schema={menuSchemas}
-        description="Browse the EC Phở menu and prices in Greenville, NC. Choose from beef phở, bánh mì, vermicelli bowls, rice plates and vegetarian dishes. Order online or call us."
+        description="Browse the EC Phở menu and prices in Greenville, NC. Choose from beef Phở, bánh mì, vermicelli bowls, rice plates and vegetarian dishes. Order online or call us."
       />
 
       <section className="ec-menu-hero">
         <Container className="text-center">
           <p className="ec-menu-eyebrow">Vietnamese food in Greenville, NC</p>
           <h1>EC Phở Menu</h1>
-          <p className="ec-menu-intro">Explore our phở, bánh mì, vermicelli bowls and rice plates.</p>
+          <p className="ec-menu-intro">Explore our Phở, bánh mì, vermicelli bowls and rice plates.</p>
           <div className="ec-menu-actions">
             <a href={business.social.doorDash} target="_blank" rel="noopener noreferrer">Order online</a>
             <a href={`tel:${business.contact.phone}`}>Call us</a>
