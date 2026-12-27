@@ -10,6 +10,7 @@ Dùng Ctrl+F theo ngày ISO, số PR, SHA, tên món, mã ảnh hoặc chủ đ�
 
 | Ngày | Chủ đề | Tham chiếu local | Thay đổi và kiểm chứng |
 |---|---|---|---|
+| 2026-12-27 | Giao diện · Hiệu ứng | `git log -1 --diff-filter=A -- src/assets/steam-1.webp` | Trang chủ: khói bốc từ tô phở (ba ảnh `src/assets/steam-*.webp`), tô xoay tròn chậm, logo hiện như nét cọ và có ánh vàng lướt qua, vệt sáng trên nút, khối hiện dần, poster nghiêng ở mép, sáng viền và phóng chậm, kéo ngang bằng chuột, ba nút điều khiển chỉ hiện khi dùng bàn phím, FAQ mở mượt. Blog: thẻ hiện dần, thanh tiến độ đọc. Dùng CSS theo cuộn vì `AnimatePresence initial={false}` tắt hiệu ứng vào ở lần tải đầu. Khối cha của `.reveal` cần `overflow-clip`. Viết lại đoạn giới thiệu trang chủ, chữ Phở viết hoa trong nội dung hiển thị. lint và test:seo đạt. |
 | 2026-12-19 | Docs · Agent · Graph | `git log -1 --diff-filter=A -- docs/MEMORY.md` | Thêm bộ nhớ, sổ nâng cấp, quy trình vận hành. Làm mới sơ đồ route và import động. [Kết quả local](OPERATIONS.md#kiem-thu-local). |
 | 2026-12-19 | CSP · GA4 | `4584fec` | Đồng bộ riêng dòng CSP của `public/_headers` với `vercel.json` sau #14. Các header khác giữ nguyên. |
 

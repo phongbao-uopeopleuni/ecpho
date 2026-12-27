@@ -25,14 +25,15 @@ export const Hero = () => {
             </h1>
 
             <p className="text-lg md:text-xl text-brand-dark/75 mb-10 leading-relaxed font-light max-w-xl">
-              Our phở starts with broth simmered for 12 hours. Join us on Greenville Boulevard for a bowl, a bánh mì or a plate of grilled pork and rice.
+              <strong className="font-medium text-brand-dark">Craving a steaming bowl of authentic Phở?</strong> Ours starts with broth slow-simmered for 12 hours, served with rice noodles and fresh herbs. Visit our Vietnamese restaurant on Greenville Blvd for bánh&nbsp;mì, vermicelli bowls and grilled pork rice plates, or order online.
             </p>
 
             <div className="flex gap-4 items-center">
               <Button 
                 as={Link}
                 to="/menu"
-                size="lg" 
+                size="lg"
+                className="sheen"
               >
                 Explore Our Menu
               </Button>
@@ -52,12 +53,20 @@ export const Hero = () => {
                   `https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?q=80&w=${width}&auto=format&fit=crop ${width}w`
                 ).join(', ')}
                 sizes="(max-width: 1023px) 90vw, 42vw"
-                alt="A bowl of Vietnamese phở with fresh herbs"
+                alt="A bowl of Vietnamese Phở with fresh herbs"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-full object-cover scale-110"
+                className="hero-bowl w-full h-full object-cover scale-110"
               />
+              <div className="hero-steam" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
             </div>
             
             <div className="hero-float-up absolute -top-4 -left-4 z-20 bg-brand-paper p-6 shadow-xl border-subtle">

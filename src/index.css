@@ -96,6 +96,292 @@
   }
 }
 
+.hero-steam,
+.site-logo-shine,
+.reading-progress {
+  display: none;
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .site-logo {
+    transition: transform 0.35s ease-out;
+  }
+
+  .site-logo:hover,
+  .site-logo:focus-visible {
+    transform: scale(1.06) rotate(-1.5deg);
+  }
+
+  .site-logo img {
+    animation: logo-brush 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .site-logo-shine {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask: url("/images/logo/logoecpho.png") center / 100% 100% no-repeat;
+  }
+
+  .site-logo-shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, #d99a2b 45%, #e8b04a 50%, #d99a2b 55%, transparent 75%);
+    transform: translateX(-100%);
+    animation: logo-shine 5s ease-in-out 1.4s infinite;
+  }
+
+  .hero-bowl {
+    /* The broth sits slightly below the centre of the photo; spin around it. */
+    transform-origin: 50.7% 53.1%;
+    translate: -0.7% -3.1%;
+    animation: bowl-turn 45s linear infinite;
+  }
+
+  .hero-steam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 35%, rgb(45 30 20 / 0.36), transparent 68%);
+  }
+
+  .hero-steam span {
+    position: absolute;
+    bottom: 26%;
+    left: 14%;
+    width: 36%;
+    aspect-ratio: 4 / 7;
+    background: url("./assets/steam-1.webp") center / 100% 100%;
+    transform-origin: 50% 100%;
+    opacity: 0;
+    animation: hero-steam 6s linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .hero-steam span:nth-child(2) {
+    bottom: 32%;
+    left: 44%;
+    background-image: url("./assets/steam-2.webp");
+    animation-delay: -1s;
+  }
+
+  .hero-steam span:nth-child(3) {
+    bottom: 18%;
+    left: 30%;
+    background-image: url("./assets/steam-3.webp");
+    animation-delay: -2s;
+  }
+
+  .hero-steam span:nth-child(4) {
+    bottom: 22%;
+    left: 52%;
+    scale: -1 1;
+    animation-delay: -3s;
+  }
+
+  .hero-steam span:nth-child(5) {
+    bottom: 34%;
+    left: 22%;
+    background-image: url("./assets/steam-2.webp");
+    scale: -1 1;
+    animation-delay: -4s;
+  }
+
+  .hero-steam span:nth-child(6) {
+    bottom: 28%;
+    left: 36%;
+    background-image: url("./assets/steam-3.webp");
+    scale: -1 1;
+    animation-delay: -5s;
+  }
+
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+    transform: translateX(-101%);
+  }
+
+  .sheen:hover::after,
+  .sheen:focus-visible::after,
+  .group:hover > .sheen::after {
+    transform: translateX(101%);
+    transition: transform 0.9s ease-out;
+  }
+
+  .poster-frame {
+    transition: box-shadow 0.9s ease;
+  }
+
+  [data-live] .poster-frame {
+    box-shadow:
+      0 0 0 1px rgb(217 154 43 / 0.5),
+      0 18px 60px rgb(217 154 43 / 0.28);
+  }
+
+  [data-live] .poster-frame img {
+    animation: poster-zoom 9s ease-in-out infinite alternate;
+  }
+
+  [data-live] .poster-frame::after {
+    animation: poster-glint 1.4s ease-out 0.4s;
+  }
+
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: block-size 0.35s ease, opacity 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* Scroll-driven, so prerendered content stays visible without JavaScript or browser support.
+     view() follows the nearest scroll container: use overflow-clip, not overflow-hidden, on ancestors. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+
+    .poster-frame {
+      animation: poster-in linear both, poster-out linear forwards;
+      /* The CSS minifier expands this pair with 0s, which disables scrubbing. */
+      animation-duration: auto;
+      animation-timeline: view(inline);
+      animation-range: entry, exit;
+    }
+  }
+
+  @media (width >= 48rem) {
+    @supports (animation-timeline: view()) {
+      .reveal:nth-child(3n + 2) {
+        animation-range: entry 50px entry 270px;
+      }
+
+      .reveal:nth-child(3n) {
+        animation-range: entry 100px entry 320px;
+      }
+    }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--color-brand-gold);
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes hero-steam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22%, 0) scale(0.6, 0.55);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate3d(-3%, 6%, 0) scale(0.85, 0.8) skewX(4deg);
+  }
+
+  60% {
+    opacity: 0.85;
+    transform: translate3d(4%, -16%, 0) scale(1.15, 1.05) skewX(-5deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(10%, -42%, 0) scale(1.6, 1.3) skewX(6deg);
+  }
+}
+
+@keyframes poster-zoom {
+  to {
+    scale: 1.07;
+  }
+}
+
+@keyframes poster-glint {
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes logo-brush {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes logo-shine {
+  30%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+
+@keyframes poster-in {
+  from {
+    opacity: 0.35;
+    transform: perspective(900px) rotateY(-28deg) scale(0.86);
+  }
+}
+
+@keyframes poster-out {
+  to {
+    opacity: 0.35;
+    transform: perspective(900px) rotateY(28deg) scale(0.86);
+  }
+}
+
+@keyframes bowl-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-gallery-marquee-track,
   .hero-float-up,

@@ -12,7 +12,7 @@ export const Blog = () => {
     <>
       <SEOHead 
         title="Vietnamese Food Stories & Guides in Greenville, NC"
-        description="Explore Vietnamese dishes at EC Phở in Greenville, NC. Read guides to phở, vermicelli, rice plates, appetizers, and more, then find your next meal."
+        description="Explore Vietnamese dishes at EC Phở in Greenville, NC. Read guides to Phở, vermicelli, rice plates, appetizers, and more, then find your next meal."
         keywords={['Vietnamese food Greenville NC', 'Vietnamese dishes guide', 'EC Phở blog']}
         schema={{
           '@context': 'https://schema.org',
@@ -39,7 +39,7 @@ export const Blog = () => {
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
             {blogPosts.map((post) => (
-              <Link key={post.slug} to={`/blog/${post.slug}`} className="group h-full">
+              <Link key={post.slug} to={`/blog/${post.slug}`} className="reveal group h-full">
                 <Card className="h-full flex flex-col border border-brand-dark/5 bg-brand-paper rounded-none transition-all duration-500 group-hover:border-brand-green/30 shadow-sm">
                   <div className="relative h-64 overflow-hidden">
                     <img 

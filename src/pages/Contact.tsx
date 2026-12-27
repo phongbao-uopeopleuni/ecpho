@@ -132,7 +132,7 @@ export const Contact = () => {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-green/10 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-brand-green/20 transition-all duration-700" />
                 <div className="relative z-10">
                   <h3 className="text-3xl font-serif mb-4 uppercase tracking-tight">Comfort Delivered.</h3>
-                  <p className="mb-8 text-white/60 font-light leading-relaxed text-sm max-w-xs">Not in the mood to go out? We'll bring the phở to you.</p>
+                  <p className="mb-8 text-white/60 font-light leading-relaxed text-sm max-w-xs">Not in the mood to go out? We'll bring the Phở to you.</p>
                   <Button 
                     as="a" 
                     href={business.social.doorDash} 

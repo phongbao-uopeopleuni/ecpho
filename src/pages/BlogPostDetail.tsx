@@ -106,6 +106,8 @@ export const BlogPostDetail = ({ notFound }: { notFound: ReactNode }) => {
         ]}
       />
 
+      <div className="reading-progress" aria-hidden="true" />
+
       <section className="relative overflow-hidden bg-brand-cream pt-40 pb-16">
         <div className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top_left,rgba(197,160,89,0.16),transparent_48%),radial-gradient(circle_at_top_right,rgba(177,75,58,0.12),transparent_42%)] pointer-events-none" />
         <Container>

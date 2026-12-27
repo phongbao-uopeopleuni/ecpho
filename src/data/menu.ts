@@ -318,7 +318,7 @@ export const menuItems: MenuItem[] = [
     id: "p_ext2",
     code: "EC2",
     name: "Pho Ribs Beef",
-    description: "Tender beef ribs with pho broth.",
+    description: "Tender beef ribs with Pho broth.",
     price: "24.50",
     category: "Noodle Soups (Phở)",
     tags: ["Premium"],

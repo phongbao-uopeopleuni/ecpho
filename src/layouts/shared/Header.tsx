@@ -40,12 +40,13 @@ export const Header = () => {
       <AnnouncementBar />
       <Container className={cn('transition-[padding] duration-700 ease-in-out', isScrolled ? 'py-4' : 'py-8')}>
         <nav className="flex items-center justify-between">
-          <Link to="/" className="flex items-center group">
+          <Link to="/" className="site-logo relative flex items-center">
             <img
               src={assetUrl('/images/logo/logoecpho.png')}
               alt="EC Phở"
-              className="h-10 w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
+              className="h-10 w-auto object-contain"
             />
+            <span className="site-logo-shine" aria-hidden="true" />
           </Link>
 
           <ul className="hidden lg:flex items-center gap-12">

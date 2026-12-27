@@ -203,7 +203,7 @@ For a table that likes variety, order both styles and compare a bite of each. Le
 
 ## Build the rest of your meal
 
-Egg rolls work as a starting point for a bowl of phở or a grilled beef vermicelli bowl. If you want them as part of the main plate, look for Grilled Chicken & Egg Rolls with Steamed Rice. The same crisp element takes on a different role beside chicken and rice.
+Egg rolls work as a starting point for a bowl of Phở or a grilled beef vermicelli bowl. If you want them as part of the main plate, look for Grilled Chicken & Egg Rolls with Steamed Rice. The same crisp element takes on a different role beside chicken and rice.
 
 When ordering several dishes, decide whether everyone wants an appetizer or whether one shared plate suits the table. You can keep the opening course small and leave room to explore the noodle, rice, and house special sections.
 
@@ -283,10 +283,10 @@ Find Grilled Pork Rice Plate in the Rice Plates section of the EC Phở menu. We
     slug: 'vegetarian-pho-greenville-nc',
     title: 'Vegetarian Phở: Tofu, Vegetables, and a Spoonful of Broth',
     seoTitle: 'Vegetarian Phở in Greenville, NC',
-    excerpt: 'Explore vegetarian phở at EC Phở in Greenville, NC: vegetables and tofu in vegetable broth, with more tofu dishes to discover on our menu.',
+    excerpt: 'Explore vegetarian Phở at EC Phở in Greenville, NC: vegetables and tofu in vegetable broth, with more tofu dishes to discover on our menu.',
     keywords: ['vegetarian pho Greenville NC', 'tofu noodle soup', 'vegetarian Vietnamese food', 'vegetable broth pho'],
     image: '/images/menu/vegetarian/063.jpg',
-    imageAlt: 'Vegetarian phở with tofu, vegetables, and a side plate of herbs at EC Phở',
+    imageAlt: 'Vegetarian Phở with tofu, vegetables, and a side plate of herbs at EC Phở',
     menuItemId: 'v63',
     relatedSlugs: ['stir-fried-vegetables-tofu-rice-greenville-nc', 'quiet-elegance-of-pho', 'green-papaya-salad-greenville-nc'],
     content: `A spoonful of vegetable broth gives this bowl its starting point before tofu and noodles join the conversation. Vegetarian Phở at EC Phở is described on our menu as fresh vegetables and tofu in vegetable broth. It is one of the options in the Vegetarian section for guests exploring Vietnamese food in Greenville, NC.
@@ -307,9 +307,9 @@ Gather a manageable portion of noodles with the tofu instead of lifting a large 
 
 The Vegetarian section at EC Phở includes Fried Tofu with Vermicelli, Shaking Tofu with Rice, and Stir Fried Vegetables & Tofu. These dishes give you several formats to consider: a broth bowl, a vermicelli dish, or a rice plate.
 
-Choose according to how you want the meal to feel. If you want to spend time with a spoon and a bowl of soup, vegetarian phở makes sense. If you prefer to build forkfuls around rice, look at the tofu plates beside it. The ingredient can remain familiar while the texture of the meal changes.
+Choose according to how you want the meal to feel. If you want to spend time with a spoon and a bowl of soup, vegetarian Phở makes sense. If you prefer to build forkfuls around rice, look at the tofu plates beside it. The ingredient can remain familiar while the texture of the meal changes.
 
-## Find vegetarian phở in Greenville
+## Find vegetarian Phở in Greenville
 
 Open the Vegetarian section of our menu to compare the options before visiting EC Phở on Greenville Blvd SE. For questions about sauces, allergies, or preparation, contact the restaurant directly. A short conversation about your needs is more useful than assuming a general menu category answers every ingredient question.`
   },
@@ -317,13 +317,13 @@ Open the Vegetarian section of our menu to compare the options before visiting E
     slug: 'bo-kho-beef-stew-greenville-nc',
     title: 'Bò Kho: A Different Way to Enjoy Vietnamese Beef',
     seoTitle: 'Bò Kho Vietnamese Beef Stew in Greenville, NC',
-    excerpt: 'Get to know bò kho, the Vietnamese beef stew with carrots on the EC Phở menu in Greenville, NC, and see how it differs from a bowl of phở.',
+    excerpt: 'Get to know bò kho, the Vietnamese beef stew with carrots on the EC Phở menu in Greenville, NC, and see how it differs from a bowl of Phở.',
     keywords: ['bo kho Greenville NC', 'Vietnamese beef stew', 'bò kho', 'Vietnamese house specials Greenville'],
     image: '/images/menu/specials/085.jpg',
     imageAlt: 'EC Phở bò kho beef stew with carrots, bread, and herbs',
     menuItemId: 'hs85',
     relatedSlugs: ['quiet-elegance-of-pho', 'grilled-pork-rice-plate-greenville-nc', 'sweet-sour-chicken-rice-greenville-nc'],
-    content: `The carrot in a spoonful of bò kho changes the bite as much as the beef does. EC Phở serves Beef Stew, listed with its Vietnamese name Bò Kho, in the House Specials section. Our menu describes a traditional Vietnamese beef stew with carrots, giving diners in Greenville, NC another way to explore beef beyond a familiar bowl of phở.
+    content: `The carrot in a spoonful of bò kho changes the bite as much as the beef does. EC Phở serves Beef Stew, listed with its Vietnamese name Bò Kho, in the House Specials section. Our menu describes a traditional Vietnamese beef stew with carrots, giving diners in Greenville, NC another way to explore beef beyond a familiar bowl of Phở.
 
 ## Start with the stew itself
 
@@ -331,11 +331,11 @@ Try the liquid first, then gather a piece of beef and some carrot. Moving betwee
 
 The menu gives a concise description of this dish. We keep that same distinction here: it is beef stew with carrots. For details about the seasoning or a preparation question, ask the restaurant. There is no single ingredient list that should be assumed for every bowl called bò kho.
 
-## A useful choice beside phở
+## A useful choice beside Phở
 
-Our Noodle Soups section describes individual phở choices by their proteins, including eye round steak, brisket, and beef balls. Bò kho sits in House Specials as a stew. Looking in both sections broadens your choices when you know you want beef but have not settled on the meal.
+Our Noodle Soups section describes individual Phở choices by their proteins, including eye round steak, brisket, and beef balls. Bò kho sits in House Specials as a stew. Looking in both sections broadens your choices when you know you want beef but have not settled on the meal.
 
-If you usually order phở, trying bò kho on a later visit gives you a different reference point. Notice the role of the carrots, the pieces of beef, and the texture of the liquid. You can compare what you enjoy about each dish without expecting them to offer the same experience.
+If you usually order Phở, trying bò kho on a later visit gives you a different reference point. Notice the role of the carrots, the pieces of beef, and the texture of the liquid. You can compare what you enjoy about each dish without expecting them to offer the same experience.
 
 ## Check the accompaniments when ordering
 
@@ -487,7 +487,7 @@ Open the Salads section of the EC Phở menu before visiting our restaurant on G
     slug: 'stir-fried-vegetables-tofu-rice-greenville-nc',
     title: 'Stir-Fried Vegetables and Tofu: Build Your Next Bite',
     seoTitle: 'Vegetables & Tofu with Rice in Greenville, NC',
-    excerpt: 'Explore stir-fried vegetables and tofu with rice at EC Phở in Greenville, NC. Compare tofu rice plates, vegetarian phở, and vermicelli options.',
+    excerpt: 'Explore stir-fried vegetables and tofu with rice at EC Phở in Greenville, NC. Compare tofu rice plates, vegetarian Phở, and vermicelli options.',
     keywords: ['tofu rice plate Greenville NC', 'stir fried vegetables and tofu', 'vegetarian Vietnamese Greenville NC', 'EC Phở vegetarian menu'],
     image: '/images/menu/rice/051.jpg',
     imageAlt: 'Stir-fried vegetables and tofu served beside steamed rice at EC Phở',
@@ -511,7 +511,7 @@ Keeping some rice separate also gives you room to change the balance as you eat.
 
 Shaking Tofu with Rice is listed separately and described as wok-seared tofu cubes with onions and savory sauce. Fried Tofu with Vermicelli puts tofu over rice vermicelli and herbs. Vegetarian Phở combines vegetables and tofu in vegetable broth.
 
-These are useful comparisons when tofu is the ingredient you want but you are still deciding on the format. Choose rice for a plate you can build bite by bite, vermicelli for a noodle dish, or phở for a soup. If you have a dietary restriction, ask about sauces and preparation for the specific order rather than relying on the category name alone.
+These are useful comparisons when tofu is the ingredient you want but you are still deciding on the format. Choose rice for a plate you can build bite by bite, vermicelli for a noodle dish, or Phở for a soup. If you have a dietary restriction, ask about sauces and preparation for the specific order rather than relying on the category name alone.
 
 ## Explore vegetarian choices in Greenville
 

@@ -8,6 +8,8 @@
 
 - Chủ dự án chọn Menu hiện tại. Đã bỏ Menu Preview. Giữ kiểu trình bày, giá, danh mục, neo cuộn và SEO khi làm việc ngoài phạm vi này.
 - Thanh Updates dùng `business.announcement`. Lịch đóng cửa đứng trước lời chúc. Sau ngày 01/01/2027 cần rà lại thông báo vì không có hẹn giờ tự tắt. Chỉ đổi nội dung khi có yêu cầu.
+- Chữ Phở luôn viết hoa trong nội dung hiển thị. Từ khóa SEO, id và slug giữ chữ thường.
+- Ba nút điều khiển của dãy Signature Masterpieces được ẩn theo yêu cầu, chỉ hiện khi dùng bàn phím. Hiệu ứng nằm trong [index.css](../src/index.css) và tắt khi máy bật giảm chuyển động, trừ thanh đọc bài.
 - Nội dung ở các tệp TypeScript. Đặt món đi ra DoorDash. Không lưu dữ liệu khách hay khóa bí mật trong mã trình duyệt.
 - Website chính là [www.ecphonoodlehousenc.com](https://www.ecphonoodlehousenc.com/) trên Vercel. Trạng thái GitHub Pages không xác nhận bản Vercel đang phục vụ.
 
