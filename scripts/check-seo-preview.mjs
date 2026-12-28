@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { expectedRedirects } from './check-seo.mjs';
+import { expectedRedirects, redirectVariants, unicodeNearMisses } from './check-seo.mjs';
 
 const production = 'https://www.ecphonoodlehousenc.com';
 const query = '?utm_source=test';
@@ -36,8 +36,7 @@ async function checkPreview(origin) {
   assert.equal(expectedRedirects.length, 21);
   let variants = 0;
   for (const { source, destination } of expectedRedirects) {
-    const paths = [source, source + query];
-    if (source.includes('%')) paths.push(source.replace(/%[0-9A-F]{2}/g, hex => hex.toLowerCase()));
+    const paths = redirectVariants(source, false).flatMap(path => [path, path + query]);
     for (const path of paths) {
       const request = new URL(path, origin);
       const redirect = await get(request, 301);
@@ -61,15 +60,16 @@ async function checkPreview(origin) {
       variants++;
     }
   }
-  assert.equal(variants, 47, 'Expected 5 lowercase hex variants');
-  console.log('PASS 21 redirects, 47 variants, exact 301 Location, query before fragment, one hop to 200');
+  assert.equal(variants, 62, 'Expected upper, lower and mixed hex with and without query');
+  console.log('PASS 21 redirects, 62 cases, exact 301 Location, query before fragment, one hop to 200');
 
-  for (const path of ['/job-opportunities', '/home-page/nonexistent']) {
+  const missingPaths = ['/job-opportunities', '/home-page/nonexistent', ...unicodeNearMisses];
+  for (const path of missingPaths) {
     const missing = await get(new URL(path, origin), 404);
     assert.ok(!missing.headers.has('location'), path + ' must not redirect');
     await missing.body?.cancel();
   }
-  console.log('PASS both missing paths return 404 without Location');
+  console.log(`PASS ${missingPaths.length} missing paths return 404 without Location`);
 
   const xml = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const urls = Array.from(xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g), match => match[1]);
