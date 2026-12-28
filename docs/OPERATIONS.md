@@ -20,7 +20,16 @@
 
 ### Kiểm chứng redirect lịch sử sau khi được phép phát hành
 
-Bộ kiểm thử local bắt buộc 11 URL lịch sử chuyển đúng trang hoặc neo Menu, không đưa về trang chủ. Danh sách độc lập ở `scripts/check-seo.mjs`; 5 slug tiếng Việt được lưu dạng UTF-8 percent-encoded trong `vercel.json`. Trên **Vercel Preview**, kiểm HTTP trực tiếp cho từng URL (không theo redirect tự động): một lần không query, một lần `?utm_source=test`; phải 301 chỉ một hop tới đúng đích, giữ query trước neo và đích trả 200. Kiểm `/job-opportunities` và `/home-page/nonexistent` trả 404, không Location. Chỉ phát hành khi Preview đạt, rồi lặp lại kiểm tra trên tên miền production và chỉ Validate fix Search Console với nhóm lỗi thực sự được khắc phục khi chủ dự án cho phép. Local Express không chứng minh hành vi mã hóa tại Vercel Edge. Khi cần rollback, hoàn tác chuỗi commit SEO này (cấu hình và kiểm thử cùng nhau), rồi kiểm lại HTTP; không thêm wildcard hoặc đổi canonical để che lỗi 404.
+[Bảng kiểm độc lập](../scripts/check-seo.mjs) ghim 10 redirect cũ và 11 redirect bổ sung. Chỉ `/home-page` được về `/`.
+
+**Chỉ dùng HTTP để kiểm redirect trên Preview.** Chạy `npm run test:seo:preview -- https://<deployment>.vercel.app` với Preview đã được phép. Có thể dùng `curl -I` không kèm `-L` để xem từng phản hồi. Không dùng trình duyệt làm bằng chứng. Nếu Edge bỏ sót một đường dẫn và trả HTTP 404, `Fallback` trong [App.tsx](../src/App.tsx) vẫn có thể gọi `Navigate` theo bảng redirect và đưa trình duyệt đến đúng trang.
+
+- Khi không truyền URL, lệnh chỉ báo `PENDING`. Nếu Preview được bảo vệ, đặt `VERCEL_AUTOMATION_BYPASS_SECRET` trong môi trường.
+- Kiểm 21 nguồn có và không có `?utm_source=test`, cùng bản hex viết thường của 5 slug tiếng Việt. Mỗi nguồn phải trả 301 đúng đích trong một lần chuyển, giữ query trước neo. Đích phải trả 200 và có đúng id nếu URL có neo.
+- Riêng `/home-page/salads/` có dấu gạch chéo cuối sẽ qua hai bước trên Vercel, 308 bỏ dấu gạch chéo rồi 301 đến `/menu#salads`. Chấp nhận trường hợp này và giữ nguyên cấu hình.
+- `/job-opportunities` và `/home-page/nonexistent` phải trả 404, không có `Location`. Kiểm 25 URL sitemap trả 200 với đúng một canonical tương ứng trên tên miền chính. Bỏ qua `noindex` do Vercel tự gắn trên Preview.
+
+Chỉ phát hành khi Preview đạt. Sau đó, khi chủ dự án cho phép, lặp lại kiểm tra HTTP trên tên miền chính và chỉ Validate fix trong Search Console cho nhóm lỗi đã khắc phục. Khi cần rollback, hoàn tác cả cấu hình và kiểm thử SEO cùng nhau, rồi kiểm lại HTTP. Không thêm wildcard hoặc đổi canonical để che lỗi 404.
 
 <a id="kiem-thu-local"></a>
 ## Kiểm thử local
