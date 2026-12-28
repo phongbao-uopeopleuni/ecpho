@@ -4,7 +4,18 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const legacyRedirects = [
+// Independent of vercel.json, which also drives the local Express routes.
+export const expectedRedirects = [
+  ['/home-page', '/'],
+  ['/blogs', '/blog'],
+  ['/appetizers', '/menu#appetizers'],
+  ['/salads', '/menu#salads'],
+  ['/pho', '/menu#noodle-soups-pho'],
+  ['/bun', '/menu#vermicelli-bun'],
+  ['/rice-plates', '/menu#rice-plates'],
+  ['/fried-rice', '/menu#fried-rice'],
+  ['/drinks', '/menu#drinks'],
+  ['/specials', '/menu#house-specials'],
   ['/our-gallery', '/gallery'],
   ['/contact-us', '/contact'],
   ['/call-1-252-756-7272', '/contact'],
@@ -16,7 +27,7 @@ const legacyRedirects = [
   ['/home-page/vermicelli-noodle-b\u00fan', '/menu#vermicelli-bun'],
   ['/home-page/specials', '/menu#house-specials'],
   ['/home-page/drinks\u0111\u1ed3-u\u1ed1ng', '/menu#drinks'],
-];
+].map(([source, destination]) => ({ source: encodeURI(source), destination, statusCode: 301 }));
 
 export async function checkSEO(outDir, { indexable, origin, dishCount }) {
   const { app } = await import(pathToFileURL(join(outDir, 'server.cjs')).href);
@@ -24,9 +35,11 @@ export async function checkSEO(outDir, { indexable, origin, dishCount }) {
   const normalize = path => decodeURI(path).replace(/\/+$/, '').toLowerCase() || '/';
   const retiredPaths = new Set(redirects.map(rule => normalize(rule.source)));
   assert.equal(retiredPaths.size, redirects.length, 'Duplicate redirect source');
-  for (const [source, destination] of legacyRedirects) {
-    assert.deepEqual(redirects.find(rule => rule.source === encodeURI(source)),
-      { source: encodeURI(source), destination, statusCode: 301 }, source);
+  assert.equal(redirects.length, 21, 'Expected exactly 21 redirects');
+  assert.deepEqual(redirects.filter(rule => rule.destination === '/').map(rule => rule.source),
+    ['/home-page'], 'Only /home-page may redirect to /');
+  for (const expected of expectedRedirects) {
+    assert.deepEqual(redirects.find(rule => rule.source === expected.source), expected, expected.source);
   }
   assert.ok(!retiredPaths.has('/job-opportunities'), 'No replacement for the retired jobs page');
   const ownHosts = new Set([new URL(origin).hostname, new URL(origin).hostname.replace(/^www\./, '')]);
@@ -142,7 +155,7 @@ export async function checkSEO(outDir, { indexable, origin, dishCount }) {
       const image = await request(asset);
       await image.body.cancel();
     }
-    for (const { source, destination } of redirects) {
+    for (const { source, destination } of expectedRedirects) {
       // Request each exact encoded source with and without query parameters.
       for (const query of ['', '?utm_source=test']) {
         const redirect = await request(source + query, 301);
@@ -167,7 +180,7 @@ export async function checkSEO(outDir, { indexable, origin, dishCount }) {
     }
     console.log(`PASS sitemap: ${indexable.length}/${indexable.length} HTTP 200, self-canonical, no noindex`);
     console.log(`PASS links: ${internalLinkCount} internal links, ${phoneCount} direct tel:+12527567272 links, no retired URL links`);
-    console.log(`PASS redirects: ${redirects.length}/${redirects.length} HTTP 301, exact targets/anchors, query preserved, one hop; ${legacyRedirects.length} historical URLs`);
+    console.log(`PASS redirects: ${expectedRedirects.length}/${redirects.length} HTTP 301, exact targets/anchors, query preserved, one hop`);
     console.log(`PASS HTTP 404: ${missingPaths.length}/${missingPaths.length}, no redirect, noindex; jobs page retained as 404`);
     console.log(`PASS ${base} | ${titles.size} unique pages, ${dishCount} dishes, ${assets.size} images, ${redirects.length} redirects, ${missingPaths.length} missing URLs`);
     if (process.argv.includes('--preview')) {
