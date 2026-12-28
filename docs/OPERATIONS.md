@@ -29,6 +29,8 @@
 - Riêng `/home-page/salads/` có dấu gạch chéo cuối sẽ qua hai bước trên Vercel, 308 bỏ dấu gạch chéo rồi 301 đến `/menu#salads`. Chấp nhận trường hợp này và giữ nguyên cấu hình.
 - `/job-opportunities` và `/home-page/nonexistent` phải trả 404, không có `Location`. Kiểm 25 URL sitemap trả 200 với đúng một canonical tương ứng trên tên miền chính. Bỏ qua `noindex` do Vercel tự gắn trên Preview.
 
+**Chờ dữ liệu cho 5 slug tiếng Việt.** `vercel.json` lưu đường dẫn UTF-8 mã hóa phần trăm. Express local chưa cho biết Vercel Edge so khớp đường dẫn thô hay đã giải mã. Cần đối chiếu chính xác từng byte của URL trong bản export Search Console với từng nguồn, kể cả cách mã hóa phần trăm và dạng Unicode NFC hay NFD. Giữ nguyên chuỗi gốc khi so sánh. Chưa thêm biến thể NFD hoặc nguồn chưa mã hóa. **Nếu bất kỳ slug tiếng Việt nào thất bại trên Preview, giữ nhánh lại và không phát hành.**
+
 Chỉ phát hành khi Preview đạt. Sau đó, khi chủ dự án cho phép, lặp lại kiểm tra HTTP trên tên miền chính và chỉ Validate fix trong Search Console cho nhóm lỗi đã khắc phục. Khi cần rollback, hoàn tác cả cấu hình và kiểm thử SEO cùng nhau, rồi kiểm lại HTTP. Không thêm wildcard hoặc đổi canonical để che lỗi 404.
 
 <a id="kiem-thu-local"></a>
