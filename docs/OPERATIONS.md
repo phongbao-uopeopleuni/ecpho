@@ -18,6 +18,10 @@
 
 [vercel.json](../vercel.json) quy định URL sạch và redirect 301. [Express](../server.ts) và router dùng lại danh sách này. Khi đổi đích, thử `/pho?utm_source=test` và xác nhận tới `/menu?utm_source=test#noodle-soups-pho`. URL sai phải trả HTTP 404 khi yêu cầu trực tiếp. Tránh chuyển mọi URL về trang chủ.
 
+### Kiểm chứng redirect lịch sử sau khi được phép phát hành
+
+Bộ kiểm thử local bắt buộc 11 URL lịch sử chuyển đúng trang hoặc neo Menu, không đưa về trang chủ. Danh sách độc lập ở `scripts/check-seo.mjs`; 5 slug tiếng Việt được lưu dạng UTF-8 percent-encoded trong `vercel.json`. Trên **Vercel Preview**, kiểm HTTP trực tiếp cho từng URL (không theo redirect tự động): một lần không query, một lần `?utm_source=test`; phải 301 chỉ một hop tới đúng đích, giữ query trước neo và đích trả 200. Kiểm `/job-opportunities` và `/home-page/nonexistent` trả 404, không Location. Chỉ phát hành khi Preview đạt, rồi lặp lại kiểm tra trên tên miền production và chỉ Validate fix Search Console với nhóm lỗi thực sự được khắc phục khi chủ dự án cho phép. Local Express không chứng minh hành vi mã hóa tại Vercel Edge. Khi cần rollback, hoàn tác chuỗi commit SEO này (cấu hình và kiểm thử cùng nhau), rồi kiểm lại HTTP; không thêm wildcard hoặc đổi canonical để che lỗi 404.
+
 <a id="kiem-thu-local"></a>
 ## Kiểm thử local
 
