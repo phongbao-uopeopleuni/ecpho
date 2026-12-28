@@ -49,7 +49,7 @@ export const FloatingActions = () => {
           className="pointer-events-auto text-right"
         >
           <motion.a
-            href="tel:+12527567272"
+            href={`tel:${business.contact.phone}`}
             aria-label="Call us"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
