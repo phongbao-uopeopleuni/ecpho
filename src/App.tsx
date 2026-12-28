@@ -7,10 +7,15 @@ import { BaseLayout } from './layouts/BaseLayout';
 import './pages/Menu.css';
 import { redirects } from '../vercel.json';
 import { ScrollToTop } from './components/ScrollToTop';
+import { redirectSource } from './utils/redirectSource';
 
 function Fallback() {
   const { pathname, search } = useLocation();
-  const redirect = redirects.find(rule => rule.source === pathname.replace(/\/+$/, ''));
+  const path = pathname.replace(/\/+$/, '');
+  const redirect = redirects.find(rule => {
+    const source = redirectSource(rule.source);
+    return typeof source === 'string' ? source === path : source.test(path);
+  });
   if (redirect) {
     const [path, anchor] = redirect.destination.split('#');
     return <Navigate to={{ pathname: path, search, hash: anchor ? `#${anchor}` : '' }} replace />;

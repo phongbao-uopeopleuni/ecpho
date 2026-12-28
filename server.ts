@@ -2,11 +2,12 @@ import express from "express";
 import { createServer as createHttpServer } from "node:http";
 import path from "node:path";
 import { redirects } from "./vercel.json";
+import { redirectSource } from "./src/utils/redirectSource";
 
 export const app = express();
 
 for (const { source, destination, statusCode } of redirects) {
-  app.get(source, (req, res) => {
+  app.get(redirectSource(source), (req, res) => {
     const [target, anchor] = destination.split("#");
     const query = req.originalUrl.slice(req.path.length);
     res.redirect(statusCode, target + query + (anchor ? "#" + anchor : ""));

@@ -67,6 +67,17 @@
     { "source": "/rice-plates", "destination": "/menu#rice-plates", "statusCode": 301 },
     { "source": "/fried-rice", "destination": "/menu#fried-rice", "statusCode": 301 },
     { "source": "/drinks", "destination": "/menu#drinks", "statusCode": 301 },
-    { "source": "/specials", "destination": "/menu#house-specials", "statusCode": 301 }
+    { "source": "/specials", "destination": "/menu#house-specials", "statusCode": 301 },
+    { "source": "/our-gallery", "destination": "/gallery", "statusCode": 301 },
+    { "source": "/contact-us", "destination": "/contact", "statusCode": 301 },
+    { "source": "/call-1-252-756-7272", "destination": "/contact", "statusCode": 301 },
+    { "source": "/home-page/:slug(beef-noodle-soupsph%[Ee]1%[Bb][Bb]%9[Ff])", "destination": "/menu#noodle-soups-pho", "statusCode": 301 },
+    { "source": "/home-page/salads", "destination": "/menu#salads", "statusCode": 301 },
+    { "source": "/home-page/:slug(rice-plates-c%[Cc]6%[Aa]1m-d%[Cc]4%[Aa]9a)", "destination": "/menu#rice-plates", "statusCode": 301 },
+    { "source": "/home-page/ec-vegetarian-options", "destination": "/menu#vegetarian", "statusCode": 301 },
+    { "source": "/home-page/:slug(fried-rice-c%[Cc]6%[Aa]1m-chi%[Cc]3%[Aa][Aa]n)", "destination": "/menu#fried-rice", "statusCode": 301 },
+    { "source": "/home-page/:slug(vermicelli-noodle-b%[Cc]3%[Bb][Aa]n)", "destination": "/menu#vermicelli-bun", "statusCode": 301 },
+    { "source": "/home-page/specials", "destination": "/menu#house-specials", "statusCode": 301 },
+    { "source": "/home-page/:slug(drinks%[Cc]4%91%[Ee]1%[Bb][Bb]%93-u%[Ee]1%[Bb][Bb]%91ng)", "destination": "/menu#drinks", "statusCode": 301 }
   ]
 }

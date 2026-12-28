@@ -96,7 +96,7 @@
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 2,
+      "dependencyCount": 3,
       "dependentCount": 0,
       "learningNotes": [],
       "suggestedTests": [],
@@ -275,6 +275,34 @@
     },
     {
       "parentId": null,
+      "description": "Source file scripts/check-seo-preview.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "source"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 4,
+      "dependentCount": 1,
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:scripts/check-seo-preview.mjs",
+      "label": "check-seo-preview.mjs",
+      "type": "file",
+      "path": "scripts/check-seo-preview.mjs",
+      "language": "javascript",
+      "extension": ".mjs"
+    },
+    {
+      "parentId": null,
       "description": "Source file scripts/check-seo.mjs.",
       "tags": [],
       "technicalKinds": [
@@ -284,11 +312,13 @@
       "isEntryPoint": false,
       "isSecurityRelated": true,
       "isDatabaseRelated": false,
-      "hasManyDependencies": false,
+      "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 2,
-      "dependentCount": 1,
-      "learningNotes": [],
+      "dependencyCount": 6,
+      "dependentCount": 3,
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact."
+      ],
       "suggestedTests": [],
       "securityNotes": [
         "Review trust boundaries, external URLs, and header/canonical behavior before modifying this node."
@@ -313,7 +343,7 @@
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 6,
+      "dependencyCount": 8,
       "dependentCount": 1,
       "learningNotes": [
         "Start here to understand runtime bootstrapping and request flow.",
@@ -347,7 +377,7 @@
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 32,
+      "dependencyCount": 33,
       "dependentCount": 3,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
@@ -401,7 +431,7 @@
       "isDatabaseRelated": false,
       "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 7,
+      "dependencyCount": 10,
       "dependentCount": 1,
       "learningNotes": [
         "This node is a hub. Small changes here likely have wide UI or routing impact."
@@ -1270,6 +1300,31 @@
     },
     {
       "parentId": null,
+      "description": "Utility module src/utils/redirectSource.ts.",
+      "tags": [],
+      "technicalKinds": [
+        "utility"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "file:src/utils/redirectSource.ts",
+      "label": "redirectSource.ts",
+      "type": "file",
+      "path": "src/utils/redirectSource.ts",
+      "language": "typescript",
+      "extension": ".ts"
+    },
+    {
+      "parentId": null,
       "description": "Utility module src/utils/schema.ts.",
       "tags": [],
       "technicalKinds": [
@@ -1460,6 +1515,141 @@
       "functionRole": "helper"
     },
     {
+      "parentId": "file:scripts/check-seo-preview.mjs",
+      "description": "elements is a local function in check-seo-preview.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo-preview.mjs#elements",
+      "label": "elements",
+      "type": "function",
+      "path": "scripts/check-seo-preview.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "file:scripts/check-seo-preview.mjs",
+      "description": "checkPreview is a local function in check-seo-preview.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "medium",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": true,
+      "isOrphan": false,
+      "dependencyCount": 4,
+      "dependentCount": 1,
+      "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "label": "checkPreview",
+      "type": "function",
+      "path": "scripts/check-seo-preview.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "description": "get is a local function in check-seo-preview.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo-preview.mjs#get",
+      "label": "get",
+      "type": "function",
+      "path": "scripts/check-seo-preview.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "db"
+    },
+    {
+      "parentId": "file:scripts/check-seo.mjs",
+      "description": "redirectVariants is a local function in check-seo.mjs.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 3,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo.mjs#redirectVariants",
+      "label": "redirectVariants",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "file:scripts/check-seo.mjs",
+      "description": "expectedRuleSource is a local function in check-seo.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo.mjs#expectedRuleSource",
+      "label": "expectedRuleSource",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "rendering"
+    },
+    {
       "parentId": "file:scripts/check-seo.mjs",
       "description": "checkSEO is a local function in check-seo.mjs.",
       "tags": [
@@ -1472,11 +1662,12 @@
       "isEntryPoint": false,
       "isSecurityRelated": true,
       "isDatabaseRelated": false,
-      "hasManyDependencies": false,
+      "hasManyDependencies": true,
       "isOrphan": false,
-      "dependencyCount": 1,
+      "dependencyCount": 5,
       "dependentCount": 1,
       "learningNotes": [
+        "This node is a hub. Small changes here likely have wide UI or routing impact.",
         "Trace outgoing helper calls here to understand downstream behavior quickly."
       ],
       "suggestedTests": [],
@@ -1490,6 +1681,60 @@
       "language": "javascript",
       "extension": ".mjs",
       "functionRole": "validation"
+    },
+    {
+      "parentId": "function:scripts/check-seo.mjs#checkSEO",
+      "description": "normalize is a function assigned in check-seo.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 3,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo.mjs#normalize",
+      "label": "normalize",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "function:scripts/check-seo.mjs#checkSEO",
+      "description": "checkLinks is a local function in check-seo.mjs.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 1,
+      "dependentCount": 2,
+      "learningNotes": [
+        "Trace outgoing helper calls here to understand downstream behavior quickly."
+      ],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:scripts/check-seo.mjs#checkLinks",
+      "label": "checkLinks",
+      "type": "function",
+      "path": "scripts/check-seo.mjs",
+      "language": "javascript",
+      "extension": ".mjs",
+      "functionRole": "rendering"
     },
     {
       "parentId": "function:scripts/check-seo.mjs#checkSEO",
@@ -1519,7 +1764,7 @@
     },
     {
       "parentId": "file:server.ts",
-      "description": "Server route GET [source] declared in server.ts.",
+      "description": "Server route GET [redirectSource(source)] declared in server.ts.",
       "tags": [],
       "technicalKinds": [
         "server-route"
@@ -1537,24 +1782,24 @@
         "This is the runtime bridge between Vite dev middleware and production static serving."
       ],
       "suggestedTests": [
-        "Verify GET [source] reaches the expected handler.",
+        "Verify GET [redirectSource(source)] reaches the expected handler.",
         "Smoke test dev middleware mode and production clean URLs, redirects and 404.html."
       ],
       "securityNotes": [
         "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
       ],
-      "id": "api_route:server.ts#GET:[source]",
-      "label": "GET [source]",
+      "id": "api_route:server.ts#GET:[redirectSource(source)]",
+      "label": "GET [redirectSource(source)]",
       "type": "api_route",
       "path": "server.ts",
       "language": "typescript",
       "extension": ".ts",
-      "routePath": "[source]",
+      "routePath": "[redirectSource(source)]",
       "httpMethod": "GET"
     },
     {
       "parentId": "file:server.ts",
-      "description": "Inline handler for route GET [source].",
+      "description": "Inline handler for route GET [redirectSource(source)].",
       "tags": [
         "inline-handler"
       ],
@@ -1579,8 +1824,8 @@
       "securityNotes": [
         "Wildcard static serving is simple, but production headers rely on deployment config rather than Express middleware."
       ],
-      "id": "function:server.ts#GET:[source]:handler",
-      "label": "GET [source] handler",
+      "id": "function:server.ts#GET:[redirectSource(source)]:handler",
+      "label": "GET [redirectSource(source)] handler",
       "type": "function",
       "path": "server.ts",
       "language": "typescript",
@@ -1703,7 +1948,7 @@
       "isDatabaseRelated": false,
       "hasManyDependencies": false,
       "isOrphan": false,
-      "dependencyCount": 2,
+      "dependencyCount": 3,
       "dependentCount": 2,
       "learningNotes": [
         "This handler sits directly behind a route, so route regressions will surface here first.",
@@ -2136,6 +2381,84 @@
       "language": "typescript",
       "extension": ".tsx",
       "functionRole": "helper"
+    },
+    {
+      "parentId": "file:src/components/sections/FeaturedDishes.tsx",
+      "description": "dragGallery is a local function in FeaturedDishes.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 2,
+      "dependentCount": 1,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "label": "dragGallery",
+      "type": "function",
+      "path": "src/components/sections/FeaturedDishes.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
+    },
+    {
+      "parentId": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "description": "move is a function assigned in FeaturedDishes.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/components/sections/FeaturedDishes.tsx#move",
+      "label": "move",
+      "type": "function",
+      "path": "src/components/sections/FeaturedDishes.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "helper"
+    },
+    {
+      "parentId": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "description": "end is a function assigned in FeaturedDishes.tsx.",
+      "tags": [],
+      "technicalKinds": [
+        "local"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 2,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/components/sections/FeaturedDishes.tsx#end",
+      "label": "end",
+      "type": "function",
+      "path": "src/components/sections/FeaturedDishes.tsx",
+      "language": "typescript",
+      "extension": ".tsx",
+      "functionRole": "rendering"
     },
     {
       "parentId": "file:src/components/sections/FeaturedDishes.tsx",
@@ -3560,6 +3883,34 @@
       "functionRole": "rendering"
     },
     {
+      "parentId": "file:src/utils/redirectSource.ts",
+      "description": "redirectSource is a local function in redirectSource.ts.",
+      "tags": [
+        "exported"
+      ],
+      "technicalKinds": [
+        "exported"
+      ],
+      "riskLevel": "low",
+      "isEntryPoint": false,
+      "isSecurityRelated": false,
+      "isDatabaseRelated": false,
+      "hasManyDependencies": false,
+      "isOrphan": false,
+      "dependencyCount": 0,
+      "dependentCount": 3,
+      "learningNotes": [],
+      "suggestedTests": [],
+      "securityNotes": [],
+      "id": "function:src/utils/redirectSource.ts#redirectSource",
+      "label": "redirectSource",
+      "type": "function",
+      "path": "src/utils/redirectSource.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "functionRole": "rendering"
+    },
+    {
       "parentId": "file:src/utils/schema.ts",
       "description": "to24h is a local function in schema.ts.",
       "tags": [],
@@ -3707,6 +4058,14 @@
     },
     {
       "confidence": "high",
+      "source": "config:package.json",
+      "target": "file:scripts/check-seo-preview.mjs",
+      "type": "configures",
+      "label": "configures",
+      "description": "package.json script references scripts/check-seo-preview.mjs."
+    },
+    {
+      "confidence": "high",
       "source": "file:scripts/build.mjs",
       "target": "function:scripts/build.mjs#pagePreloads",
       "type": "defines",
@@ -3731,11 +4090,75 @@
     },
     {
       "confidence": "high",
+      "source": "file:scripts/check-seo-preview.mjs",
+      "target": "file:scripts/check-seo.mjs",
+      "type": "imports",
+      "label": "imports",
+      "description": "check-seo-preview.mjs imports check-seo.mjs."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo-preview.mjs",
+      "target": "function:scripts/check-seo-preview.mjs#elements",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo-preview.mjs defines elements."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo-preview.mjs",
+      "target": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo-preview.mjs defines checkPreview."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo-preview.mjs",
+      "target": "function:scripts/check-seo-preview.mjs#get",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo-preview.mjs defines get."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#redirectVariants",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines redirectVariants."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#expectedRuleSource",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines expectedRuleSource."
+    },
+    {
+      "confidence": "high",
       "source": "file:scripts/check-seo.mjs",
       "target": "function:scripts/check-seo.mjs#checkSEO",
       "type": "defines",
       "label": "defines",
       "description": "check-seo.mjs defines checkSEO."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#normalize",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines normalize."
+    },
+    {
+      "confidence": "high",
+      "source": "file:scripts/check-seo.mjs",
+      "target": "function:scripts/check-seo.mjs#checkLinks",
+      "type": "defines",
+      "label": "defines",
+      "description": "check-seo.mjs defines checkLinks."
     },
     {
       "confidence": "high",
@@ -3756,26 +4179,34 @@
     {
       "confidence": "high",
       "source": "file:server.ts",
-      "target": "api_route:server.ts#GET:[source]",
-      "type": "defines",
-      "label": "defines",
-      "description": "server.ts defines GET [source]."
+      "target": "file:src/utils/redirectSource.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "server.ts imports redirectSource.ts."
     },
     {
       "confidence": "high",
       "source": "file:server.ts",
-      "target": "function:server.ts#GET:[source]:handler",
+      "target": "api_route:server.ts#GET:[redirectSource(source)]",
       "type": "defines",
       "label": "defines",
-      "description": "server.ts defines GET [source] handler."
+      "description": "server.ts defines GET [redirectSource(source)]."
     },
     {
       "confidence": "high",
-      "source": "api_route:server.ts#GET:[source]",
-      "target": "function:server.ts#GET:[source]:handler",
+      "source": "file:server.ts",
+      "target": "function:server.ts#GET:[redirectSource(source)]:handler",
+      "type": "defines",
+      "label": "defines",
+      "description": "server.ts defines GET [redirectSource(source)] handler."
+    },
+    {
+      "confidence": "high",
+      "source": "api_route:server.ts#GET:[redirectSource(source)]",
+      "target": "function:server.ts#GET:[redirectSource(source)]:handler",
       "type": "route_to_handler",
       "label": "route_to_handler",
-      "description": "GET [source] is handled by GET [source] handler."
+      "description": "GET [redirectSource(source)] is handled by GET [redirectSource(source)] handler."
     },
     {
       "confidence": "high",
@@ -3840,6 +4271,14 @@
       "type": "imports",
       "label": "imports",
       "description": "App.tsx imports ScrollToTop.tsx."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/App.tsx",
+      "target": "file:src/utils/redirectSource.ts",
+      "type": "imports",
+      "label": "imports",
+      "description": "App.tsx imports redirectSource.ts."
     },
     {
       "confidence": "high",
@@ -4040,6 +4479,30 @@
       "type": "defines",
       "label": "defines",
       "description": "FeaturedDishes.tsx defines moveGallery."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/components/sections/FeaturedDishes.tsx",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "type": "defines",
+      "label": "defines",
+      "description": "FeaturedDishes.tsx defines dragGallery."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/components/sections/FeaturedDishes.tsx",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#move",
+      "type": "defines",
+      "label": "defines",
+      "description": "FeaturedDishes.tsx defines move."
+    },
+    {
+      "confidence": "high",
+      "source": "file:src/components/sections/FeaturedDishes.tsx",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#end",
+      "type": "defines",
+      "label": "defines",
+      "description": "FeaturedDishes.tsx defines end."
     },
     {
       "confidence": "high",
@@ -5027,6 +5490,14 @@
     },
     {
       "confidence": "high",
+      "source": "file:src/utils/redirectSource.ts",
+      "target": "function:src/utils/redirectSource.ts#redirectSource",
+      "type": "defines",
+      "label": "defines",
+      "description": "redirectSource.ts defines redirectSource."
+    },
+    {
+      "confidence": "high",
       "source": "file:src/utils/schema.ts",
       "target": "file:src/data/business.ts",
       "type": "imports",
@@ -5083,6 +5554,70 @@
     },
     {
       "confidence": "medium",
+      "source": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "target": "file:scripts/check-seo.mjs",
+      "type": "uses",
+      "label": "uses",
+      "description": "checkPreview uses check-seo.mjs."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "target": "function:scripts/check-seo.mjs#redirectVariants",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkPreview calls redirectVariants."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "target": "function:scripts/check-seo-preview.mjs#get",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkPreview calls get."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "target": "function:scripts/check-seo-preview.mjs#elements",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkPreview calls elements."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:scripts/check-seo-preview.mjs",
+      "target": "function:scripts/check-seo-preview.mjs#checkPreview",
+      "type": "calls",
+      "label": "calls",
+      "description": "check-seo-preview.mjs calls checkPreview."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkSEO",
+      "target": "function:scripts/check-seo.mjs#normalize",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkSEO calls normalize."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkSEO",
+      "target": "function:scripts/check-seo.mjs#expectedRuleSource",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkSEO calls expectedRuleSource."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkLinks",
+      "target": "function:scripts/check-seo.mjs#normalize",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkLinks calls normalize."
+    },
+    {
+      "confidence": "medium",
       "source": "function:scripts/check-seo.mjs#checkSEO",
       "target": "function:scripts/check-seo.mjs#request",
       "type": "calls",
@@ -5091,11 +5626,35 @@
     },
     {
       "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkSEO",
+      "target": "function:scripts/check-seo.mjs#checkLinks",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkSEO calls checkLinks."
+    },
+    {
+      "confidence": "medium",
+      "source": "function:scripts/check-seo.mjs#checkSEO",
+      "target": "function:scripts/check-seo.mjs#redirectVariants",
+      "type": "calls",
+      "label": "calls",
+      "description": "checkSEO calls redirectVariants."
+    },
+    {
+      "confidence": "medium",
       "source": "file:server.ts",
       "target": "config:vercel.json",
       "type": "uses",
       "label": "uses",
       "description": "server.ts uses vercel.json."
+    },
+    {
+      "confidence": "medium",
+      "source": "file:server.ts",
+      "target": "function:src/utils/redirectSource.ts#redirectSource",
+      "type": "calls",
+      "label": "calls",
+      "description": "server.ts calls redirectSource."
     },
     {
       "confidence": "medium",
@@ -5120,6 +5679,14 @@
       "type": "uses",
       "label": "uses",
       "description": "Fallback uses vercel.json."
+    },
+    {
+      "confidence": "medium",
+      "source": "component:src/App.tsx#Fallback",
+      "target": "function:src/utils/redirectSource.ts#redirectSource",
+      "type": "calls",
+      "label": "calls",
+      "description": "Fallback calls redirectSource."
     },
     {
       "confidence": "high",
@@ -5304,6 +5871,22 @@
       "type": "calls",
       "label": "calls",
       "description": "signatureImage calls assetUrl."
+    },
+    {
+      "confidence": "high",
+      "source": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#move",
+      "type": "uses",
+      "label": "uses",
+      "description": "dragGallery uses move."
+    },
+    {
+      "confidence": "high",
+      "source": "function:src/components/sections/FeaturedDishes.tsx#dragGallery",
+      "target": "function:src/components/sections/FeaturedDishes.tsx#end",
+      "type": "uses",
+      "label": "uses",
+      "description": "dragGallery uses end."
     },
     {
       "confidence": "medium",
@@ -6347,15 +6930,15 @@
     }
   ],
   "meta": {
-    "generatedAt": "2026-12-19T14:16:42.616Z",
+    "generatedAt": "2026-12-28T04:03:12.820Z",
     "scannedRoot": ".",
     "graphVersion": "1.1.0",
-    "totalFiles": 52,
-    "totalFunctions": 63,
+    "totalFiles": 54,
+    "totalFunctions": 74,
     "totalRoutes": 11,
-    "totalNodes": 126,
-    "totalEdges": 334,
-    "scannedFileCount": 52,
+    "totalNodes": 139,
+    "totalEdges": 363,
+    "scannedFileCount": 54,
     "highRiskNodeCount": 2,
     "orphanNodeCount": 0,
     "topFileDependencies": [
@@ -6363,7 +6946,7 @@
         "id": "file:src/App.tsx",
         "label": "App.tsx",
         "path": "src/App.tsx",
-        "dependencyCount": 32,
+        "dependencyCount": 33,
         "dependentCount": 3,
         "riskLevel": "medium"
       },
@@ -6376,6 +6959,14 @@
         "riskLevel": "medium"
       },
       {
+        "id": "file:src/components/sections/FeaturedDishes.tsx",
+        "label": "FeaturedDishes.tsx",
+        "path": "src/components/sections/FeaturedDishes.tsx",
+        "dependencyCount": 10,
+        "dependentCount": 1,
+        "riskLevel": "medium"
+      },
+      {
         "id": "file:src/pages/BlogPostDetail.tsx",
         "label": "BlogPostDetail.tsx",
         "path": "src/pages/BlogPostDetail.tsx",
@@ -6384,18 +6975,10 @@
         "riskLevel": "medium"
       },
       {
-        "id": "file:src/pages/Home.tsx",
-        "label": "Home.tsx",
-        "path": "src/pages/Home.tsx",
+        "id": "file:server.ts",
+        "label": "server.ts",
+        "path": "server.ts",
         "dependencyCount": 8,
-        "dependentCount": 1,
-        "riskLevel": "medium"
-      },
-      {
-        "id": "file:src/components/sections/FeaturedDishes.tsx",
-        "label": "FeaturedDishes.tsx",
-        "path": "src/components/sections/FeaturedDishes.tsx",
-        "dependencyCount": 7,
         "dependentCount": 1,
         "riskLevel": "medium"
       }

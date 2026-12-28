@@ -40,7 +40,7 @@
 
 Express registers `[source]` for each redirect in `vercel.json`. Static files and 404 responses use middleware.
 
-- server.ts: `GET [source]` -> `GET [source] handler`
+- server.ts: `GET [redirectSource(source)]` -> `GET [redirectSource(source)] handler`
 - src/App.tsx: `GET *` -> `Fallback`
 - src/App.tsx: `GET /` -> `Home`
 - server.ts: `GET /blog` -> `GET /blog handler`
@@ -56,7 +56,7 @@ Express registers `[source]` for each redirect in `vercel.json`. Static files an
 
 - High-risk node count: 2
 - Orphan node count: 0
-- Top dependency hubs: `src/App.tsx` (32), `src/pages/Menu.tsx` (23), `src/pages/BlogPostDetail.tsx` (9), `src/pages/Home.tsx` (8), `src/components/sections/FeaturedDishes.tsx` (7)
+- Top dependency hubs: `src/App.tsx` (33), `src/pages/Menu.tsx` (23), `src/components/sections/FeaturedDishes.tsx` (10), `src/pages/BlogPostDetail.tsx` (9), `server.ts` (8)
 - Top called/rendered nodes: `Container` (13), `SEOHead` (8), `menu.ts` (5), `optimizedImageUrl` (5), `slugify` (5)
 
 - High-risk nodes to read first: `public/_headers`, `vercel.json`
